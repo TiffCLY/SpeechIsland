@@ -1062,6 +1062,11 @@
       storyPart1Checks: {},
       storyPart1OpenHints: {},
       storyCueStage: 1, // 1=完整視覺提示 | 2=保留故事文法元素 | 3=保留問題提示 | 4=全淡出
+      storyP2Mode: 'visual', // 'visual' (視覺提示) | 'prompt' (視覺+問題提示補漏) | 'independent' (無視覺提示進階)
+      storyP2Missed: [],
+      storyP2Result: null, // null | 'retry' | 'complete'
+      storyP2Countdown: 0,
+      storyP2Extras: {},
       storyPart2Grammar: {},
       storyPart2Conn: {},
       storyPart2Complex: {},
@@ -4418,179 +4423,227 @@
               </div>
             </div>
           ` : `
-            <!-- ==================== PART 2 ==================== -->
-            <!-- 2A. Ordered 4-Panel Story Cards -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">🖼️ 第二部分（1）｜睇住排好嘅故事圖卡講故事：${escapeHtml(st.title)}</h3>
-                  <p class="text-xs text-[#7A6957]">學生望住 1 → 4 圖卡，配合下面嘅視覺提示由頭到尾講一次完整故事！</p>
-                </div>
-                <button type="button" data-story-part="1" class="pill-cream rounded-full px-3.5 py-1 text-xs font-bold cursor-pointer">← 返回第一部分</button>
-              </div>
-
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-                ${st.panels.map((imgSrc, idx) => `
-                  <div class="relative rounded-2xl overflow-hidden border-2 border-[#E3CFA0] bg-[#FAF6EE]">
-                    <img src="${imgSrc}" alt="第 ${idx + 1} 格" class="w-full aspect-[16/11] object-contain block" loading="lazy" />
-                    <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#F5BA42] text-[#4E3104] text-[11px] font-extrabold shadow-xs">第 ${idx + 1} 格</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- 2B. Progressive Scaffolding Visual Cues (Step Up / Step Down) -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">🎯 第二部分（2）｜逐步增減視覺提示（鷹架淡出步驟）</h3>
-                  <p class="text-xs text-[#7A6957]">${escapeHtml(curStageInfo.desc)}</p>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="storyCueMore" ${stage <= 1 ? 'disabled' : ''} class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                    ← 增加提示
-                  </button>
-                  <button type="button" id="storyCueLess" ${stage >= 4 ? 'disabled' : ''} class="pill-gold rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                    減少提示 →
-                  </button>
-                </div>
-              </div>
-
-              <!-- 4 Progressive Fading Stage Selector -->
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-                ${stageMeta.map(m => `
-                  <button
-                    type="button"
-                    data-cue-stage="${m.s}"
-                    class="rounded-xl px-3 py-2 text-left border-2 transition cursor-pointer ${stage === m.s
-                      ? 'bg-[#FFF2C6] border-[#D9A736] text-[#4C3205] shadow-xs'
-                      : 'bg-[#FFFDF8] border-[#EAE0CC] text-[#7A6957] hover:border-[#D9A736]'}"
-                  >
-                    <div class="text-xs font-extrabold">${m.title}</div>
-                  </button>
-                `).join('')}
-              </div>
-
-              <!-- 9 Story Grammar Visual Cues Grid -->
-              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                ${NARRATIVE_9_ELEMENTS.map(el => renderNarrativeCueCard(el, stage)).join('')}
-              </div>
-
-              ${stage <= 3 ? `
-                <div class="rounded-2xl bg-[#FFF9EB] border border-[#EAD6A5] px-4 py-2.5 text-xs text-[#5A4319] flex flex-wrap items-center gap-2">
-                  <span class="font-extrabold">🔗 連接詞小貼士：</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">因為…所以…</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">雖然…但係…</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">唔單止…而且…</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">突然之間 / 點知 / 於是 / 結果</span>
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- 2C. Retell Checklist (9 Elements + Connectives + Complex Sentences) + Recording -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              <div class="lg:col-span-2 sb-panel rounded-[26px] p-5 space-y-5">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">📋 第二部分（3）｜學生講故事表現核對表</h3>
-                  <p class="text-xs text-[#7A6957]">家長或治療師喺小朋友講故事時即時打勾，檢視佢有冇用到 9 個故事文法元素、連接詞同複雜句子：</p>
-                </div>
-
-                <!-- Checklist A: 9 Story Grammar Elements -->
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">1️⃣ 9 個故事文法元素</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p2GrammarCount === 9 ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">${p2GrammarCount} / 9</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    ${NARRATIVE_9_ELEMENTS.map(el => {
-                      const k = `${st.id}_${el.id}`;
-                      const ok = !!rt.storyPart2Grammar[k];
-                      return `
-                        <label class="rounded-xl px-2.5 py-2 border-2 cursor-pointer transition flex items-center justify-between gap-1.5 ${ok ? 'bg-[#E9F8EF] border-[#5BB883]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
-                          <span class="text-xs font-extrabold text-[#3E2F20] truncate">${el.num}. ${escapeHtml(el.name)}</span>
-                          <input type="checkbox" data-p2-g="${k}" ${ok ? 'checked' : ''} class="w-4 h-4 accent-[#2F9E64] shrink-0 cursor-pointer" />
-                        </label>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-
-                <!-- Checklist B: Connectives -->
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">2️⃣ 連接詞運用</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p2ConnCount >= 3 ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">${p2ConnCount} / ${NARRATIVE_CONNECTIVES.length}</span>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    ${NARRATIVE_CONNECTIVES.map(c => {
-                      const k = `${st.id}_${c.id}`;
-                      const ok = !!rt.storyPart2Conn[k];
-                      return `
-                        <label class="rounded-xl p-2.5 border-2 cursor-pointer transition flex items-start justify-between gap-2 ${ok ? 'bg-[#E9F8EF] border-[#5BB883]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
-                          <div>
-                            <div class="text-xs font-extrabold text-[#3E2F20]">${escapeHtml(c.label)}</div>
-                            <div class="text-[11px] text-[#7A6957] mt-0.5">${escapeHtml(c.examples)}</div>
-                          </div>
-                          <input type="checkbox" data-p2-conn="${k}" ${ok ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-[#2F9E64] shrink-0 cursor-pointer" />
-                        </label>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-
-                <!-- Checklist C: Complex Sentences -->
-                <div class="space-y-2">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">3️⃣ 複雜句子與敘事表達</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p2ComplexCount === NARRATIVE_COMPLEX_CHECKS.length ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">${p2ComplexCount} / ${NARRATIVE_COMPLEX_CHECKS.length}</span>
-                  </div>
-                  <div class="space-y-2">
-                    ${NARRATIVE_COMPLEX_CHECKS.map(c => {
-                      const k = `${st.id}_${c.id}`;
-                      const ok = !!rt.storyPart2Complex[k];
-                      return `
-                        <label class="rounded-xl p-2.5 border-2 cursor-pointer transition flex items-start justify-between gap-2 ${ok ? 'bg-[#E9F8EF] border-[#5BB883]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
-                          <div>
-                            <div class="text-xs font-extrabold text-[#3E2F20]">${escapeHtml(c.label)}</div>
-                            <div class="text-[11px] text-[#7A6957] mt-0.5">${escapeHtml(c.desc)}</div>
-                          </div>
-                          <input type="checkbox" data-p2-cx="${k}" ${ok ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-[#2F9E64] shrink-0 cursor-pointer" />
-                        </label>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-              </div>
-
-              <!-- Recording & Submit Card -->
-              <div class="sb-panel rounded-[26px] p-5 flex flex-col justify-between gap-4">
-                <div class="space-y-2">
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">🎙️ 錄低我嘅故事交功課</h3>
-                  <p class="text-xs text-[#736252] leading-relaxed">
-                    而家係「<strong>${escapeHtml(curStageInfo.title)}</strong>」。錄完音可即時重聽，亦會連同核對成績同步顯示喺鍾姑娘後台！
-                  </p>
-                  <div class="rounded-2xl bg-[#FFFBF2] border border-[#EAE0CC] p-3 text-xs space-y-1 text-[#5A4837]">
-                    <div>✅ 故事文法元素：<strong>${p2GrammarCount} / 9</strong></div>
-                    <div>🔗 連接詞運用：<strong>${p2ConnCount} / ${NARRATIVE_CONNECTIVES.length}</strong></div>
-                    <div>🧩 複雜句子表達：<strong>${p2ComplexCount} / ${NARRATIVE_COMPLEX_CHECKS.length}</strong></div>
-                  </div>
-                </div>
-                <div class="space-y-2.5">
-                  <button type="button" id="storyRec" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer border-2 ${isRec ? 'bg-[#E04F5F] border-[#B42F3E] text-white rec-pulse' : 'pill-cream'}">
-                    ${isRec ? '⏹️ 停止錄故事' : '🎙️ 開始錄音講故事'}
-                  </button>
-                  ${clip ? `
-                    <div class="sb-subpanel rounded-xl p-2.5 text-xs space-y-1">
-                      <div class="font-bold">🎧 故事錄音（${clip.time}）</div>
-                      ${clip.sim ? `<div class="text-[#7D6C5A]">已同步至鍾姑娘後台</div>` : `<audio controls src="${clip.url}" class="w-full h-8"></audio>`}
+            <!-- ==================== PART 2 (Screenshot + Adaptive Scaffolding) ==================== -->
+            ${(() => {
+              const p2Mode = rt.storyP2Mode || 'visual';
+              const isVisual = p2Mode === 'visual';
+              const isPrompt = p2Mode === 'prompt';
+              const isIndep = p2Mode === 'independent';
+              const extraItems = [
+                { id: 'sentences', label: '各種句子', desc: '有無用到各種句子（e.g. 因為…所以…、雖然…但係…）' },
+                { id: 'vocab', label: '唔同詞語', desc: '有無用到唔同詞語（豐富動詞、形容詞、感受詞）' },
+                { id: 'timewords', label: '時間詞', desc: '有無用到時間詞（e.g. 首先、跟住、然後、最後）' }
+              ];
+              const p2ExtraCount = extraItems.filter(x => !!rt.storyP2Extras[`${st.id}_${x.id}`]).length;
+              const modeLabel = isPrompt ? 'DS 補漏｜視覺＋問題提示模式' : isIndep ? 'IS 進階｜無視覺提示模式' : '視覺提示模式';
+              const missedEls = NARRATIVE_9_ELEMENTS.filter(el => (rt.storyP2Missed || []).includes(el.id));
+              return `
+                <div class="sb-panel rounded-[26px] p-4 sm:p-5 space-y-4">
+                  <!-- Part 2 Top Mode Bar -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#ECE2CE]">
+                    <div>
+                      <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">
+                        🗣️ 第二部分｜睇圖講故事：${escapeHtml(st.title)}
+                      </h3>
+                      <p class="text-xs text-[#7A6957]">
+                        ${isIndep
+                          ? '進階挑戰（Increasing Step）：已移除所有視覺提示，請小朋友望住 4 格圖畫獨立完整講出故事！'
+                          : isPrompt
+                            ? '補漏重講（Decreasing Step）：已為未講到嘅元素加上視覺提示同問題提示，一齊望住提示再講一次！'
+                            : '先望住 4 格圖畫同右邊視覺提示錄音講故事，講完再逐項點選核對表，齊晒就可以進階去「無視覺提示」！'}
+                      </p>
                     </div>
-                  ` : ''}
-                  <button type="button" id="storyDone" class="pill-gold w-full py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
-                    ⭐ 完成敘事小島任務 (+5⭐)
-                  </button>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <button type="button" data-p2-mode="visual" class="rounded-full px-3 py-1 text-[11px] font-extrabold border-2 cursor-pointer transition ${isVisual ? 'bg-[#FFF2C6] border-[#D9A736] text-[#4C3205]' : 'bg-[#FFFDF8] border-[#E4D8C1] text-[#6B5A49]'}">🖼️ 視覺提示</button>
+                      <button type="button" data-p2-mode="prompt" class="rounded-full px-3 py-1 text-[11px] font-extrabold border-2 cursor-pointer transition ${isPrompt ? 'bg-[#FFE8D6] border-[#E68A3E] text-[#6E3204]' : 'bg-[#FFFDF8] border-[#E4D8C1] text-[#6B5A49]'}">💡 視覺＋問題提示</button>
+                      <button type="button" data-p2-mode="independent" class="rounded-full px-3 py-1 text-[11px] font-extrabold border-2 cursor-pointer transition ${isIndep ? 'bg-[#E2F6EB] border-[#42A46F] text-[#154A2D]' : 'bg-[#FFFDF8] border-[#E4D8C1] text-[#6B5A49]'}">🚀 無視覺提示</button>
+                      <button type="button" data-story-part="1" class="pill-cream rounded-full px-3 py-1 text-[11px] font-bold cursor-pointer">← 返回第一部分</button>
+                    </div>
+                  </div>
+
+                  <!-- Two-Column Layout matching Screenshot -->
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                    <!-- Left Column: 2x2 Ordered Story Cards + 3-2-1 Recording Box -->
+                    <div class="lg:col-span-7 space-y-3.5">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        ${st.panels.map((imgSrc, idx) => `
+                          <div class="rounded-2xl border-2 border-[#E6DAC4] bg-white overflow-hidden shadow-2xs">
+                            <div class="p-2 pb-0">
+                              <div class="rounded-xl overflow-hidden border border-[#EAE0CC] bg-[#FAF6EE]">
+                                <img src="${imgSrc}" alt="第 ${idx + 1} 格" class="w-full aspect-[4/3] object-cover block" loading="lazy" />
+                              </div>
+                            </div>
+                            <div class="px-3 py-2 flex items-center justify-between">
+                              <span class="w-7 h-7 rounded-full bg-[#0B83C5] text-white text-xs font-extrabold flex items-center justify-center shadow-2xs">${idx + 1}</span>
+                              <span class="text-xs font-bold text-[#7A6957]">第 ${idx + 1} 格</span>
+                            </div>
+                          </div>
+                        `).join('')}
+                      </div>
+
+                      <!-- Light-Blue 3-2-1 Recording Panel (Screenshot Bottom-Left) -->
+                      <div class="rounded-2xl bg-[#EFF7FF] border-2 border-[#CFE3F8] p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-3">
+                          <button
+                            type="button"
+                            id="storyRec"
+                            ${rt.storyP2Countdown > 0 ? 'disabled' : ''}
+                            class="rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer border-2 shadow-sm transition ${isRec
+                              ? 'bg-[#E04F5F] border-[#B42F3E] text-white rec-pulse'
+                              : rt.storyP2Countdown > 0
+                                ? 'bg-[#FDE68A] border-[#D9A736] text-[#5C3D06]'
+                                : 'bg-gradient-to-b from-[#F9D978] to-[#D4A642] border-[#B38321] text-[#3F2903] hover:brightness-105'}"
+                          >
+                            ${isRec
+                              ? '⏹️ 停止錄音'
+                              : rt.storyP2Countdown > 0
+                                ? `⏳ 準備開始… ${rt.storyP2Countdown}`
+                                : '🎙️ 倒數 3-2-1 開始錄音'}
+                          </button>
+                          ${clip ? `
+                            <div class="flex items-center gap-2 text-xs">
+                              <span class="font-extrabold text-[#1D4E7A]">🎧 錄音（${clip.time}）</span>
+                              ${clip.sim ? `<span class="text-[#5C748C]">已同步後台</span>` : `<audio controls src="${clip.url}" class="h-8 max-w-[210px]"></audio>`}
+                            </div>
+                          ` : `
+                            <span class="text-xs font-bold text-[#4B6B8A]">講完故事後，喺右邊逐格點選核對表！</span>
+                          `}
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Right Column: Compact Unified Checklist (9 Elements + 3 Language Checks) -->
+                    <div class="lg:col-span-5 rounded-2xl border-2 border-[#E6DAC4] bg-[#FFFDF9] p-3.5 space-y-2.5">
+                      <div class="flex items-center justify-between gap-2 px-1 pb-1">
+                        <span class="text-sm font-extrabold text-[#125A9C]">已記錄元素：${p2GrammarCount} / 9</span>
+                        <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${isPrompt ? 'bg-[#FFE8D6] text-[#8C3D04]' : isIndep ? 'bg-[#E2F6EB] text-[#155C36]' : 'bg-[#EEF5FC] text-[#1C558E]'}">${modeLabel}</span>
+                      </div>
+
+                      <!-- 1. 9 Story Grammar Elements (with visual cue & optional DS question prompt) -->
+                      <div class="space-y-1.5">
+                        ${NARRATIVE_9_ELEMENTS.map(el => {
+                          const k = `${st.id}_${el.id}`;
+                          const ok = !!rt.storyPart2Grammar[k];
+                          const isMissed = isPrompt && !ok && ((rt.storyP2Missed || []).length === 0 || (rt.storyP2Missed || []).includes(el.id));
+                          return `
+                            <div class="rounded-2xl border-2 p-2 transition ${ok
+                              ? 'bg-[#ECFBF2] border-[#52B788]'
+                              : isMissed
+                                ? 'bg-[#FFF6E5] border-[#F09A3E] ring-2 ring-[#FDE0B6]'
+                                : 'bg-[#FFFDF5] border-[#EAD99E]'}">
+                              <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                  ${!isIndep ? `
+                                    <img src="images/narrative/cues/cue_${el.num}_full.webp" alt="${escapeHtml(el.name)}" class="w-10 h-12 rounded-lg object-contain bg-white border border-black/10 shrink-0" loading="lazy" />
+                                  ` : `
+                                    <span class="w-7 h-7 rounded-full bg-[#EFE7D6] text-[#6E5C49] text-xs font-extrabold flex items-center justify-center shrink-0">${el.num}</span>
+                                  `}
+                                  <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5">
+                                      <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">${escapeHtml(el.name)}</span>
+                                      ${!isIndep ? `
+                                        <button type="button" data-p2-speak="${escapeHtml(el.fullQ)}" class="text-[#1668B8] hover:scale-110 transition cursor-pointer text-xs" title="讀出問題提示">🔊</button>
+                                      ` : ''}
+                                    </div>
+                                    ${isMissed ? `
+                                      <div class="mt-1 inline-block rounded-lg bg-[#FFF0D1] border border-[#EAB85E] px-2 py-0.5 text-[11px] font-extrabold text-[#7A3F04]">
+                                        💬 問題提示：${escapeHtml(el.fullQ)}
+                                      </div>
+                                    ` : ''}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  data-p2-gtoggle="${k}"
+                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer shrink-0 transition ${ok
+                                    ? 'bg-[#2F9E64] border-[#1F7A4A] text-white'
+                                    : 'bg-white border-[#DDD2BC] text-[#6E5C49] hover:border-[#52B788] hover:bg-[#ECFBF2]'}"
+                                >${ok ? '✓ 已講到' : '未點選'}</button>
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      <!-- 2, 3, 4. Concise 3 Language Skill Checkboxes -->
+                      <div class="pt-2 border-t border-[#ECE2CE] space-y-1.5">
+                        <div class="text-xs font-extrabold text-[#125A9C] px-1">語言表達核對（${p2ExtraCount} / 3）</div>
+                        ${extraItems.map((item, i) => {
+                          const k = `${st.id}_${item.id}`;
+                          const ok = !!rt.storyP2Extras[k];
+                          return `
+                            <div class="rounded-xl border-2 px-2.5 py-2 transition flex items-center justify-between gap-2 ${ok ? 'bg-[#ECFBF2] border-[#52B788]' : 'bg-white border-[#EAE0CC]'}">
+                              <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-[#3A2B1D]">${i + 2}. ${escapeHtml(item.label)}</div>
+                                <div class="text-[11px] text-[#7A6957] leading-snug">${escapeHtml(item.desc)}</div>
+                              </div>
+                              <button
+                                type="button"
+                                data-p2-extra="${k}"
+                                class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer shrink-0 transition ${ok
+                                  ? 'bg-[#2F9E64] border-[#1F7A4A] text-white'
+                                  : 'bg-[#FFFDF8] border-[#DDD2BC] text-[#6E5C49] hover:border-[#52B788]'}"
+                              >${ok ? '✓ 已用到' : '未點選'}</button>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Centered Main CTA Button (Screenshot Bottom) -->
+                  <div class="flex flex-col items-center gap-3 pt-2">
+                    <button
+                      type="button"
+                      id="storyFinishBtn"
+                      class="rounded-full px-8 py-3 text-sm sm:text-base font-extrabold text-white cursor-pointer border-2 border-[#1B7DA0] bg-gradient-to-b from-[#4FB0D2] to-[#268BB0] hover:brightness-105 shadow-md transition flex items-center gap-2"
+                    >
+                      <span>✓</span>
+                      <span>我已經說完故事了！</span>
+                    </button>
+
+                    ${rt.storyP2Result === 'retry' ? `
+                      <div class="w-full rounded-2xl bg-[#FFF6E5] border-2 border-[#F09A3E] p-4 space-y-2 animate-in">
+                        <div class="text-sm font-extrabold text-[#8A3F04]">
+                          💡 講得好有進步！仲漏咗少少內容，我哋已為你加上「視覺提示 ＋ 問題提示」，望住提示再講一次啦：
+                        </div>
+                        ${missedEls.length > 0 ? `
+                          <ul class="text-xs sm:text-sm text-[#5A3A14] space-y-1 pl-1">
+                            ${missedEls.map(el => `<li>• <strong>${escapeHtml(el.name)}</strong>：${escapeHtml(el.fullQ)}</li>`).join('')}
+                          </ul>
+                        ` : ''}
+                        ${p2ExtraCount < 3 ? `
+                          <div class="text-xs font-bold text-[#7A4B12] pt-0.5">
+                            ✨ 亦可以試下加多啲：${extraItems.filter(x => !rt.storyP2Extras[`${st.id}_${x.id}`]).map(x => x.label).join('、')}！
+                          </div>
+                        ` : ''}
+                      </div>
+                    ` : ''}
+
+                    ${rt.storyP2Result === 'complete' ? `
+                      <div class="w-full rounded-2xl bg-gradient-to-r from-[#E5F7ED] to-[#F3FBF6] border-2 border-[#42A46F] p-5 text-center space-y-3 animate-in shadow-sm">
+                        <div class="text-3xl">🎉🌟👏</div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#155C36]">
+                          「呢個故事好好聽！」
+                        </div>
+                        <p class="text-xs sm:text-sm font-bold text-[#276B45]">
+                          ${isIndep
+                            ? '太厲害喇！完全唔靠視覺提示都講齊全部 9 個故事元素、各種句子、唔同詞語同時間詞！🏆'
+                            : '你講齊晒全部 9 個故事元素、各種句子、唔同詞語同時間詞，講得非常生動完整！'}
+                        </p>
+                        ${!isIndep ? `
+                          <div class="pt-1">
+                            <button type="button" id="storyStepUpIndep" class="pill-gold rounded-full px-6 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer shadow-sm">
+                              🚀 進階挑戰（Increasing Step）：移除視覺提示再講一次 →
+                            </button>
+                          </div>
+                        ` : ''}
+                      </div>
+                    ` : ''}
+                  </div>
                 </div>
-              </div>
-            </div>
+              `;
+            })()}
           `}
         </div>
       `;
@@ -4729,44 +4782,89 @@
         }
       });
 
-      // Part 2: Progressive cue fading controls (step up / step down)
-      document.getElementById('storyCueMore')?.addEventListener('click', () => {
-        if (rt.storyCueStage > 1) {
-          rt.storyCueStage -= 1;
-          renderAll();
-        }
-      });
-      document.getElementById('storyCueLess')?.addEventListener('click', () => {
-        if (rt.storyCueStage < 4) {
-          rt.storyCueStage += 1;
-          renderAll();
-        }
-      });
-      document.querySelectorAll('[data-cue-stage]').forEach(b => b.addEventListener('click', () => {
-        rt.storyCueStage = Number(b.dataset.cueStage);
+      // Part 2: Adaptive Scaffolding Mode Controls (Visual / DS Prompt / IS Independent)
+      document.querySelectorAll('[data-p2-mode]').forEach(b => b.addEventListener('click', () => {
+        rt.storyP2Mode = b.dataset.p2Mode;
+        rt.storyP2Result = null;
         renderAll();
       }));
 
-      // Part 2: Checklists
-      document.querySelectorAll('[data-p2-g]').forEach(cb => cb.addEventListener('change', () => {
-        rt.storyPart2Grammar[cb.dataset.p2G] = cb.checked;
-        renderAll();
+      document.querySelectorAll('[data-p2-speak]').forEach(b => b.addEventListener('click', () => {
+        speakHK(b.dataset.p2Speak, 0.88);
       }));
-      document.querySelectorAll('[data-p2-conn]').forEach(cb => cb.addEventListener('change', () => {
-        rt.storyPart2Conn[cb.dataset.p2Conn] = cb.checked;
-        renderAll();
-      }));
-      document.querySelectorAll('[data-p2-cx]').forEach(cb => cb.addEventListener('change', () => {
-        rt.storyPart2Complex[cb.dataset.p2Cx] = cb.checked;
+
+      // Part 2: 9 Story Grammar Elements toggle pills
+      document.querySelectorAll('[data-p2-gtoggle]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.p2Gtoggle;
+        rt.storyPart2Grammar[k] = !rt.storyPart2Grammar[k];
+        if (rt.storyPart2Grammar[k]) playArticSfx('star');
         renderAll();
       }));
 
-      document.getElementById('storyRec')?.addEventListener('click', () => toggleRec(clipKey, `敘事小島：${st.title}`, renderAll));
-      document.getElementById('storyDone')?.addEventListener('click', () => {
-        const gN = NARRATIVE_9_ELEMENTS.filter(el => !!rt.storyPart2Grammar[`${st.id}_${el.id}`]).length;
-        const cN = NARRATIVE_CONNECTIVES.filter(c => !!rt.storyPart2Conn[`${st.id}_${c.id}`]).length;
-        const xN = NARRATIVE_COMPLEX_CHECKS.filter(c => !!rt.storyPart2Complex[`${st.id}_${c.id}`]).length;
-        awardMission('敘事小島', `完成${st.title}（9元素 ${gN}/9 · 連接詞 ${cN}/${NARRATIVE_CONNECTIVES.length} · 複句 ${xN}/${NARRATIVE_COMPLEX_CHECKS.length} · 提示階段 ${rt.storyCueStage}）`, 5);
+      // Part 2: 3 Concise Language Skill checks (各種句子 / 唔同詞語 / 時間詞)
+      document.querySelectorAll('[data-p2-extra]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.p2Extra;
+        rt.storyP2Extras[k] = !rt.storyP2Extras[k];
+        if (rt.storyP2Extras[k]) playArticSfx('star');
+        renderAll();
+      }));
+
+      // Part 2: 3-2-1 Countdown Recording
+      document.getElementById('storyRec')?.addEventListener('click', () => {
+        if (rt.recKey === clipKey) {
+          toggleRec(clipKey, `敘事小島：${st.title}`, renderAll);
+          return;
+        }
+        if (rt.storyP2Countdown > 0) return;
+        rt.storyP2Countdown = 3;
+        playArticSfx('star');
+        renderAll();
+        const tick = () => {
+          if (rt.storyP2Countdown > 1) {
+            rt.storyP2Countdown -= 1;
+            playArticSfx('star');
+            renderAll();
+            setTimeout(tick, 750);
+          } else {
+            rt.storyP2Countdown = 0;
+            toggleRec(clipKey, `敘事小島：${st.title}`, renderAll);
+          }
+        };
+        setTimeout(tick, 750);
+      });
+
+      // Part 2: Main Finish Evaluation (Auto DS Question Prompts if missed; Praise + IS Step-Up if complete)
+      document.getElementById('storyFinishBtn')?.addEventListener('click', () => {
+        const missed = NARRATIVE_9_ELEMENTS.filter(el => !rt.storyPart2Grammar[`${st.id}_${el.id}`]).map(el => el.id);
+        const extraIds = ['sentences', 'vocab', 'timewords'];
+        const extraDone = extraIds.filter(id => !!rt.storyP2Extras[`${st.id}_${id}`]).length;
+
+        if (missed.length > 0 || extraDone < 3) {
+          rt.storyP2Missed = missed;
+          rt.storyP2Mode = 'prompt'; // Decreasing Step: add visual cue + question prompt
+          rt.storyP2Result = 'retry';
+          playArticSfx('wrong');
+          renderAll();
+        } else {
+          rt.storyP2Missed = [];
+          rt.storyP2Result = 'complete';
+          playArticSfx('unlock');
+          speakHK('呢個故事好好聽！', 0.9);
+          const modeTxt = rt.storyP2Mode === 'independent' ? '無視覺提示獨立講' : rt.storyP2Mode === 'prompt' ? '視覺＋問題提示' : '視覺提示';
+          awardMission('敘事小島', `完成${st.title}（${modeTxt} · 9元素 9/9 · 各種句子/詞語/時間詞齊全）`, 5);
+          renderAll();
+        }
+      });
+
+      // Part 2: Increasing Step -> No Visual Cue Independent Retell Challenge
+      document.getElementById('storyStepUpIndep')?.addEventListener('click', () => {
+        rt.storyP2Mode = 'independent';
+        rt.storyP2Result = null;
+        rt.storyP2Missed = [];
+        NARRATIVE_9_ELEMENTS.forEach(el => { delete rt.storyPart2Grammar[`${st.id}_${el.id}`]; });
+        ['sentences', 'vocab', 'timewords'].forEach(id => { delete rt.storyP2Extras[`${st.id}_${id}`]; });
+        playArticSfx('star');
+        showToast('🚀 已進入「無視覺提示」進階挑戰！望住 4 格圖畫獨立再講一次啦！');
         renderAll();
       });
     }
