@@ -1051,8 +1051,10 @@
         sessionReview: 0
       },
       storyIdx: 0,
+      storyPickerOpen: true,
       storyPart: 1, // 1 = 排圖＋家長講故事與9元素提問 | 2 = 視覺提示講故事（逐步淡出）＋核對表
       storyShuffled: [2, 0, 3, 1],
+      storySwapIdx: -1,
       storyPicked: [],
       storyVerified: null,
       storyShowScript: true,
@@ -4083,8 +4085,8 @@
 
       return `
         <div class="space-y-5 animate-in">
-          <!-- Header + 10 TSA Story Picker -->
-          <div class="sb-panel rounded-[26px] p-5 space-y-4">
+          <!-- Header + Collapsible 10 TSA Story Picker (Screenshot 1 Style) -->
+          <div class="sb-panel rounded-[26px] p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-lg sm:text-xl font-extrabold text-[#3A2B1D]">📖 敘事小島 · TSA 故事敘述訓練</h2>
@@ -4093,27 +4095,47 @@
               <span class="pill-gold rounded-full px-3 py-1 text-xs font-extrabold">共 10 套 TSA 故事 · +5⭐</span>
             </div>
 
-            <!-- 10 TSA Stories Selector -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-              ${STORIES.map((s, i) => `
-                <button
-                  type="button"
-                  data-sidx="${i}"
-                  class="rounded-2xl px-2.5 py-2 text-left border-2 transition cursor-pointer flex items-center gap-2 ${i === rt.storyIdx
-                    ? 'bg-[#FFF2C6] border-[#D9A736] text-[#4C3205] shadow-xs'
-                    : 'bg-[#FFFDF8] border-[#EAE0CC] text-[#5F4F3F] hover:border-[#D9A736] hover:bg-[#FFF9E8]'}"
-                >
-                  <span class="text-lg shrink-0">${s.emoji}</span>
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-extrabold text-[#9A6B16]">TSA 故事 ${s.num}</div>
-                    <div class="text-xs font-extrabold truncate">${escapeHtml(s.title.replace(/[《》]/g, ''))}</div>
-                  </div>
-                </button>
-              `).join('')}
+            <!-- Collapsible Story Picker Box -->
+            <div class="rounded-2xl border-2 border-[#E6DAC4] bg-[#FFFDF8] p-3 space-y-3">
+              <button
+                type="button"
+                id="storyPickerToggle"
+                class="w-full rounded-xl border-2 border-[#1668B8] bg-white px-3.5 py-2 text-left flex items-center justify-between gap-2 cursor-pointer hover:bg-[#F5FAFF] transition"
+              >
+                <span class="text-xs sm:text-sm font-extrabold text-[#105396] flex items-center gap-1.5">
+                  <span class="text-[11px]">${rt.storyPickerOpen ? '▼' : '▶'}</span>
+                  <span>📚 自由更換題目：目前為「#${String(st.num).padStart(2, '0')} ${escapeHtml(st.title.replace(/[《》]/g, ''))}」（共 ${STORIES.length} 個故事可選）</span>
+                </span>
+                <span class="text-[11px] font-bold text-[#1668B8] shrink-0">${rt.storyPickerOpen ? '收起' : '展開'}</span>
+              </button>
+
+              ${rt.storyPickerOpen ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                  ${STORIES.map((s, i) => {
+                    const active = i === rt.storyIdx;
+                    const numStr = String(s.num).padStart(2, '0');
+                    const cleanTitle = s.title.replace(/[《》]/g, '');
+                    return `
+                      <button
+                        type="button"
+                        data-sidx="${i}"
+                        class="rounded-2xl p-2 text-left border-2 transition cursor-pointer flex items-center gap-2.5 ${active
+                          ? 'bg-[#E3F5FF] border-[#2696D4] text-[#173E59] shadow-xs'
+                          : 'bg-[#FFFDF8] border-[#E5DAC5] text-[#3A2B1D] hover:border-[#2696D4] hover:bg-[#F5FBFF]'}"
+                      >
+                        <img src="${s.panels[0]}" alt="${escapeHtml(cleanTitle)}" class="w-14 h-10 rounded-lg object-cover border border-black/10 shrink-0 bg-[#F4EFE5]" loading="lazy" />
+                        <div class="text-xs font-extrabold leading-snug line-clamp-2">
+                          #${numStr} ${escapeHtml(cleanTitle)}
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
             </div>
 
             <!-- Two-Part Switcher -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 data-story-part="1"
@@ -4146,53 +4168,107 @@
 
           ${part === 1 ? `
             <!-- ==================== PART 1 ==================== -->
-            <!-- 1A. Student Story Card Sequencing -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-4">
+            <!-- 1A. Student Story Card Sequencing (Screenshot 2 Horizontal 4-Card Layout) -->
+            <div class="sb-panel rounded-[26px] p-4 sm:p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">
-                    🧩 第一部分（1）｜學生排序故事卡：${escapeHtml(st.title)}
-                  </h3>
-                  <p class="text-xs text-[#7A6957]">請小朋友細心睇圖，按故事發生嘅先後次序依次點擊 4 張圖卡（1 → 4）</p>
-                </div>
-                <button type="button" id="storyReset" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔄 重新洗牌排圖</button>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">
+                  第一步：排圖卡次序 — 請先排好這 4 張故事圖卡的正確先後次序，再開始說故事。
+                </h3>
+                <button type="button" id="storySpeakGuide" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">
+                  🔊 聽指引
+                </button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                ${rt.storyShuffled.map(cIdx => {
+              <!-- 4 Horizontal Story Cards -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                ${rt.storyShuffled.map((cIdx, slotIdx) => {
                   const imgSrc = st.panels[cIdx];
-                  const pos = rt.storyPicked.indexOf(cIdx);
-                  const picked = pos !== -1;
-                  const isRightSpot = rt.storyVerified === true || (rt.storyVerified === false && pos === cIdx);
+                  const isSwapSelected = rt.storySwapIdx === slotIdx;
+                  const isRight = rt.storyVerified === true || (rt.storyVerified === false && cIdx === slotIdx);
+                  const isWrong = rt.storyVerified === false && cIdx !== slotIdx;
                   return `
-                    <button
-                      type="button"
-                      data-scard="${cIdx}"
-                      class="relative rounded-2xl overflow-hidden border-3 transition cursor-pointer text-left bg-white group ${picked
-                        ? (rt.storyVerified === false && !isRightSpot ? 'border-[#E06464] ring-2 ring-[#F5B5B5]' : 'border-[#D9A736] ring-2 ring-[#FCE59E] shadow-md')
-                        : 'border-[#E6DAC4] hover:border-[#D9A736]'}"
-                    >
-                      <img src="${imgSrc}" alt="故事圖卡" class="w-full aspect-[16/11] object-contain bg-[#FAF6EE] block" loading="lazy" />
-                      <span class="absolute top-2.5 left-2.5 w-9 h-9 rounded-full flex items-center justify-center text-sm font-extrabold shadow-md border-2 border-white ${picked
-                        ? (rt.storyVerified === false && !isRightSpot ? 'bg-[#E04F5F] text-white' : 'bg-[#F5BA42] text-[#4E3104]')
-                        : 'bg-white/90 text-[#8A7967]'}">
-                        ${picked ? pos + 1 : '?'}
-                      </span>
-                      ${picked ? `
-                        <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[11px] font-bold">
-                          第 ${pos + 1} 格（再㩒可取消）
-                        </span>
-                      ` : ''}
-                    </button>
+                    <div class="rounded-2xl border-2 bg-white overflow-hidden flex flex-col justify-between transition ${isSwapSelected
+                      ? 'border-[#1668B8] ring-2 ring-[#93C5FD] shadow-md'
+                      : isWrong
+                        ? 'border-[#E06464] ring-2 ring-[#FECACA]'
+                        : isRight && rt.storyVerified !== null
+                          ? 'border-[#34A86B] ring-2 ring-[#BBF7D0]'
+                          : 'border-[#E5DAC5]'}">
+                      <div class="p-2 pb-0">
+                        <div class="rounded-xl overflow-hidden border border-[#EAE0CC] bg-[#FAF6EE]">
+                          <img src="${imgSrc}" alt="故事圖卡 ${slotIdx + 1}" class="w-full aspect-[4/3] object-cover block" loading="lazy" />
+                        </div>
+                      </div>
+                      <div class="p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-1.5">
+                          <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 shadow-xs ${isWrong ? 'bg-[#E04F5F]' : isRight && rt.storyVerified === true ? 'bg-[#2F9E64]' : 'bg-[#0B83C5]'}">
+                            ${slotIdx + 1}
+                          </span>
+                          <div class="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              data-story-move-left="${slotIdx}"
+                              ${slotIdx === 0 ? 'disabled' : ''}
+                              class="w-9 h-8 rounded-full border-2 border-[#DDD2BC] bg-[#FFFDF8] hover:bg-[#FFF3D6] text-xs font-extrabold text-[#4A3B2C] flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed transition shadow-2xs"
+                              title="向左移一格"
+                            >◀</button>
+                            <button
+                              type="button"
+                              data-story-swap="${slotIdx}"
+                              class="h-8 px-3 rounded-full border-2 text-xs font-extrabold cursor-pointer transition shadow-2xs ${isSwapSelected
+                                ? 'bg-[#0B83C5] border-[#07669C] text-white'
+                                : rt.storySwapIdx !== -1
+                                  ? 'bg-[#E3F5FF] border-[#2696D4] text-[#0B5A8A] hover:bg-[#CBEBFF]'
+                                  : 'bg-[#FFFDF8] border-[#DDD2BC] text-[#4A3B2C] hover:bg-[#FFF3D6]'}"
+                            >${isSwapSelected ? '揀目標' : rt.storySwapIdx !== -1 ? '放呢度' : '調位'}</button>
+                            <button
+                              type="button"
+                              data-story-move-right="${slotIdx}"
+                              ${slotIdx === 3 ? 'disabled' : ''}
+                              class="w-9 h-8 rounded-full border-2 border-[#DDD2BC] bg-[#FFFDF8] hover:bg-[#FFF3D6] text-xs font-extrabold text-[#4A3B2C] flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed transition shadow-2xs"
+                              title="向右移一格"
+                            >▶</button>
+                          </div>
+                        </div>
+                        <p class="text-[11px] text-[#7A6957] text-center">點擊「調位」或 ◀▶ 排好先後次序</p>
+                      </div>
+                    </div>
                   `;
                 }).join('')}
+              </div>
+
+              <!-- Action Buttons Row (Screenshot 2 Style) -->
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  id="storyCheckOrder"
+                  class="rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold text-white cursor-pointer border-2 border-[#1B7DA0] bg-gradient-to-b from-[#4FB0D2] to-[#288EB3] hover:brightness-105 shadow-sm transition flex items-center gap-1.5"
+                >
+                  <span>✓</span>
+                  <span>檢查故事順序</span>
+                </button>
+                <button
+                  type="button"
+                  id="storyAutoArrange"
+                  class="pill-cream rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>✨</span>
+                  <span>由鍾姑娘協助排列</span>
+                </button>
+                <button
+                  type="button"
+                  id="storyReset"
+                  class="pill-cream rounded-full px-4 py-2.5 text-xs font-bold cursor-pointer ml-auto"
+                >
+                  🔄 重新洗牌
+                </button>
               </div>
 
               ${rt.storyVerified !== null ? `
                 <div class="rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold border-2 animate-in ${rt.storyVerified ? 'bg-[#E5F7ED] border-[#78C299] text-[#1D5E3B]' : 'bg-[#FDECEC] border-[#E39898] text-[#8E2626]'}">
                   ${rt.storyVerified
                     ? '🎉 故事排圖完全正確！而家家長可以照住下面嘅「建議故事」講一次畀小朋友聽，再一齊答 9 個故事文法元素問題！'
-                    : '次序仲爭少少喎～紅框嗰格可以再諗下邊幅係「開始背景」、邊幅係「發生意外」、邊幅係「最後結果」，再試多次！'}
+                    : '次序仲爭少少喎～紅框嗰幾張圖卡位置仲未啱，可以用「調位」或 ◀▶ 再調整，或者㩒「✨ 由鍾姑娘協助排列」！'}
                 </div>
               ` : ''}
             </div>
@@ -4452,9 +4528,15 @@
       const st = STORIES[rt.storyIdx] || STORIES[0];
       const clipKey = `story_${st.id}`;
 
+      document.getElementById('storyPickerToggle')?.addEventListener('click', () => {
+        rt.storyPickerOpen = !rt.storyPickerOpen;
+        renderAll();
+      });
+
       document.querySelectorAll('[data-sidx]').forEach(b => b.addEventListener('click', () => {
         rt.storyIdx = Number(b.dataset.sidx);
         rt.storyShuffled = shuffleStoryOrder();
+        rt.storySwapIdx = -1;
         rt.storyPicked = [];
         rt.storyVerified = null;
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -4466,30 +4548,73 @@
         renderAll();
       }));
 
+      document.getElementById('storySpeakGuide')?.addEventListener('click', () => {
+        speakHK('第一步，排圖卡次序。請先排好呢四張故事圖卡嘅正確先後次序，可以點擊調位或者左右箭咀移動，排好再撳檢查故事順序。', 0.88);
+      });
+
+      document.querySelectorAll('[data-story-move-left]').forEach(b => b.addEventListener('click', () => {
+        const slot = Number(b.dataset.storyMoveLeft);
+        if (slot > 0) {
+          const arr = rt.storyShuffled;
+          [arr[slot - 1], arr[slot]] = [arr[slot], arr[slot - 1]];
+          rt.storySwapIdx = -1;
+          rt.storyVerified = null;
+          playArticSfx('star');
+          renderAll();
+        }
+      }));
+
+      document.querySelectorAll('[data-story-move-right]').forEach(b => b.addEventListener('click', () => {
+        const slot = Number(b.dataset.storyMoveRight);
+        if (slot < 3) {
+          const arr = rt.storyShuffled;
+          [arr[slot], arr[slot + 1]] = [arr[slot + 1], arr[slot]];
+          rt.storySwapIdx = -1;
+          rt.storyVerified = null;
+          playArticSfx('star');
+          renderAll();
+        }
+      }));
+
+      document.querySelectorAll('[data-story-swap]').forEach(b => b.addEventListener('click', () => {
+        const slot = Number(b.dataset.storySwap);
+        if (rt.storySwapIdx === -1) {
+          rt.storySwapIdx = slot;
+        } else if (rt.storySwapIdx === slot) {
+          rt.storySwapIdx = -1;
+        } else {
+          const arr = rt.storyShuffled;
+          [arr[rt.storySwapIdx], arr[slot]] = [arr[slot], arr[rt.storySwapIdx]];
+          rt.storySwapIdx = -1;
+          rt.storyVerified = null;
+          playArticSfx('star');
+        }
+        renderAll();
+      }));
+
+      document.getElementById('storyCheckOrder')?.addEventListener('click', () => {
+        rt.storySwapIdx = -1;
+        rt.storyVerified = rt.storyShuffled.every((v, p) => v === p);
+        playArticSfx(rt.storyVerified ? 'unlock' : 'wrong');
+        renderAll();
+      });
+
+      document.getElementById('storyAutoArrange')?.addEventListener('click', () => {
+        rt.storyShuffled = [0, 1, 2, 3];
+        rt.storySwapIdx = -1;
+        rt.storyVerified = true;
+        playArticSfx('unlock');
+        showToast('✨ 鍾姑娘已幫你排好 1 → 4 正確故事順序！');
+        renderAll();
+      });
+
       document.getElementById('storyReset')?.addEventListener('click', () => {
         rt.storyShuffled = shuffleStoryOrder();
+        rt.storySwapIdx = -1;
         rt.storyPicked = [];
         rt.storyVerified = null;
         renderAll();
       });
-
-      document.querySelectorAll('[data-scard]').forEach(b => b.addEventListener('click', () => {
-        const idx = Number(b.dataset.scard);
-        const pos = rt.storyPicked.indexOf(idx);
-        if (pos !== -1) {
-          rt.storyPicked.splice(pos, 1);
-          rt.storyVerified = null;
-        } else {
-          rt.storyPicked.push(idx);
-          if (rt.storyPicked.length === 4) {
-            rt.storyVerified = rt.storyPicked.every((v, p) => v === p);
-            playArticSfx(rt.storyVerified ? 'unlock' : 'wrong');
-          } else {
-            playArticSfx('star');
-          }
-        }
-        renderAll();
-      }));
 
       document.getElementById('storyReadAll')?.addEventListener('click', () => {
         speakHK(st.suggestedStory.join(' '), 0.85);
