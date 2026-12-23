@@ -4360,21 +4360,20 @@
                       const refAns = st.answers[el.id] || '';
                       return `
                         <div class="rounded-2xl border-2 p-2.5 transition ${answered ? 'bg-[#ECFBF2] border-[#52B788]' : 'bg-white border-[#EAE0CC]'}">
-                          <div class="flex items-center gap-2.5">
+                          <div class="flex items-start gap-2.5">
                             <img src="images/narrative/cues/cue_${el.num}_full.webp" alt="${escapeHtml(el.name)}" class="w-12 h-14 rounded-xl object-contain bg-[#FAF6EE] border border-black/10 shrink-0" loading="lazy" />
                             <div class="flex-1 min-w-0 space-y-1.5">
                               <div class="text-xs sm:text-sm font-extrabold text-[#3A2B1D] flex items-center justify-between gap-1">
-                                <span>${escapeHtml(el.name)}</span>
+                                <span class="flex items-center gap-1.5">
+                                  <span>${escapeHtml(el.name)}</span>
+                                  <button type="button" data-p2-speak="${escapeHtml(el.fullQ)}" class="text-[#1668B8] hover:scale-110 transition cursor-pointer text-xs" title="讀出提示問題">🔊</button>
+                                </span>
                                 ${answered ? `<span class="text-[11px] font-extrabold text-[#1D7A4C]">⚡ +1 能量</span>` : ''}
                               </div>
+                              <div class="rounded-xl bg-[#FFF9E6] border border-[#EBD599] px-2.5 py-1.5 text-xs font-extrabold text-[#6E4706] leading-snug">
+                                ❓ ${escapeHtml(el.fullQ)}
+                              </div>
                               <div class="flex flex-wrap items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  data-p1-hint="${ckKey}"
-                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer transition ${hintOpen
-                                    ? 'bg-[#FFF3CC] border-[#DFAF3E] text-[#6E4706]'
-                                    : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#5A4837] hover:bg-[#FFF6DC]'}"
-                                >💡 提示問題</button>
                                 <button
                                   type="button"
                                   data-p1-answer="${ckKey}"
@@ -4382,13 +4381,19 @@
                                     ? 'bg-[#2F9E64] border-[#1F7A4A] text-white shadow-xs'
                                     : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#4A3B2C] hover:bg-[#E9F8EF] hover:border-[#52B788]'}"
                                 >✓ 已回答</button>
+                                <button
+                                  type="button"
+                                  data-p1-hint="${ckKey}"
+                                  class="rounded-full px-2.5 py-1 text-[11px] font-bold border cursor-pointer transition ${hintOpen
+                                    ? 'bg-[#E1F0FF] border-[#7AB5E8] text-[#125A9C]'
+                                    : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#7A6957] hover:bg-[#F5FAFF]'}"
+                                >${hintOpen ? '🙈 收起參考答案' : '💡 參考答案'}</button>
                               </div>
                             </div>
                           </div>
                           ${hintOpen ? `
-                            <div class="mt-2 rounded-xl bg-[#FFF9E6] border border-[#EBD599] px-3 py-2 text-xs space-y-1 animate-in">
-                              <div class="font-extrabold text-[#6E4706]">❓ ${escapeHtml(el.fullQ)}</div>
-                              <div class="text-[#5A4837]"><span class="font-bold text-[#9A5A16]">參考方向：</span>${escapeHtml(refAns)}</div>
+                            <div class="mt-2 rounded-xl bg-[#F2F8FF] border border-[#C6DFF7] px-3 py-1.5 text-xs text-[#2B4A68] animate-in">
+                              <span class="font-extrabold text-[#125A9C]">參考方向：</span>${escapeHtml(refAns)}
                             </div>
                           ` : ''}
                         </div>
