@@ -3378,7 +3378,9 @@
               ? (a.step2Unlocked ? 'bg-[#E2F6EB] border-[#78C299] text-[#1D5E3B]' : 'bg-[#FFF3CC] border-[#DFAF3E] text-[#5C3D06]')
               : (a.level === 1 ? 'bg-[#F3EFE6] border-[#DFD6C5] text-[#8C7E6E]' : a.step2Unlocked ? 'bg-[#E2F6EB] border-[#78C299] text-[#1D5E3B]' : 'bg-[#FFF3CC] border-[#DFAF3E] text-[#5C3D06]')}">
               ${treasureMode
-                ? (a.step2Unlocked ? '步驟 1｜大圖搵到喇 ✓' : '步驟 1｜大圖㩒目標物品')
+                ? (a.level === 1
+                    ? (a.step2Unlocked ? '步驟 1｜大圖搵到喇 ✓' : '步驟 1｜大圖㩒目標物品')
+                    : (a.step2Unlocked ? '步驟 1｜尋寶＋搵字完成 ✓' : a.treasureFound ? `步驟 1｜揀目標字 (${foundCount}/${totalTargets})` : '步驟 1｜大圖尋寶 → 揀目標字'))
                 : (a.level === 1 ? '步驟 1｜單字免搵字 ✓' : a.step2Unlocked ? '步驟 1｜搵齊目標字 ✓' : '步驟 1｜搵出目標字')}
             </div>
             <div class="rounded-xl py-2 px-2 border ${!a.step2Unlocked ? 'bg-[#F5F1E9] border-[#E4DCCA] text-[#9A8E7F]' : litCount === 5 ? 'bg-[#E2F6EB] border-[#78C299] text-[#1D5E3B]' : 'bg-[#FFF3CC] border-[#DFAF3E] text-[#5C3D06]'}">
@@ -3448,9 +3450,9 @@
 
               ${a.treasureFlashAnim ? `
                 <div class="rounded-xl bg-[#FFF6D4] border-2 border-[#E7B537] px-4 py-2.5 text-sm font-extrabold text-[#6E4404] text-center animate-in">
-                  ✨ 搵中「${escapeHtml(card.text)}」喇！睇住佢閃一閃，即刻準備讀出來…
+                  ✨ 搵中「${escapeHtml(card.text)}」喇！睇住佢閃一閃…
                 </div>
-              ` : a.treasureFound ? `
+              ` : a.treasureFound ? (a.level === 1 ? `
                 <div class="rounded-2xl bg-gradient-to-r from-[#E5F7ED] to-[#F3FBF6] border-2 border-[#78C299] p-4 text-center space-y-1.5 animate-in">
                   <div class="text-xs sm:text-sm font-extrabold text-[#1D5E3B]">
                     🎉 叻叻！搵到「${escapeHtml(card.text)}」喇！而家跟住大聲讀出來啦！
@@ -3460,13 +3462,61 @@
                   </div>
                   <div class="text-sm sm:text-base font-mono font-extrabold text-[#9A5A3E]">${escapeHtml(card.jyutping)}</div>
                 </div>
-              ` : a.wrongHint ? `
+              ` : `
+                <!-- Levels 2-4: After finding item in big picture, pick the target phoneme character(s)! -->
+                <div class="rounded-2xl bg-[#FFFBF2] border-2 border-[#E3C88C] p-4 sm:p-5 space-y-3 animate-in">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">
+                      🔍 搵到「${escapeHtml(card.text)}」喇！而家揀出包含「/${escapeHtml(p.symbol)}/ ${escapeHtml(p.nickname)}」嘅字：
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold ${foundCount === totalTargets ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">
+                      已搵到 ${foundCount} / ${totalTargets} 個目標字
+                    </span>
+                  </div>
+
+                  <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 items-center py-1">
+                    ${chars.map((ch, idx) => {
+                      if (isPunctuationChar(ch)) {
+                        return `<span class="text-xl sm:text-2xl font-extrabold text-[#8A7967] px-0.5 select-none">${escapeHtml(ch)}</span>`;
+                      }
+                      const isFound = a.foundIndices.includes(idx);
+                      const isShaking = a.shakeIdx === idx;
+                      return `
+                        <button
+                          type="button"
+                          data-char-idx="${idx}"
+                          ${isFound ? 'disabled' : ''}
+                          class="w-14 h-14 sm:w-16 sm:h-16 text-2xl sm:text-3xl rounded-2xl border-2 font-extrabold flex items-center justify-center transition select-none ${isFound
+                            ? 'bg-[#DFF6EA] border-[#4CAF7A] text-[#145C36] shadow-sm tile-pop cursor-default'
+                            : `bg-white border-[#DFD2B8] border-b-[4px] border-b-[#CFC0A2] text-[#3A2B1D] hover:bg-[#FFF6DC] hover:border-[#D9A736] cursor-pointer ${isShaking ? 'tile-shake bg-[#FDECEC] border-[#DF8B8B]' : ''}`}"
+                        >
+                          ${escapeHtml(ch)}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${a.wrongHint ? `
+                    <div class="rounded-xl bg-[#FFF1F1] border border-[#EAB4B4] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#9C2E2E] text-center animate-in">
+                      💛 ${escapeHtml(a.wrongHint)}
+                    </div>
+                  ` : ''}
+
+                  ${a.step2Unlocked ? `
+                    <div class="rounded-xl bg-[#E5F7ED] border border-[#78C299] px-3.5 py-2 text-xs sm:text-sm font-extrabold text-[#1D5E3B] text-center animate-in">
+                      🎉 太醒目喇！大圖尋寶同目標字全部搵齊，步驟 2 同步驟 3 已經解鎖，可以大聲跟讀啦！
+                    </div>
+                  ` : `
+                    <p class="text-xs text-center text-[#8A7967]">💡 揀中所有包含「/${escapeHtml(p.symbol)}/」嘅目標字後，就會解鎖下面嘅示範朗讀同 5 粒星跟讀！</p>
+                  `}
+                </div>
+              `) : a.wrongHint ? `
                 <div class="rounded-xl bg-[#FFF1F1] border border-[#EAB4B4] px-3.5 py-2 text-xs sm:text-sm font-bold text-[#9C2E2E] text-center animate-in">
                   💛 ${escapeHtml(a.wrongHint)}
                 </div>
               ` : `
                 <p class="text-xs text-center text-[#8A7967]">
-                  💡 直接喺大圖㩒中「${escapeHtml(card.text)}」${card.emoji ? ` ${escapeHtml(card.emoji)}` : ''}，正確物件會閃一閃，然後自動解鎖下面嘅示範朗讀同 5 粒星跟讀！
+                  💡 直接喺大圖㩒中「${escapeHtml(card.text)}」${card.emoji ? ` ${escapeHtml(card.emoji)}` : ''}，正確物件會閃一閃，${a.level === 1 ? '然後自動解鎖下面嘅示範朗讀同 5 粒星跟讀！' : '然後再揀出目標字方塊解鎖跟讀！'}
                 </p>
               `}
             ` : a.level === 1 ? `
@@ -3804,14 +3854,16 @@
         renderAll();
         syncArticZoomOverlay();
 
-        // Let the targeted item flash clearly first, then unlock Step 2 for reading
+        // Let the targeted item flash clearly first, then unlock Step 2 (Level 1) or reveal target character tiles (Levels 2-4)
         const expectedPos = a.queuePos;
         const expectedPid = a.phonemeId;
         const expectedLv = a.level;
         a.treasureFlashTimer = setTimeout(() => {
           if (rt.artic.screen !== 'practice' || rt.artic.queuePos !== expectedPos || rt.artic.phonemeId !== expectedPid || rt.artic.level !== expectedLv) return;
           rt.artic.treasureFlashAnim = false;
-          rt.artic.step2Unlocked = true;
+          if (expectedLv === 1) {
+            rt.artic.step2Unlocked = true;
+          }
           rt.artic.treasureFlashTimer = null;
           if (fromZoom) closeArticZoomModal();
           renderAll();
