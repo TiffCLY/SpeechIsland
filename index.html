@@ -584,61 +584,116 @@
 
     const VOICE_HUMMING_DATA = {
       title: '哼聲共鳴練習（Humming）',
+      demoImg: 'images/voice/demo_humming.webp',
       cue: '輕輕合埋雙唇發「唔——（mmm）」聲，感受嘴唇同鼻樑周圍有輕微震動，喉嚨保持完全放鬆，然後順勢滑入後面嘅字音，唔好用喉嚨「谷」聲。',
       levels: [
         { lv: 1, label: 'L1｜/m-/ 哼聲滑音', short: 'L1 /m-/', items: [
-          { text: '唔——媽', emoji: '👩' }, { text: '唔——咩', emoji: '🐑' }, { text: '唔——咪', emoji: '🎤' },
-          { text: '唔——毛', emoji: '🪶' }, { text: '唔——門', emoji: '🚪' }, { text: '唔——明', emoji: '☀️' }
+          { text: '唔——媽', emoji: '👩', img: 'images/voice/hum_mom.webp' },
+          { text: '唔——咩', emoji: '🐑', img: 'images/voice/hum_sheep.webp' },
+          { text: '唔——咪', emoji: '🐝', img: 'images/voice/hum_bee.webp' },
+          { text: '唔——毛', emoji: '🪶', img: 'images/voice/hum_feather.webp' },
+          { text: '唔——門', emoji: '🚪', img: 'images/voice/hum_door.webp' },
+          { text: '唔——明', emoji: '✨', img: 'images/voice/hum_starry_sky.webp' }
         ]},
         { lv: 2, label: 'L2｜單音詞', short: 'L2 單音詞', items: [
-          { text: '貓', emoji: '🐱' }, { text: '馬', emoji: '🐴' }, { text: '門', emoji: '🚪' }, { text: '麵', emoji: '🍜' }, { text: '米', emoji: '🍚' },
-          { text: '梅', emoji: '🌸' }, { text: '毛', emoji: '🪶' }, { text: '舞', emoji: '💃' }, { text: '霧', emoji: '🌫️' }, { text: '網', emoji: '🕸️' }
+          { text: '貓', emoji: '🐱', img: 'images/voice/hum_cat.webp' },
+          { text: '馬', emoji: '🐴', img: 'images/voice/hum_horse.webp' },
+          { text: '門', emoji: '🚪', img: 'images/voice/hum_door.webp' },
+          { text: '麵', emoji: '🍜', img: 'images/voice/hum_noodles.webp' },
+          { text: '米', emoji: '🍚', img: 'images/voice/hum_rice.webp' },
+          { text: '梅', emoji: '🌸', img: 'images/voice/hum_plum.webp' },
+          { text: '毛', emoji: '🪶', img: 'images/voice/hum_feather.webp' },
+          { text: '舞', emoji: '💃', img: 'images/voice/hum_dance.webp' },
+          { text: '霧', emoji: '🌫️', img: 'images/voice/hum_mist.webp' },
+          { text: '網', emoji: '🕸️', img: 'images/voice/hum_web.webp' }
         ]},
         { lv: 3, label: 'L3｜雙音詞', short: 'L3 雙音詞', items: [
-          { text: '媽媽', emoji: '👩' }, { text: '貓咪', emoji: '🐱' }, { text: '眉毛', emoji: '👀' }, { text: '美味', emoji: '😋' }, { text: '慢慢', emoji: '🐢' },
-          { text: '螞蟻', emoji: '🐜' }, { text: '綿羊', emoji: '🐑' }, { text: '門鈴', emoji: '🔔' }, { text: '芒果', emoji: '🥭' }, { text: '玫瑰', emoji: '🌹' }
+          { text: '媽媽', emoji: '👩', img: 'images/voice/hum_mom.webp' },
+          { text: '貓咪', emoji: '🐱', img: 'images/voice/hum_kitten.webp' },
+          { text: '眉毛', emoji: '👀', img: 'images/voice/hum_mom.webp' },
+          { text: '美味', emoji: '😋', img: 'images/voice/hum_bread.webp' },
+          { text: '慢慢', emoji: '🐛', img: 'images/voice/hum_caterpillar.webp' },
+          { text: '螞蟻', emoji: '🐜', img: 'images/voice/hum_ant.webp' },
+          { text: '綿羊', emoji: '🐑', img: 'images/voice/hum_sheep.webp' },
+          { text: '門鈴', emoji: '🔔', img: 'images/voice/hum_doorbell.webp' },
+          { text: '芒果', emoji: '🥭', img: 'images/voice/hum_mango.webp' },
+          { text: '玫瑰', emoji: '🌹', img: 'images/voice/hum_rose.webp' }
         ]},
         { lv: 4, label: 'L4｜多音詞', short: 'L4 多音詞', items: [
-          { text: '毛毛蟲', emoji: '🐛' }, { text: '棉花糖', emoji: '☁️' }, { text: '芒果雪糕', emoji: '🍨' }, { text: '美味麵包', emoji: '🥖' },
-          { text: '迷你木馬', emoji: '🎠' }, { text: '美麗玫瑰', emoji: '🌹' }, { text: '滿天星星', emoji: '✨' }, { text: '漫步海邊', emoji: '🏖️' }
+          { text: '毛毛蟲', emoji: '🐛', img: 'images/voice/hum_caterpillar.webp' },
+          { text: '棉花糖', emoji: '☁️', img: 'images/voice/hum_cotton_candy.webp' },
+          { text: '芒果雪糕', emoji: '🍨', img: 'images/voice/hum_mango_icecream.webp' },
+          { text: '美味麵包', emoji: '🥖', img: 'images/voice/hum_bread.webp' },
+          { text: '迷你木馬', emoji: '🎠', img: 'images/voice/hum_rocking_horse.webp' },
+          { text: '美麗玫瑰', emoji: '🌹', img: 'images/voice/hum_rose.webp' },
+          { text: '滿天星星', emoji: '✨', img: 'images/voice/hum_starry_sky.webp' },
+          { text: '漫步海邊', emoji: '🏖️', img: 'images/voice/hum_beach.webp' }
         ]},
         { lv: 5, label: 'L5｜句子', short: 'L5 句子', isSentence: true, items: [
-          { text: '媽媽買咗美味嘅芒果同麵包。', emoji: '🥭' },
-          { text: '毛毛蟲慢慢爬上美麗嘅玫瑰花。', emoji: '🐛' },
-          { text: '妹妹同貓咪喺門口等媽媽返嚟。', emoji: '🐱' },
-          { text: '綿羊喺草地慢慢行，望住滿天星星。', emoji: '🐑' },
-          { text: '我哋一齊食棉花糖，睇迷霧慢慢散開。', emoji: '☁️' }
+          { text: '媽媽買咗美味嘅芒果同麵包。', emoji: '🥭', img: 'images/voice/hum_mango.webp' },
+          { text: '毛毛蟲慢慢爬上美麗嘅玫瑰花。', emoji: '🐛', img: 'images/voice/hum_caterpillar.webp' },
+          { text: '妹妹同貓咪喺門口等媽媽返嚟。', emoji: '🐱', img: 'images/voice/hum_kitten.webp' },
+          { text: '綿羊喺草地慢慢行，望住滿天星星。', emoji: '🐑', img: 'images/voice/hum_sheep.webp' },
+          { text: '我哋一齊食棉花糖，睇迷霧慢慢散開。', emoji: '☁️', img: 'images/voice/hum_cotton_candy.webp' }
         ]}
       ]
     };
 
     const VOICE_YAWNSIGH_DATA = {
       title: '打呵欠式嘆氣練習（Yawn-Sigh）',
+      demoImg: 'images/voice/demo_yawnsigh.webp',
       cue: '像啱啱瞓醒咁輕輕「打一個大呵欠」（感覺喉嚨打開、下巴放鬆），然後順住呼氣輕柔咁「嘆一口氣」，用最舒服、唔擠壓喉嚨嘅方式帶出 /h-/ 音。',
       levels: [
         { lv: 1, label: 'L1｜/h-/ 呵欠嘆氣', short: 'L1 /h-/', items: [
-          { text: '哈', emoji: '😌' }, { text: '呵', emoji: '😮‍💨' }, { text: '希', emoji: '🌟' },
-          { text: '海', emoji: '🌊' }, { text: '好', emoji: '👍' }, { text: '輕', emoji: '🪶' }
+          { text: '哈', emoji: '😌', img: 'images/voice/demo_yawnsigh.webp' },
+          { text: '呵', emoji: '😮‍💨', img: 'images/voice/demo_yawnsigh.webp' },
+          { text: '希', emoji: '🌻', img: 'images/voice/yawn_sunflower.webp' },
+          { text: '海', emoji: '🌊', img: 'images/voice/yawn_sea.webp' },
+          { text: '好', emoji: '🎈', img: 'images/voice/yawn_balloon.webp' },
+          { text: '輕', emoji: '🪶', img: 'images/voice/yawn_feather_light.webp' }
         ]},
         { lv: 2, label: 'L2｜單音詞', short: 'L2 單音詞', items: [
-          { text: '海', emoji: '🌊' }, { text: '河', emoji: '🏞️' }, { text: '蝦', emoji: '🦐' }, { text: '蟹', emoji: '🦀' },
-          { text: '熊', emoji: '🐻' }, { text: '猴', emoji: '🐒' }, { text: '鞋', emoji: '👟' }, { text: '好', emoji: '👍' },
-          { text: '紅', emoji: '❤️' }, { text: '香', emoji: '🌸' }, { text: '開', emoji: '🚪' }, { text: '氣', emoji: '💨' }
+          { text: '海', emoji: '🌊', img: 'images/voice/yawn_sea.webp' },
+          { text: '河', emoji: '🏞️', img: 'images/voice/yawn_river.webp' },
+          { text: '蝦', emoji: '🦐', img: 'images/voice/yawn_shrimp.webp' },
+          { text: '蟹', emoji: '🦀', img: 'images/voice/yawn_crab.webp' },
+          { text: '熊', emoji: '🐻', img: 'images/voice/yawn_bear.webp' },
+          { text: '猴', emoji: '🐒', img: 'images/voice/yawn_monkey.webp' },
+          { text: '鞋', emoji: '👟', img: 'images/voice/yawn_shoes.webp' },
+          { text: '好', emoji: '🌻', img: 'images/voice/yawn_sunflower.webp' },
+          { text: '紅', emoji: '🍎', img: 'images/voice/yawn_apple.webp' },
+          { text: '香', emoji: '🍌', img: 'images/voice/yawn_banana.webp' },
+          { text: '開', emoji: '🎈', img: 'images/voice/yawn_balloon.webp' },
+          { text: '氣', emoji: '🪶', img: 'images/voice/yawn_feather_light.webp' }
         ]},
         { lv: 3, label: 'L3｜雙音詞', short: 'L3 雙音詞', items: [
-          { text: '開心', emoji: '😊' }, { text: '海邊', emoji: '🏖️' }, { text: '海豚', emoji: '🐬' }, { text: '河馬', emoji: '🦛' }, { text: '熊貓', emoji: '🐼' },
-          { text: '香蕉', emoji: '🍌' }, { text: '紅豆', emoji: '🫘' }, { text: '氣球', emoji: '🎈' }, { text: '校巴', emoji: '🚌' }, { text: '輕輕', emoji: '🪶' }
+          { text: '開心', emoji: '🎈', img: 'images/voice/yawn_balloon.webp' },
+          { text: '海邊', emoji: '🌊', img: 'images/voice/yawn_sea.webp' },
+          { text: '海豚', emoji: '🐬', img: 'images/voice/yawn_dolphin.webp' },
+          { text: '河馬', emoji: '🦛', img: 'images/voice/yawn_hippo.webp' },
+          { text: '熊貓', emoji: '🐼', img: 'images/voice/yawn_panda.webp' },
+          { text: '香蕉', emoji: '🍌', img: 'images/voice/yawn_banana.webp' },
+          { text: '紅豆', emoji: '🫘', img: 'images/voice/yawn_red_bean.webp' },
+          { text: '氣球', emoji: '🎈', img: 'images/voice/yawn_balloon.webp' },
+          { text: '校巴', emoji: '🚌', img: 'images/voice/yawn_school_bus.webp' },
+          { text: '輕輕', emoji: '🪶', img: 'images/voice/yawn_feather_light.webp' }
         ]},
         { lv: 4, label: 'L4｜多音詞', short: 'L4 多音詞', items: [
-          { text: '漢堡包', emoji: '🍔' }, { text: '向日葵', emoji: '🌻' }, { text: '海洋公園', emoji: '🎡' }, { text: '海底世界', emoji: '🐠' },
-          { text: '好朋友', emoji: '🤝' }, { text: '開開心心', emoji: '🎉' }, { text: '香噴噴', emoji: '😋' }, { text: '紅蘋果', emoji: '🍎' }
+          { text: '漢堡包', emoji: '🍔', img: 'images/voice/yawn_burger.webp' },
+          { text: '向日葵', emoji: '🌻', img: 'images/voice/yawn_sunflower.webp' },
+          { text: '海洋公園', emoji: '🎡', img: 'images/voice/yawn_ferris_wheel.webp' },
+          { text: '海底世界', emoji: '🦭', img: 'images/voice/yawn_sea_lion.webp' },
+          { text: '好朋友', emoji: '🐻', img: 'images/voice/yawn_bear.webp' },
+          { text: '開開心心', emoji: '🎈', img: 'images/voice/yawn_balloon.webp' },
+          { text: '香噴噴', emoji: '🍔', img: 'images/voice/yawn_burger.webp' },
+          { text: '紅蘋果', emoji: '🍎', img: 'images/voice/yawn_apple.webp' }
         ]},
         { lv: 5, label: 'L5｜句子', short: 'L5 句子', isSentence: true, items: [
-          { text: '海邊嘅空氣好清新，海豚開開心心跳起嚟。', emoji: '🐬' },
-          { text: '熊貓同河馬喺河邊飲水，好舒服呀。', emoji: '🐼' },
-          { text: '好朋友一齊搭校巴去海洋公園睇海獅。', emoji: '🚌' },
-          { text: '香噴噴嘅漢堡包同紅豆沙真係好好味。', emoji: '🍔' },
-          { text: '輕輕吸一口氣，向住向日葵微笑。', emoji: '🌻' }
+          { text: '海邊嘅空氣好清新，海豚開開心心跳起嚟。', emoji: '🐬', img: 'images/voice/yawn_dolphin.webp' },
+          { text: '熊貓同河馬喺河邊飲水，好舒服呀。', emoji: '🐼', img: 'images/voice/yawn_panda.webp' },
+          { text: '好朋友一齊搭校巴去海洋公園睇海獅。', emoji: '🚌', img: 'images/voice/yawn_school_bus.webp' },
+          { text: '香噴噴嘅漢堡包同紅豆沙真係好好味。', emoji: '🍔', img: 'images/voice/yawn_burger.webp' },
+          { text: '輕輕吸一口氣，向住向日葵微笑。', emoji: '🌻', img: 'images/voice/yawn_sunflower.webp' }
         ]}
       ]
     };
@@ -6447,13 +6502,13 @@
 
       return `
         <div class="sb-panel rounded-[26px] p-5 sm:p-6 space-y-5">
-          <!-- Verbal Cue Card -->
-          <div class="rounded-2xl bg-gradient-to-r ${accentBg} border-2 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <div class="w-16 h-16 rounded-2xl bg-white border border-black/5 shadow-xs flex items-center justify-center text-4xl shrink-0">
-              ${isHum ? '🐝' : '🌬️'}
+          <!-- Verbal Cue Card with Custom Watercolor Demo Illustration -->
+          <div class="rounded-2xl bg-gradient-to-r ${accentBg} border-2 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-white border border-black/5 shadow-xs flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+              ${data.demoImg ? `<img src="${data.demoImg}" alt="${escapeHtml(data.title)}" class="w-full h-full object-contain" />` : `<span class="text-4xl">${isHum ? '🐝' : '🌬️'}</span>`}
             </div>
-            <div class="flex-1 space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
+            <div class="flex-1 space-y-1.5 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${cueBadgeCls}">💡 鍾姑娘發聲口訣（Verbal Cue）</span>
                 <button type="button" data-voice-speak-cue="${kind}" class="pill-cream rounded-full px-3 py-1 text-xs font-extrabold cursor-pointer">🔊 朗讀口訣</button>
               </div>
@@ -6483,9 +6538,11 @@
               const isDone = !!doneMap[key];
               if (activeLvObj.isSentence) {
                 return `
-                  <button type="button" data-voice-item="${key}" data-voice-text="${escapeHtml(it.text)}" class="rounded-2xl p-4 border-2 text-left transition cursor-pointer flex items-center justify-between gap-3 ${isDone ? 'bg-[#E8F8EF] border-[#44A870] shadow-xs' : 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#5CA4DA]'}">
+                  <button type="button" data-voice-item="${key}" data-voice-text="${escapeHtml(it.text)}" class="rounded-2xl p-3.5 sm:p-4 border-2 text-left transition cursor-pointer flex items-center justify-between gap-3 ${isDone ? 'bg-[#E8F8EF] border-[#44A870] shadow-xs' : 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#5CA4DA]'}">
                     <div class="flex items-center gap-3 min-w-0">
-                      <span class="w-11 h-11 rounded-2xl bg-white border border-black/5 flex items-center justify-center text-2xl shrink-0">${it.emoji}</span>
+                      <span class="w-14 h-14 rounded-2xl bg-white border border-black/5 p-1 flex items-center justify-center shrink-0 overflow-hidden">
+                        ${it.img ? `<img src="${it.img}" alt="${escapeHtml(it.text)}" class="w-full h-full object-contain" />` : `<span class="text-2xl">${it.emoji}</span>`}
+                      </span>
                       <div class="space-y-0.5 min-w-0">
                         <div class="text-xs font-extrabold text-[#7A6957]">句子 ${idx + 1}</div>
                         <div class="text-sm sm:text-base font-extrabold text-[#38291A] leading-snug">${escapeHtml(it.text)}</div>
@@ -6498,8 +6555,10 @@
                 `;
               }
               return `
-                <button type="button" data-voice-item="${key}" data-voice-text="${escapeHtml(it.text)}" class="rounded-2xl p-3.5 border-2 text-center transition cursor-pointer flex flex-col items-center justify-center gap-1.5 ${isDone ? 'bg-[#E8F8EF] border-[#44A870] shadow-xs scale-[1.01]' : 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#5CA4DA]'}">
-                  <span class="text-3xl">${it.emoji}</span>
+                <button type="button" data-voice-item="${key}" data-voice-text="${escapeHtml(it.text)}" class="rounded-2xl p-3 border-2 text-center transition cursor-pointer flex flex-col items-center justify-center gap-1.5 ${isDone ? 'bg-[#E8F8EF] border-[#44A870] shadow-xs scale-[1.01]' : 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#5CA4DA]'}">
+                  <div class="w-16 h-16 rounded-2xl bg-white border border-black/5 p-1 flex items-center justify-center overflow-hidden">
+                    ${it.img ? `<img src="${it.img}" alt="${escapeHtml(it.text)}" class="w-full h-full object-contain" />` : `<span class="text-3xl">${it.emoji}</span>`}
+                  </div>
                   <span class="text-base sm:text-lg font-extrabold text-[#38291A]">${escapeHtml(it.text)}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-[#2E9E62] text-white' : 'bg-[#F2F6FA] text-[#456D91]'}">
                     ${isDone ? '✓ 已讀' : '完成打勾'}
@@ -6606,8 +6665,13 @@
                   <button type="button" id="mptSpeakCueBtn" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔊 朗讀指示</button>
                 </div>
 
-                <div class="rounded-2xl bg-[#F2FAF8] border-2 border-[#BFE3DC] p-4 text-xs sm:text-sm font-bold text-[#1E5C4E] text-left leading-relaxed">
-                  💡 <strong>做法：</strong>先坐直放鬆膊頭，用肚仔深吸一口氣，然後撳「開始計時」同時用最舒服、柔和嘅聲線拉長發<strong>「啊——（/a:/）」</strong>聲，直到氣用完就即刻撳「停！」。記住唔好用喉嚨「谷」聲或者大嗌呀！
+                <div class="rounded-2xl bg-[#F2FAF8] border-2 border-[#BFE3DC] p-4 flex flex-col sm:flex-row items-center gap-4 text-left">
+                  <div class="w-28 h-28 rounded-2xl bg-white border border-[#CDE8E2] p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+                    <img src="images/voice/demo_mpt.webp" alt="MPT 最長發聲時間示範" class="w-full h-full object-contain" />
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-[#1E5C4E] leading-relaxed">
+                    💡 <strong>做法：</strong>先坐直放鬆膊頭，用肚仔深吸一口氣，然後撳「開始計時」同時用最舒服、柔和嘅聲線拉長發<strong>「啊——（/a:/）」</strong>聲，直到氣用完就即刻撳「停！」。記住唔好用喉嚨「谷」聲或者大嗌呀！
+                  </div>
                 </div>
 
                 <!-- Stopwatch Display -->
