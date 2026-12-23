@@ -6492,7 +6492,7 @@
                       </div>
                     </div>
                     <span class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold ${isDone ? 'bg-[#2E9E62] text-white' : 'bg-[#EDF5FC] text-[#286BA8]'}">
-                      ${isDone ? '✓ 已練習' : '🔊 跟讀'}
+                      ${isDone ? '✓ 已完成' : '點選打勾'}
                     </span>
                   </button>
                 `;
@@ -6502,7 +6502,7 @@
                   <span class="text-3xl">${it.emoji}</span>
                   <span class="text-base sm:text-lg font-extrabold text-[#38291A]">${escapeHtml(it.text)}</span>
                   <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-[#2E9E62] text-white' : 'bg-[#F2F6FA] text-[#456D91]'}">
-                    ${isDone ? '✓ 已讀' : '🔊 讀一次'}
+                    ${isDone ? '✓ 已讀' : '完成打勾'}
                   </span>
                 </button>
               `;
@@ -6913,13 +6913,11 @@
         renderAll();
       }));
 
-      // Click a drill item to hear Cantonese model & mark practiced
+      // Click a drill item to silently toggle checked state (no TTS audio)
       document.querySelectorAll('[data-voice-item]').forEach(b => b.addEventListener('click', () => {
         const key = b.dataset.voiceItem;
-        const txt = b.dataset.voiceText || '';
-        if (key.startsWith('humming_')) rt.voiceHumDone[key] = true;
-        else rt.voiceYawnDone[key] = true;
-        speakHK(txt.replace(/——/g, '，'), 0.85);
+        if (key.startsWith('humming_')) rt.voiceHumDone[key] = !rt.voiceHumDone[key];
+        else rt.voiceYawnDone[key] = !rt.voiceYawnDone[key];
         renderAll();
       }));
 
