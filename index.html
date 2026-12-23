@@ -1060,6 +1060,7 @@
       storyShowScript: true,
       storyShowAns: false,
       storyPart1Checks: {},
+      storyPart1OpenHints: {},
       storyCueStage: 1, // 1=完整視覺提示 | 2=保留故事文法元素 | 3=保留問題提示 | 4=全淡出
       storyPart2Grammar: {},
       storyPart2Conn: {},
@@ -4273,75 +4274,146 @@
               ` : ''}
             </div>
 
-            <!-- 1B. Parent Suggested Story Script -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">📖 第一部分（2）｜家長建議故事欄位（畀家長跟住講）</h3>
-                  <p class="text-xs text-[#7A6957]">家長可配合排好嘅 4 格故事卡生動講出故事，並強調時間、人物感受、內心諗法同連接詞。</p>
+            <!-- 1B & 1C. Therapist Warmup + Suggested Story + Two-Column 2x2 Cards & 9-Element Q&A + Magic Energy Bar -->
+            <div class="sb-panel rounded-[26px] p-4 sm:p-5 space-y-4">
+              <!-- Therapist Warmup Intro Banner (Screenshot 2 Top) -->
+              <div class="rounded-2xl bg-[#FFFDF2] border-2 border-[#EED783] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <img src="${IMG_MS_CHUNG}" alt="鍾姑娘" class="w-12 h-12 rounded-full object-cover border-2 border-[#EED783] bg-white shrink-0 shadow-xs" />
+                  <div class="space-y-1">
+                    <div class="text-sm sm:text-base font-extrabold text-[#125A9C]">
+                      示範故事：${escapeHtml(st.title)} · 思考元素問答熱身
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#5A4837] leading-relaxed">
+                      已按正確順序排列好故事文法元素！請家長引導孩子（或自己思考）逐項回答右方問題，有需要可按「💡 提示問題」或點按「示範故事內容」朗讀故事讓孩子聆聽理解。每次按下「✓ 已回答」，即會為下方按鈕注入魔法能量！
+                    </p>
+                  </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <button type="button" id="storyReadAll" class="pill-gold rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔊 粵語朗讀故事</button>
-                  <button type="button" id="storyStopRead" class="pill-cream rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">⏹️ 停止</button>
-                  <button type="button" id="storyToggleScript" class="pill-cream rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">
-                    ${rt.storyShowScript ? '▲ 收起故事' : '▼ 展開故事'}
-                  </button>
-                </div>
-              </div>
-
-              ${rt.storyShowScript ? `
-                <div class="rounded-2xl bg-[#FFFBF2] border-2 border-[#EAE0CC] p-4 sm:p-5 space-y-3 text-sm sm:text-base leading-relaxed text-[#3A2B1D]">
-                  <div class="font-extrabold text-[#9A5A16]">${st.emoji} ${escapeHtml(st.title)}</div>
-                  ${st.suggestedStory.map(para => `<p>${escapeHtml(para)}</p>`).join('')}
-                </div>
-              ` : ''}
-            </div>
-
-            <!-- 1C. 9 Story Grammar Elements Q&A + Checklist -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">✅ 第一部分（3）｜9 個故事文法元素提問與打勾核對</h3>
-                  <p class="text-xs text-[#7A6957]">家長逐題向小朋友發問，小朋友答到就喺右上角打勾 ✓（已答對 ${p1CheckedCount} / 9 個元素）</p>
-                </div>
-                <button type="button" id="storyToggleAns" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">
-                  ${rt.storyShowAns ? '🙈 隱藏參考答案' : '💡 顯示家長參考答案'}
+                <button type="button" id="storyToggleScript" class="pill-gold rounded-full px-4 py-2 text-xs sm:text-sm font-extrabold cursor-pointer shrink-0 whitespace-nowrap">
+                  ${rt.storyShowScript ? '📖 收起示範故事內容' : '📖 展開示範故事內容'}
                 </button>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                ${NARRATIVE_9_ELEMENTS.map(el => {
-                  const ckKey = `${st.id}_${el.id}`;
-                  const checked = !!rt.storyPart1Checks[ckKey];
-                  const refAns = st.answers[el.id] || '';
-                  return `
-                    <label class="rounded-2xl p-3.5 border-2 cursor-pointer transition flex flex-col justify-between gap-2.5 ${checked ? 'ring-2 ring-[#52B788] shadow-sm' : ''}" style="background:${checked ? '#ECFBF2' : el.bg}; border-color:${checked ? '#42A46F' : el.border};">
-                      <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                          <img src="${el.icon}" alt="${escapeHtml(el.name)}" class="w-11 h-11 rounded-xl object-contain bg-white/80 p-0.5 border border-black/5 shrink-0" loading="lazy" />
-                          <div>
-                            <div class="text-xs font-extrabold" style="color:${el.text};">${el.num}. ${escapeHtml(el.name)}</div>
-                            <div class="text-xs sm:text-sm font-bold text-[#3A2B1D] leading-snug mt-0.5">${escapeHtml(el.fullQ)}</div>
-                          </div>
+              <!-- Suggested Story Content Box with 9 Blue Summary Pills (Screenshot 2 Bottom) -->
+              ${rt.storyShowScript ? `
+                <div class="rounded-2xl bg-[#FFFDF5] border-2 border-[#EED46B] p-4 sm:p-5 space-y-3.5 animate-in">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm sm:text-base font-extrabold text-[#9A4E10] flex items-center gap-1.5">
+                      <span>📖</span>
+                      <span>示範故事內容（家長朗讀用 · 聆聽理解）</span>
+                    </h3>
+                    <div class="flex items-center gap-2">
+                      <button type="button" id="storyReadAll" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔊 播放示範故事</button>
+                      <button type="button" id="storyStopRead" class="pill-cream rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">⏹️ 停止</button>
+                    </div>
+                  </div>
+                  <div class="space-y-2.5 text-sm sm:text-[15px] leading-relaxed text-[#3A2B1D]">
+                    ${st.suggestedStory.map(para => `<p>${escapeHtml(para)}</p>`).join('')}
+                  </div>
+                  <!-- 9 Sky-Blue Story Element Summary Pills -->
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    ${NARRATIVE_9_ELEMENTS.map(el => `
+                      <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#E1F0FF] text-[#1A508B] text-xs font-bold leading-snug">
+                        ${escapeHtml(el.name)}：${escapeHtml(st.answers[el.id] || '')}
+                      </span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Complete Two-Column Layout: Left 2x2 Ordered Cards + Right 9-Element Q&A List (Screenshot 3) -->
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                <!-- Left Column: 2x2 Ordered Story Cards -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  ${st.panels.map((imgSrc, idx) => `
+                    <div class="rounded-2xl border-2 border-[#E6DAC4] bg-white overflow-hidden shadow-2xs">
+                      <div class="p-2 pb-0">
+                        <div class="rounded-xl overflow-hidden border border-[#EAE0CC] bg-[#FAF6EE]">
+                          <img src="${imgSrc}" alt="第 ${idx + 1} 格圖畫" class="w-full aspect-[4/3] object-cover block" loading="lazy" />
                         </div>
-                        <input type="checkbox" data-p1-ck="${ckKey}" ${checked ? 'checked' : ''} class="w-5 h-5 mt-0.5 accent-[#2F9E64] shrink-0 cursor-pointer" />
                       </div>
-                      ${rt.storyShowAns ? `
-                        <div class="rounded-xl bg-white/85 border border-[#E6DAC4] px-2.5 py-1.5 text-xs text-[#5A4837] leading-snug">
-                          <span class="font-extrabold text-[#9A5A16]">參考答案：</span>${escapeHtml(refAns)}
+                      <div class="px-3 py-2.5 flex items-center justify-between">
+                        <span class="w-7 h-7 rounded-full bg-[#0B83C5] text-white text-xs font-extrabold flex items-center justify-center shadow-2xs">${idx + 1}</span>
+                        <span class="text-xs font-bold text-[#7A6957]">第 ${idx + 1} 格圖畫</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Right Column: 9 Story Grammar Elements Vertical List -->
+                <div class="lg:col-span-5 rounded-2xl border-2 border-[#E6DAC4] bg-[#FFFDF9] p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between px-1 pb-1">
+                    <span class="text-sm font-extrabold text-[#125A9C]">故事元素順序（9 項）</span>
+                    <span class="text-[11px] font-bold text-[#8A7967]">由上至下逐項回答</span>
+                  </div>
+
+                  <div class="space-y-2">
+                    ${NARRATIVE_9_ELEMENTS.map(el => {
+                      const ckKey = `${st.id}_${el.id}`;
+                      const answered = !!rt.storyPart1Checks[ckKey];
+                      const hintOpen = !!rt.storyPart1OpenHints[ckKey];
+                      const refAns = st.answers[el.id] || '';
+                      return `
+                        <div class="rounded-2xl border-2 p-2.5 transition ${answered ? 'bg-[#ECFBF2] border-[#52B788]' : 'bg-white border-[#EAE0CC]'}">
+                          <div class="flex items-center gap-2.5">
+                            <img src="images/narrative/cues/cue_${el.num}_full.webp" alt="${escapeHtml(el.name)}" class="w-12 h-14 rounded-xl object-contain bg-[#FAF6EE] border border-black/10 shrink-0" loading="lazy" />
+                            <div class="flex-1 min-w-0 space-y-1.5">
+                              <div class="text-xs sm:text-sm font-extrabold text-[#3A2B1D] flex items-center justify-between gap-1">
+                                <span>${escapeHtml(el.name)}</span>
+                                ${answered ? `<span class="text-[11px] font-extrabold text-[#1D7A4C]">⚡ +1 能量</span>` : ''}
+                              </div>
+                              <div class="flex flex-wrap items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  data-p1-hint="${ckKey}"
+                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer transition ${hintOpen
+                                    ? 'bg-[#FFF3CC] border-[#DFAF3E] text-[#6E4706]'
+                                    : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#5A4837] hover:bg-[#FFF6DC]'}"
+                                >💡 提示問題</button>
+                                <button
+                                  type="button"
+                                  data-p1-answer="${ckKey}"
+                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer transition ${answered
+                                    ? 'bg-[#2F9E64] border-[#1F7A4A] text-white shadow-xs'
+                                    : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#4A3B2C] hover:bg-[#E9F8EF] hover:border-[#52B788]'}"
+                                >✓ 已回答</button>
+                              </div>
+                            </div>
+                          </div>
+                          ${hintOpen ? `
+                            <div class="mt-2 rounded-xl bg-[#FFF9E6] border border-[#EBD599] px-3 py-2 text-xs space-y-1 animate-in">
+                              <div class="font-extrabold text-[#6E4706]">❓ ${escapeHtml(el.fullQ)}</div>
+                              <div class="text-[#5A4837]"><span class="font-bold text-[#9A5A16]">參考方向：</span>${escapeHtml(refAns)}</div>
+                            </div>
+                          ` : ''}
                         </div>
-                      ` : ''}
-                    </label>
-                  `;
-                }).join('')}
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#ECE2CE]">
-                <span class="text-xs font-extrabold text-[#5A4837]">
-                  第一部分進度：排圖 ${rt.storyVerified ? '✓ 完成' : '未完成'} · 9 元素提問 ${p1CheckedCount}/9
-                </span>
-                <button type="button" data-story-part="2" class="pill-gold rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer">
-                  前往第二部分：視覺提示講故事 →
+              <!-- Magic Energy Progress Bar + Unlock CTA (Screenshot 1 & 3 Bottom) -->
+              <div class="rounded-2xl bg-[#FFFDF3] border-2 border-[#EED773] p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                  <span class="font-extrabold text-[#3A2B1D]">⚡ 已注入故事能量：${p1CheckedCount} / 9</span>
+                  <span class="font-bold text-[#6E5C49]">${p1CheckedCount === 9 ? '🎉 魔法能量已滿！可以啟動試講按鈕喇！' : '回答全部問題即可啟動試講按鈕'}</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-[#E1E8F2] border border-[#CFD9E6] overflow-hidden">
+                  <div
+                    class="h-full rounded-full transition-all duration-300"
+                    style="width:${Math.round((p1CheckedCount / 9) * 100)}%; background: linear-gradient(90deg, #F5B942 0%, #34B374 100%);"
+                  ></div>
+                </div>
+                <button
+                  type="button"
+                  id="storyEnergyNextBtn"
+                  ${p1CheckedCount < 9 ? 'disabled' : ''}
+                  class="w-full py-3 rounded-full text-xs sm:text-sm font-extrabold border-2 transition ${p1CheckedCount === 9
+                    ? 'bg-gradient-to-b from-[#4FB0D2] to-[#268BB0] border-[#1A7191] text-white shadow-md cursor-pointer hover:brightness-105'
+                    : 'bg-white border-[#D9CEB8] border-b-[4px] border-b-[#C9BCA3] text-[#4A3B2C] opacity-85 cursor-not-allowed'}"
+                >
+                  ${p1CheckedCount === 9 ? '✨ 能量已滿！前往第二部分試講故事 ➡️' : '回答全部 9 個元素即可繼續 ➡️'}
                 </button>
               </div>
             </div>
@@ -4631,11 +4703,31 @@
         renderAll();
       });
 
-      // Part 1: 9-element Q&A checkboxes
-      document.querySelectorAll('[data-p1-ck]').forEach(cb => cb.addEventListener('change', () => {
-        rt.storyPart1Checks[cb.dataset.p1Ck] = cb.checked;
+      // Part 1: 9-element Q&A hint toggle & energy-injecting answer buttons
+      document.querySelectorAll('[data-p1-hint]').forEach(btn => btn.addEventListener('click', () => {
+        const k = btn.dataset.p1Hint;
+        rt.storyPart1OpenHints[k] = !rt.storyPart1OpenHints[k];
         renderAll();
       }));
+      document.querySelectorAll('[data-p1-answer]').forEach(btn => btn.addEventListener('click', () => {
+        const k = btn.dataset.p1Answer;
+        const nextVal = !rt.storyPart1Checks[k];
+        rt.storyPart1Checks[k] = nextVal;
+        if (nextVal) {
+          const totalDone = NARRATIVE_9_ELEMENTS.filter(el => !!rt.storyPart1Checks[`${st.id}_${el.id}`]).length;
+          playArticSfx(totalDone === 9 ? 'unlock' : 'star');
+        }
+        renderAll();
+      }));
+      document.getElementById('storyEnergyNextBtn')?.addEventListener('click', () => {
+        const totalDone = NARRATIVE_9_ELEMENTS.filter(el => !!rt.storyPart1Checks[`${st.id}_${el.id}`]).length;
+        if (totalDone >= 9) {
+          rt.storyPart = 2;
+          playArticSfx('unlock');
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
 
       // Part 2: Progressive cue fading controls (step up / step down)
       document.getElementById('storyCueMore')?.addEventListener('click', () => {
