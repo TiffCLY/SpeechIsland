@@ -4362,7 +4362,7 @@
                       const hintOpen = !!rt.storyPart1OpenHints[ckKey];
                       const refAns = st.answers[el.id] || '';
                       return `
-                        <div class="rounded-2xl border-2 p-2.5 transition ${answered ? 'bg-[#ECFBF2] border-[#52B788]' : 'bg-white border-[#EAE0CC]'}">
+                        <div data-p1-answer="${ckKey}" class="rounded-2xl border-2 p-2.5 transition cursor-pointer select-none ${answered ? 'bg-[#DDF7E8] border-[#2F9E64] shadow-xs' : 'bg-white border-[#EAE0CC] hover:border-[#52B788] hover:bg-[#F7FDF9]'}">
                           <div class="flex items-start gap-2.5">
                             <img src="images/narrative/cues/cue_${el.num}_full.webp" alt="${escapeHtml(el.name)}" class="w-12 h-14 rounded-xl object-contain bg-[#FAF6EE] border border-black/10 shrink-0" loading="lazy" />
                             <div class="flex-1 min-w-0 space-y-1.5">
@@ -4371,19 +4371,17 @@
                                   <span>${escapeHtml(el.name)}</span>
                                   <button type="button" data-p2-speak="${escapeHtml(el.fullQ)}" class="text-[#1668B8] hover:scale-110 transition cursor-pointer text-xs" title="讀出提示問題">🔊</button>
                                 </span>
-                                ${answered ? `<span class="text-[11px] font-extrabold text-[#1D7A4C]">⚡ +1 能量</span>` : ''}
+                                ${answered ? `<span class="text-[11px] font-extrabold text-[#156C3E]">⚡ +1 能量</span>` : ''}
                               </div>
                               <div class="rounded-xl bg-[#FFF9E6] border border-[#EBD599] px-2.5 py-1.5 text-xs font-extrabold text-[#6E4706] leading-snug">
                                 ❓ ${escapeHtml(el.fullQ)}
                               </div>
                               <div class="flex flex-wrap items-center gap-1.5">
-                                <button
-                                  type="button"
-                                  data-p1-answer="${ckKey}"
-                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer transition ${answered
+                                <span
+                                  class="inline-flex items-center rounded-full px-3 py-1 text-xs font-extrabold border-2 transition ${answered
                                     ? 'bg-[#2F9E64] border-[#1F7A4A] text-white shadow-xs'
-                                    : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#4A3B2C] hover:bg-[#E9F8EF] hover:border-[#52B788]'}"
-                                >✓ 已回答</button>
+                                    : 'bg-[#FFFDF8] border-[#DFD4BE] text-[#4A3B2C]'}"
+                                >${answered ? '✓ 已回答' : '點擊卡片記錄已回答'}</span>
                                 <button
                                   type="button"
                                   data-p1-hint="${ckKey}"
@@ -4622,11 +4620,11 @@
                             <button
                               type="button"
                               data-p2-gtoggle="${k}"
-                              class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-extrabold border-2 cursor-pointer transition flex items-center gap-1.5 ${ok
-                                ? 'bg-[#ECFBF2] border-[#42A46F] text-[#155C36]'
-                                : 'bg-white border-[#DFD4BE] text-[#4A3B2C] hover:border-[#42A46F]'}"
+                              class="rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold border-2 cursor-pointer transition flex items-center gap-1.5 shadow-2xs ${ok
+                                ? 'bg-[#2F9E64] border-[#1F7A4A] text-white'
+                                : 'bg-white border-[#DFD4BE] text-[#4A3B2C] hover:border-[#42A46F] hover:bg-[#F2FBF6]'}"
                             >
-                              <span>${ok ? '☑' : '☐'}</span>
+                              <span>${ok ? '✓' : '○'}</span>
                               <span>${escapeHtml(el.name)}</span>
                             </button>
                           `;
@@ -4642,11 +4640,11 @@
                             <button
                               type="button"
                               data-p2-extra="${k}"
-                              class="rounded-xl px-3.5 py-2 text-xs font-extrabold border-2 cursor-pointer transition flex items-center gap-1.5 ${ok
-                                ? 'bg-[#ECFBF2] border-[#42A46F] text-[#155C36]'
-                                : 'bg-white border-[#DFD4BE] text-[#5A4837] hover:border-[#42A46F]'}"
+                              class="rounded-xl px-4 py-2 text-xs font-extrabold border-2 cursor-pointer transition flex items-center gap-1.5 shadow-2xs ${ok
+                                ? 'bg-[#2F9E64] border-[#1F7A4A] text-white'
+                                : 'bg-white border-[#DFD4BE] text-[#5A4837] hover:border-[#42A46F] hover:bg-[#F2FBF6]'}"
                             >
-                              <span>${ok ? '☑' : '☐'}</span>
+                              <span>${ok ? '✓' : '○'}</span>
                               <span>${escapeHtml(item.label)}</span>
                             </button>
                           `;
@@ -4768,11 +4766,14 @@
                           const ok = !!rt.storyPart2Grammar[k];
                           const isMissed = isPrompt && !ok && ((rt.storyP2Missed || []).length === 0 || (rt.storyP2Missed || []).includes(el.id));
                           return `
-                            <div class="rounded-2xl border-2 p-2 transition ${ok
-                              ? 'bg-[#ECFBF2] border-[#52B788]'
-                              : isMissed
-                                ? 'bg-[#FFF6E5] border-[#F09A3E] ring-2 ring-[#FDE0B6]'
-                                : 'bg-[#FFFDF5] border-[#EAD99E]'}">
+                            <div
+                              data-p2-gtoggle="${k}"
+                              class="rounded-2xl border-2 p-2 transition cursor-pointer select-none ${ok
+                                ? 'bg-[#DDF7E8] border-[#2F9E64] shadow-xs'
+                                : isMissed
+                                  ? 'bg-[#FFF6E5] border-[#F09A3E] ring-2 ring-[#FDE0B6] hover:bg-[#FFF0D1]'
+                                  : 'bg-[#FFFDF5] border-[#EAD99E] hover:border-[#52B788] hover:bg-[#F5FDF8]'}"
+                            >
                               <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
                                   <img src="images/narrative/cues/cue_${el.num}_full.webp" alt="${escapeHtml(el.name)}" class="w-10 h-12 rounded-lg object-contain bg-white border border-black/10 shrink-0" loading="lazy" />
@@ -4788,38 +4789,39 @@
                                     ` : ''}
                                   </div>
                                 </div>
-                                <button
-                                  type="button"
-                                  data-p2-gtoggle="${k}"
-                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer shrink-0 transition ${ok
-                                    ? 'bg-[#2F9E64] border-[#1F7A4A] text-white'
-                                    : 'bg-white border-[#DDD2BC] text-[#6E5C49] hover:border-[#52B788] hover:bg-[#ECFBF2]'}"
-                                >${ok ? '✓ 已講到' : '未點選'}</button>
+                                <span
+                                  class="rounded-full px-3 py-1 text-xs font-extrabold border-2 shrink-0 transition ${ok
+                                    ? 'bg-[#2F9E64] border-[#1F7A4A] text-white shadow-2xs'
+                                    : 'bg-white border-[#DDD2BC] text-[#6E5C49]'}"
+                                >${ok ? '✓ 已運用' : '未點選'}</span>
                               </div>
                             </div>
                           `;
                         }).join('')}
                       </div>
 
-                      <!-- 2, 3, 4. Concise 3 Language Skill Checkboxes -->
+                      <!-- 2, 3, 4. Concise 3 Language Skill Checkboxes (Whole-Card Clickable) -->
                       <div class="pt-2 border-t border-[#ECE2CE] space-y-1.5">
                         <div class="text-xs font-extrabold text-[#125A9C] px-1">語言表達核對（${p2ExtraCount} / 3）</div>
                         ${extraItems.map((item, i) => {
                           const k = `${st.id}_${item.id}`;
                           const ok = !!rt.storyP2Extras[k];
                           return `
-                            <div class="rounded-xl border-2 px-2.5 py-2 transition flex items-center justify-between gap-2 ${ok ? 'bg-[#ECFBF2] border-[#52B788]' : 'bg-white border-[#EAE0CC]'}">
+                            <div
+                              data-p2-extra="${k}"
+                              class="rounded-xl border-2 px-2.5 py-2 transition cursor-pointer select-none flex items-center justify-between gap-2 ${ok
+                                ? 'bg-[#DDF7E8] border-[#2F9E64] shadow-xs'
+                                : 'bg-white border-[#EAE0CC] hover:border-[#52B788] hover:bg-[#F5FDF8]'}"
+                            >
                               <div class="min-w-0">
                                 <div class="text-xs font-extrabold text-[#3A2B1D]">${i + 2}. ${escapeHtml(item.label)}</div>
                                 <div class="text-[11px] text-[#7A6957] leading-snug">${escapeHtml(item.desc)}</div>
                               </div>
-                              <button
-                                type="button"
-                                data-p2-extra="${k}"
-                                class="rounded-full px-3 py-1 text-xs font-extrabold border-2 cursor-pointer shrink-0 transition ${ok
-                                  ? 'bg-[#2F9E64] border-[#1F7A4A] text-white'
-                                  : 'bg-[#FFFDF8] border-[#DDD2BC] text-[#6E5C49] hover:border-[#52B788]'}"
-                              >${ok ? '✓ 已用到' : '未點選'}</button>
+                              <span
+                                class="rounded-full px-3 py-1 text-xs font-extrabold border-2 shrink-0 transition ${ok
+                                  ? 'bg-[#2F9E64] border-[#1F7A4A] text-white shadow-2xs'
+                                  : 'bg-[#FFFDF8] border-[#DDD2BC] text-[#6E5C49]'}"
+                              >${ok ? '✓ 已運用' : '未點選'}</span>
                             </div>
                           `;
                         }).join('')}
@@ -5020,8 +5022,9 @@
         renderAll();
       });
 
-      // Part 1: 9-element Q&A hint toggle & energy-injecting answer buttons
-      document.querySelectorAll('[data-p1-hint]').forEach(btn => btn.addEventListener('click', () => {
+      // Part 1: 9-element Q&A hint toggle & energy-injecting answer cards
+      document.querySelectorAll('[data-p1-hint]').forEach(btn => btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const k = btn.dataset.p1Hint;
         rt.storyPart1OpenHints[k] = !rt.storyPart1OpenHints[k];
         renderAll();
@@ -5053,7 +5056,8 @@
         renderAll();
       }));
 
-      document.querySelectorAll('[data-p2-speak]').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-p2-speak]').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
         speakHK(b.dataset.p2Speak, 0.88);
       }));
 
