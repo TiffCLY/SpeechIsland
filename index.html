@@ -436,14 +436,14 @@
       },
       {
         id: 'narrative',
-        name: '故事小導演',
-        shortName: '故事敘述',
+        name: '敘事小島',
+        shortName: '敘事小島',
         icon: '📖',
-        badge: '分級故事',
+        badge: '10 套 TSA 故事 · 9 元素',
         cardClass: 'card-gold',
-        cta: '開始排故事 (+5⭐) →',
+        cta: '進入敘事小島 (+5⭐) →',
         stars: 5,
-        desc: '4 格互動故事排圖、故事文法六要素引導，配備廣東話讀題與本機錄音。'
+        desc: '10 套 TSA 4 格故事排圖、家長建議故事與 9 元素提問，以及逐步淡出視覺提示講故事訓練。'
       },
       {
         id: 'sentences',
@@ -539,46 +539,10 @@
     // 9 Clinical HK Cantonese Sentence Structures x 5 Levels x 5 Trials (Distinct Judge -> 3-Pic Match -> Speak)
     const SENTENCE_STRUCTURES_BANK = [{"id":"causal","category":"complex","name":"因果關係（因為…所以…）","shortName":"因為…所以…","icon":"🌧️➡️☂️","badge":"複句連接詞","formula":"因為［原因］，所以［結果］。","tip":"先講「點解會發生（原因）」，再講「之後引起嘅結果」。記得唔可以將原因同結果調轉呀！","matchConfig":{"slot1Conn":"因為","slot2Conn":"所以","arrow":"➡️","slot1Label":"原因圖（因為…）","slot2Label":"結果圖（所以…）","pickPrompt":"望住左邊「原因圖」，喺右邊 2 幅純圖畫揀出啱嘅「結果圖」！","swapHint":"兩幅圖揀啱咗！但左右調轉咗，諗下邊件事係先發生（原因）、邊件事係之後引起（結果）？","wrongHint":"呢幅圖唔係左邊原因引起嘅結果呀，再望下另一幅圖！"},"structureSlots":[{"text":"因為","role":"conn"},{"text":"🖼️ 左圖（原因）","role":"what"},{"text":"所以","role":"conn"},{"text":"🖼️ 右圖（結果）","role":"what"}],"sorting":[{"id":"causal_s1","emoji":"🌧️☂️","answer":[{"text":"因為","role":"conn"},{"text":"出面落大雨，","role":"what"},{"text":"所以","role":"conn"},{"text":"小明","role":"who"},{"text":"擔遮返學。","role":"what"}],"order":[3,0,4,1,2]},{"id":"causal_s2","emoji":"💧🪣","answer":[{"text":"因為","role":"conn"},{"text":"妹妹","role":"who"},{"text":"打瀉咗杯水，","role":"what"},{"text":"所以","role":"conn"},{"text":"地板濕晒。","role":"what"}],"order":[3,0,4,1,2]},{"id":"causal_s3","emoji":"🛌✨","answer":[{"text":"因為","role":"conn"},{"text":"哥哥","role":"who"},{"text":"昨晚早瞓，","role":"time"},{"text":"所以","role":"conn"},{"text":"今日精神好好。","role":"what"}],"order":[3,0,4,1,2]},{"id":"causal_s4","emoji":"🏃🩹","answer":[{"text":"因為","role":"conn"},{"text":"弟弟","role":"who"},{"text":"跑得太急，","role":"what"},{"text":"所以","role":"conn"},{"text":"絆親擦損膝頭。","role":"what"}],"order":[3,0,4,1,2]},{"id":"causal_s5","emoji":"☀️🕶️","answer":[{"text":"因為","role":"conn"},{"text":"今日太陽好猛，","role":"what"},{"text":"所以","role":"conn"},{"text":"爸爸","role":"who"},{"text":"戴上太陽眼鏡。","role":"what"}],"order":[3,0,4,1,2]}],"twoPic":[{"id":"causal_p1","judge":{"sentence":"因為食藥，所以病咗。","isCorrect":false,"explain":"因果倒轉咗！應該係「因為病咗，所以要食藥」。"},"imgA":{"imgId":"sent_causal_1a","emoji":"⛈️🌧️","title":"落傾盆大雨","caption":"天空烏雲密布落大雨","imageUrl":""},"imgB":{"imgId":"sent_causal_1b","emoji":"👦☂️🏫","title":"擔遮返學","caption":"小明開黃色雨遮返學","imageUrl":""},"distractors":[{"imgId":"sent_causal_1d1","emoji":"🍦😎🏖️","title":"沙灘食雪糕","caption":"好天喺沙灘食雪糕","imageUrl":""},{"imgId":"sent_causal_1d2","emoji":"😴🛏️🌙","title":"夜晚瞓覺","caption":"小朋友喺床瞓覺","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"因＿＿＿（原因），所＿＿＿（結果）。","model":"因為出面落好大雨，所以小明擔遮返學。","wrongImgB":{"imgId":"sent_causal_1d1","emoji":"🍦😎🏖️","title":"沙灘食雪糕","caption":"好天喺沙灘食雪糕","imageUrl":""},"rightFirst":false},{"id":"causal_p2","judge":{"sentence":"因為昨晚落大雪，所以草地鋪滿白色積雪。","isCorrect":true,"explain":"啱晒！落大雪（原因）令草地鋪滿雪（結果），邏輯正確！"},"imgA":{"imgId":"sent_causal_2a","emoji":"🏃‍♂️🪨","title":"跑得太急絆親","caption":"弟弟喺操場跑得太急絆倒","imageUrl":""},"imgB":{"imgId":"sent_causal_2b","emoji":"🩹😢","title":"膝頭貼膠布","caption":"弟弟膝頭擦損貼膠布","imageUrl":""},"distractors":[{"imgId":"sent_causal_2d1","emoji":"🎂🎈🥳","title":"切生日蛋糕","caption":"開生日會吹蠟燭","imageUrl":""},{"imgId":"sent_causal_2d2","emoji":"📚🪑✏️","title":"坐定寫功課","caption":"靜靜坐喺書枱做功課","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"因為 ＿＿＿＿，所以 ＿＿＿＿。","model":"因為弟弟跑得太急絆親，所以膝頭擦損要貼膠布。","wrongImgB":{"imgId":"sent_causal_2d1","emoji":"🎂🎈🥳","title":"切生日蛋糕","caption":"開生日會吹蠟燭","imageUrl":""},"rightFirst":true},{"id":"causal_p3","judge":{"sentence":"因為成身濕晒，所以忘記帶雨遮。","isCorrect":false,"explain":"因果調轉咗！應該係「因為忘記帶雨遮，所以成身濕晒」。"},"imgA":{"imgId":"sent_causal_3a","emoji":"⏰😴","title":"瞓過龍遲起身","caption":"鬧鐘冇響姐姐瞓過龍","imageUrl":""},"imgB":{"imgId":"sent_causal_3b","emoji":"👧💨🚌","title":"追唔切校巴","caption":"校巴開走咗姐姐趕唔切","imageUrl":""},"distractors":[{"imgId":"sent_causal_3d1","emoji":"🏊‍♂️🌊☀️","title":"泳池游水","caption":"夏天去泳池開心游水","imageUrl":""},{"imgId":"sent_causal_3d2","emoji":"🍳🥞🍽️","title":"悠閒歎早餐","caption":"早起慢慢食班戟","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"因＿＿＿，所＿＿＿。","model":"因為姐姐瞓過龍遲咗起身，所以佢追唔切校巴。","wrongImgB":{"imgId":"sent_causal_3d2","emoji":"🍳🥞🍽️","title":"悠閒歎早餐","caption":"早起慢慢食班戟","imageUrl":""},"rightFirst":false},{"id":"causal_p4","judge":{"sentence":"因為貓仔好肚餓，所以不停對住碗喵喵叫。","isCorrect":true,"explain":"啱晒！肚餓（原因）令貓仔喵喵叫搵食（結果）！"},"imgA":{"imgId":"sent_causal_4a","emoji":"🍬🍭🍫","title":"食太多糖果","caption":"妹妹食咗一大堆糖果同朱古力","imageUrl":""},"imgB":{"imgId":"sent_causal_4b","emoji":"😣🦷🏥","title":"牙痛睇牙醫","caption":"妹妹摸住塊面牙痛去睇牙醫","imageUrl":""},"distractors":[{"imgId":"sent_causal_4d1","emoji":"🪁🌳☀️","title":"公園放風箏","caption":"一家人喺草地放風箏","imageUrl":""},{"imgId":"sent_causal_4d2","emoji":"🎻🎵🎶","title":"拉小提琴","caption":"坐喺音樂室練習小提琴","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"因為 ＿＿＿＿，所以 ＿＿＿＿。","model":"因為妹妹食太多糖果，所以蛀牙痛要睇牙醫。","wrongImgB":{"imgId":"sent_causal_4d1","emoji":"🪁🌳☀️","title":"公園放風箏","caption":"一家人喺草地放風箏","imageUrl":""},"rightFirst":true},{"id":"causal_p5","judge":{"sentence":"因為攞咗滿分，所以默書前好努力溫習。","isCorrect":false,"explain":"前後倒轉咗！應該係「因為努力溫習，所以攞咗滿分」。"},"imgA":{"imgId":"sent_causal_5a","emoji":"🔥☀️🥵","title":"天氣好熱","caption":"太陽猛烈氣溫好高","imageUrl":""},"imgB":{"imgId":"sent_causal_5b","emoji":"🍦💧😱","title":"雪糕溶晒","caption":"支雪糕滴晒落手溶化咗","imageUrl":""},"distractors":[{"imgId":"sent_causal_5d1","emoji":"⛄🧣❄️","title":"堆雪人","caption":"冬天戴頸巾堆雪人","imageUrl":""},{"imgId":"sent_causal_5d2","emoji":"📖🛋️🌙","title":"客廳睇故事書","caption":"夜晚坐梳化睇繪本","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"因＿＿＿，所＿＿＿。","model":"因為今日天氣太熱，所以支雪糕好快溶晒。","wrongImgB":{"imgId":"sent_causal_5d1","emoji":"⛄🧣❄️","title":"堆雪人","caption":"冬天戴頸巾堆雪人","imageUrl":""},"rightFirst":false}],"fourPanel":[{"id":"causal_4p1","storyTitle":"《公園野餐遇大雨》","panels":[{"imgId":"sent_causal_4p1_1","emoji":"☀️🧺","title":"格1","desc":"朝早一家人去公園野餐","imageUrl":""},{"imgId":"sent_causal_4p1_2","emoji":"⛈️🌧️","title":"格2","desc":"突然烏雲密布落傾盆大雨","imageUrl":""},{"imgId":"sent_causal_4p1_3","emoji":"⛺🏃","title":"格3","desc":"即刻執嘢跑入涼亭避雨","imageUrl":""},{"imgId":"sent_causal_4p1_4","emoji":"🥪😊","title":"格4","desc":"喺涼亭開心食三文治","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格有「原因 → 結果」，最啱用「因為…所以…」講？","whyTarget":"格 2（落大雨）係原因，導致格 3（跑入涼亭避雨）嘅結果！","model":"因為突然落起傾盆大雨，所以一家人即刻走入涼亭避雨。"},{"id":"causal_4p2","storyTitle":"《小息踢波好口渴》","panels":[{"imgId":"sent_causal_4p2_1","emoji":"🏫🔔","title":"格1","desc":"小息鐘聲響衝落操場","imageUrl":""},{"imgId":"sent_causal_4p2_2","emoji":"⚽💦🥵","title":"格2","desc":"踢波跑到大汗好口渴","imageUrl":""},{"imgId":"sent_causal_4p2_3","emoji":"🚰🥤","title":"格3","desc":"即刻去飲水機裝水飲","imageUrl":""},{"imgId":"sent_causal_4p2_4","emoji":"📚😊","title":"格4","desc":"精神爽利返課室上堂","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「因為…所以…」串連起嚟講？","whyTarget":"格 2（踢波跑到好口渴）導致格 3（去飲水機飲水）！","model":"因為小明踢波跑到大汗好口渴，所以佢即刻去飲水機裝水飲。"},{"id":"causal_4p3","storyTitle":"《忘記帶外套著涼》","panels":[{"imgId":"sent_causal_4p3_1","emoji":"🌅👕🚪","title":"格1","desc":"朝早出門忘記拎外套","imageUrl":""},{"imgId":"sent_causal_4p3_2","emoji":"🌬️🥶🍂","title":"格2","desc":"下晝突然起大風好凍，凍到發抖","imageUrl":""},{"imgId":"sent_causal_4p3_3","emoji":"🤧🤒🛏️","title":"格3","desc":"返屋企打噴嚏發燒要瞓床休息","imageUrl":""},{"imgId":"sent_causal_4p3_4","emoji":"🍲👩❤️","title":"格4","desc":"媽媽煲熱粥俾佢食","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格有「原因 → 結果」最適合用「因為…所以…」？","whyTarget":"格 2（吹大風凍親）直接引起格 3（發燒打噴嚏要休息）！","model":"因為下晝起大風又冇著外套凍親，所以返屋企發燒要休息。"},{"id":"causal_4p4","storyTitle":"《勤力練琴攞獎》","panels":[{"imgId":"sent_causal_4p4_1","emoji":"🎹📅","title":"格1","desc":"下個月學校有鋼琴比賽","imageUrl":""},{"imgId":"sent_causal_4p4_2","emoji":"👧🎹💦","title":"格2","desc":"姐姐每日放學好努力練琴","imageUrl":""},{"imgId":"sent_causal_4p4_3","emoji":"🏆👏🎶","title":"格3","desc":"比賽彈得好流暢奪得冠軍獎盃","imageUrl":""},{"imgId":"sent_causal_4p4_4","emoji":"👨‍👩‍👧📸","title":"格4","desc":"一家人上台影合照慶祝","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格呈現「付出原因 → 好成績結果」？","whyTarget":"格 2（每日勤力練琴）導致格 3（比賽奪得冠軍）！","model":"因為姐姐每日都好努力練琴，所以比賽彈得好流暢仲攞咗冠軍。"},{"id":"causal_4p5","storyTitle":"《水樽漏水整濕功課》","panels":[{"imgId":"sent_causal_4p5_1","emoji":"🎒🧃","title":"格1","desc":"弟弟裝滿水樽放落書包，但冇扭實樽蓋","imageUrl":""},{"imgId":"sent_causal_4p5_2","emoji":"💧🎒😱","title":"格2","desc":"行路時水樽打橫流晒啲水出嚟","imageUrl":""},{"imgId":"sent_causal_4p5_3","emoji":"📖💦😢","title":"格3","desc":"書包入面啲功課簿全部濕晒","imageUrl":""},{"imgId":"sent_causal_4p5_4","emoji":"🌬️📄☀️","title":"格4","desc":"返到屋企要用風筒吹乾啲簿","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「因為…所以…」講出點解簿會濕？","whyTarget":"格 2（水樽漏水）係原因，導致格 3（功課簿濕晒）！","model":"因為水樽冇扭實漏水，所以書包入面嘅功課簿全部濕晒。"}]},{"id":"adversative","category":"complex","name":"轉折關係（雖然…但係…）","shortName":"雖然…但係…","icon":"🌧️⚡🏫","badge":"複句連接詞","formula":"雖然［困難／原本情況］，但係（但是）［相反／意想不到嘅結果］。","tip":"「雖然」後面講困難或原本條件，「但係（但是）」後面一定要出現相反或出乎意料嘅結果，唔可以順住講因果呀！","matchConfig":{"slot1Conn":"雖然","slot2Conn":"但係（但是）","arrow":"⚡","slot1Label":"困難／原本情況圖（雖然…）","slot2Label":"相反結果圖（但係…）","pickPrompt":"望住左邊「情況／困難圖」，喺右邊 2 幅純圖畫揀出啱嘅「相反轉折結果圖」！","swapHint":"兩幅圖揀啱咗！但左右調轉咗，諗下邊幅係「雖然（困難／條件）」、邊幅係「但係（相反結果）」？","wrongHint":"呢幅唔係出乎意料嘅轉折結果呀，諗下「雖然…但係…」應該係邊幅！"},"structureSlots":[{"text":"雖然","role":"conn"},{"text":"🖼️ 左圖（困難／情況）","role":"what"},{"text":"但係（但是）","role":"conn"},{"text":"🖼️ 右圖（相反結果）","role":"what"}],"sorting":[{"id":"adv_s1","emoji":"🌧️🏫","answer":[{"text":"雖然","role":"conn"},{"text":"今日落好大雨，","role":"what"},{"text":"但係（但是）","role":"conn"},{"text":"哥哥","role":"who"},{"text":"仍然準時返學。","role":"what"}],"order":[3,0,4,1,2]},{"id":"adv_s2","emoji":"🧮💡","answer":[{"text":"雖然","role":"conn"},{"text":"呢道數學題好難，","role":"obj"},{"text":"但係（但是）","role":"conn"},{"text":"妹妹","role":"who"},{"text":"冇放棄計掂咗。","role":"what"}],"order":[3,0,4,1,2]},{"id":"adv_s3","emoji":"🐶💨","answer":[{"text":"雖然","role":"conn"},{"text":"隻小狗","role":"who"},{"text":"細細隻，","role":"what"},{"text":"但係（但是）","role":"conn"},{"text":"佢跑得好快。","role":"what"}],"order":[3,0,4,1,2]},{"id":"adv_s4","emoji":"💊😊","answer":[{"text":"雖然","role":"conn"},{"text":"啲藥水好苦，","role":"obj"},{"text":"但係（但是）","role":"conn"},{"text":"弟弟","role":"who"},{"text":"乖乖飲晒冇喊。","role":"what"}],"order":[3,0,4,1,2]},{"id":"adv_s5","emoji":"🏔️🏁","answer":[{"text":"雖然","role":"conn"},{"text":"行山好攰，","role":"what"},{"text":"但係（但是）","role":"conn"},{"text":"一家人","role":"who"},{"text":"堅持行到山頂。","role":"what"}],"order":[3,0,4,1,2]}],"twoPic":[{"id":"adv_p1","judge":{"sentence":"雖然好口渴，但係小明飲咗兩大杯水。","isCorrect":false,"explain":"唔啱！口渴飲水係自然因果，唔係相反結果，應該用「因為…所以…」。"},"imgA":{"imgId":"sent_adv_1a","emoji":"🌧️🌬️","title":"橫風橫雨","caption":"朝早橫風橫雨條路難行","imageUrl":""},"imgB":{"imgId":"sent_adv_1b","emoji":"👦🏫⏰","title":"準時返到學校","caption":"哥哥依然準時返到課室","imageUrl":""},"distractors":[{"imgId":"sent_adv_1d1","emoji":"🏖️☀️🕶️","title":"好天去野餐","caption":"天朗氣清去公園野餐","imageUrl":""},{"imgId":"sent_adv_1d2","emoji":"😴🏠🛏️","title":"留屋企瞓覺","caption":"因為落雨唔出門口","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"雖＿＿＿（困難），但＿＿＿（相反結果）。","model":"雖然朝早橫風橫雨，但係（但是）哥哥仍然準時返學。","wrongImgB":{"imgId":"sent_adv_1d2","emoji":"😴🏠🛏️","title":"留屋企瞓覺","caption":"因為落雨唔出門口","imageUrl":""},"rightFirst":false},{"id":"adv_p2","judge":{"sentence":"雖然件蛋糕唔係好大件，但係味道非常香甜。","isCorrect":true,"explain":"啱晒！細件以為唔夠滿足，結果味道好香甜，係好標準嘅轉折！"},"imgA":{"imgId":"sent_adv_2a","emoji":"🧩😵","title":"拼圖好複雜","caption":"一百塊拼圖碎濕濕好難砌","imageUrl":""},"imgB":{"imgId":"sent_adv_2b","emoji":"👧🎉🖼️","title":"耐心砌晒","caption":"姐姐慢慢試最後全部砌掂","imageUrl":""},"distractors":[{"imgId":"sent_adv_2d1","emoji":"⚽🌳🏃","title":"落街踢波","caption":"喺草地同朋友踢足球","imageUrl":""},{"imgId":"sent_adv_2d2","emoji":"😤🗑️🧩","title":"發脾氣放棄","caption":"覺得太難就掃走唔砌","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"雖然 ＿＿＿＿，但係 ＿＿＿＿。","model":"雖然呢副拼圖好複雜，但係（但是）姐姐慢慢砌最後完成晒。","wrongImgB":{"imgId":"sent_adv_2d2","emoji":"😤🗑️🧩","title":"發脾氣放棄","caption":"覺得太難就掃走唔砌","imageUrl":""},"rightFirst":true},{"id":"adv_p3","judge":{"sentence":"雖然落大雨，但係地下變得濕漉漉。","isCorrect":false,"explain":"唔啱！落大雨地下濕係因果關係，冇轉折意思。"},"imgA":{"imgId":"sent_adv_3a","emoji":"🤒💊","title":"藥水好苦","caption":"弟弟發燒啲藥水好苦","imageUrl":""},"imgB":{"imgId":"sent_adv_3b","emoji":"👦👍😊","title":"乖乖飲晒冇喊","caption":"弟弟好勇敢乖乖飲晒冇喊","imageUrl":""},"distractors":[{"imgId":"sent_adv_3d1","emoji":"😭🙅‍♂️💊","title":"喊住唔肯飲","caption":"覺得苦喊住推開藥水","imageUrl":""},{"imgId":"sent_adv_3d2","emoji":"🚲🏞️😄","title":"出去踩單車","caption":"精神奕奕去踩單車","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"雖＿＿＿，但＿＿＿。","model":"雖然啲藥水好苦，但係（但是）弟弟好勇敢乖乖飲晒冇喊。","wrongImgB":{"imgId":"sent_adv_3d1","emoji":"😭🙅‍♂️💊","title":"喊住唔肯飲","caption":"覺得苦喊住推開藥水","imageUrl":""},"rightFirst":false},{"id":"adv_p4","judge":{"sentence":"雖然婆婆年紀大咗，但係行起路嚟依然好有精神。","isCorrect":true,"explain":"啱晒！年紀大令人以為行得慢，但依然好有精神，係溫馨轉折！"},"imgA":{"imgId":"sent_adv_4a","emoji":"🐶📏🤏","title":"細細隻小狗","caption":"一隻身形細細隻嘅小狗","imageUrl":""},"imgB":{"imgId":"sent_adv_4b","emoji":"🐕💨🏆","title":"跑得飛快","caption":"小狗衝刺跑得比大狗仲快","imageUrl":""},"distractors":[{"imgId":"sent_adv_4d1","emoji":"🐶😴🛏️","title":"小狗瞓覺","caption":"小狗捲埋一舊喺窩度瞓","imageUrl":""},{"imgId":"sent_adv_4d2","emoji":"🐘🌳🍌","title":"大象食香蕉","caption":"大象喺樹下慢慢食生果","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"雖然 ＿＿＿＿，但係 ＿＿＿＿。","model":"雖然隻小狗細細隻，但係（但是）佢跑得非常快。","wrongImgB":{"imgId":"sent_adv_4d1","emoji":"🐶😴🛏️","title":"小狗瞓覺","caption":"小狗捲埋一舊喺窩度瞓","imageUrl":""},"rightFirst":true},{"id":"adv_p5","judge":{"sentence":"雖然今日好凍，但係所以我著咗厚羽絨。","isCorrect":false,"explain":"唔啱！天凍著羽絨係因果，唔應該用「雖然…但係…」。"},"imgA":{"imgId":"sent_adv_5a","emoji":"⛰️💦😮‍💨","title":"山路好斜好攰","caption":"行山行到滿頭大汗好喘氣","imageUrl":""},"imgB":{"imgId":"sent_adv_5b","emoji":"🏁🙌🌄","title":"堅持登上山頂","caption":"一家人冇放棄終於行到山頂睇日落","imageUrl":""},"distractors":[{"imgId":"sent_adv_5d1","emoji":"🛋️📺🍿","title":"留屋企睇電視","caption":"坐喺梳化嘆冷氣睇電視","imageUrl":""},{"imgId":"sent_adv_5d2","emoji":"🚌↩️🏠","title":"中途坐車返屋企","caption":"覺得太攰半路搭車走","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"雖＿＿＿，但＿＿＿。","model":"雖然行山好攰，但係（但是）一家人堅持行到山頂。","wrongImgB":{"imgId":"sent_adv_5d2","emoji":"🚌↩️🏠","title":"中途坐車返屋企","caption":"覺得太攰半路搭車走","imageUrl":""},"rightFirst":false}],"fourPanel":[{"id":"adv_4p1","storyTitle":"《勇敢學踩單車》","panels":[{"imgId":"sent_adv_4p1_1","emoji":"🚲👧","title":"格1","desc":"爸爸陪妹妹學踩單車","imageUrl":""},{"imgId":"sent_adv_4p1_2","emoji":"🤕😢","title":"格2","desc":"跌倒擦損膝頭好痛","imageUrl":""},{"imgId":"sent_adv_4p1_3","emoji":"💪🚲","title":"格3","desc":"抹乾眼淚企起身繼續練","imageUrl":""},{"imgId":"sent_adv_4p1_4","emoji":"🌟😄","title":"格4","desc":"成功踩完一大圈","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格呈現「遇到困難但冇放棄」，最啱用「雖然…但係…」？","whyTarget":"格 2（跌倒好痛）係困難，格 3（冇放棄繼續練）係令人佩服嘅轉折！","model":"雖然妹妹跌倒膝頭好痛，但係（但是）佢冇放棄繼續練習。"},{"id":"adv_4p2","storyTitle":"《黑色墨點變鯨魚》","panels":[{"imgId":"sent_adv_4p2_1","emoji":"🎨📄","title":"格1","desc":"美術堂準備畫海洋畫","imageUrl":""},{"imgId":"sent_adv_4p2_2","emoji":"💧😱","title":"格2","desc":"滴咗一大撻黑墨整污糟張紙","imageUrl":""},{"imgId":"sent_adv_4p2_3","emoji":"🐳✨","title":"格3","desc":"靈機一觸將黑點畫成大鯨魚","imageUrl":""},{"imgId":"sent_adv_4p2_4","emoji":"🏆👩‍🏫","title":"格4","desc":"老師大讚好有創意","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格有「意想不到嘅反轉」，最適合用「雖然…但係…」？","whyTarget":"格 2（整污糟張紙）原本以為畫壞，格 3（竟然變大鯨魚）係精彩反轉！","model":"雖然唔小心滴咗黑顏料整污糟張紙，但係（但是）佢將黑點畫成大鯨魚。"},{"id":"adv_4p3","storyTitle":"《細細個嘅幫手》","panels":[{"imgId":"sent_adv_4p3_1","emoji":"🛒🛍️👩","title":"格1","desc":"媽媽買完好多餸拎到好重","imageUrl":""},{"imgId":"sent_adv_4p3_2","emoji":"👶📏🤏","title":"格2","desc":"弟弟年紀好細力氣唔大","imageUrl":""},{"imgId":"sent_adv_4p3_3","emoji":"🛍️💪😊","title":"格3","desc":"佢堅持幫媽媽拎住一袋生果行返屋企","imageUrl":""},{"imgId":"sent_adv_4p3_4","emoji":"🏠❤️👩","title":"格4","desc":"媽媽開心攬住弟弟講多謝","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「雖然…但係…」讚美弟弟？","whyTarget":"格 2（年紀細力氣細）同格 3（依然堅持幫媽媽拎嘢）形成溫馨轉折！","model":"雖然弟弟年紀好細，但係（但是）佢好乖幫媽媽拎生果返屋企。"},{"id":"adv_4p4","storyTitle":"《落後追上嚟》","panels":[{"imgId":"sent_adv_4p4_1","emoji":"🏁🏃‍♂️","title":"格1","desc":"學校接力賽開始","imageUrl":""},{"imgId":"sent_adv_4p4_2","emoji":"🏃‍♂️💦📉","title":"格2","desc":"開始時佢哋隊落後喺最後一名","imageUrl":""},{"imgId":"sent_adv_4p4_3","emoji":"🔥🏃‍♂️💨","title":"格3","desc":"最後一棒全力衝刺逐個超越對手","imageUrl":""},{"imgId":"sent_adv_4p4_4","emoji":"🥇🎉","title":"格4","desc":"衝線奪得金牌全班歡呼","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格呈現「逆轉勝」，最啱用「雖然…但係…」？","whyTarget":"格 2（一開始落後）同格 3（全力衝刺追上反超前）係熱血轉折！","model":"雖然開始時佢哋落後咗，但係（但是）大家冇放棄最後追上嚟！"},{"id":"adv_4p5","storyTitle":"《怕黑嘅小勇者》","panels":[{"imgId":"sent_adv_4p5_1","emoji":"🌙💡❌","title":"格1","desc":"夜晚突然停電屋企黑漆漆","imageUrl":""},{"imgId":"sent_adv_4p5_2","emoji":"👧😨🌑","title":"格2","desc":"妹妹平時最怕黑有啲驚","imageUrl":""},{"imgId":"sent_adv_4p5_3","emoji":"🔦👧👍","title":"格3","desc":"佢深呼吸自己拎起電筒照住幫婆婆搵蠟燭","imageUrl":""},{"imgId":"sent_adv_4p5_4","emoji":"🕯️👵❤️","title":"格4","desc":"點起蠟燭後婆婆讚佢好勇敢","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「雖然…但係…」講妹妹嘅勇敢？","whyTarget":"格 2（好怕黑覺得驚）同格 3（照樣鼓起勇氣幫婆婆）係精彩轉折！","model":"雖然妹妹好怕黑，但係（但是）佢鼓起勇氣拎電筒幫婆婆搵蠟燭。"}]},{"id":"conditional","category":"complex","name":"假設關係（如果…就…）","shortName":"如果…就…","icon":"💭☀️➡️🏖️","badge":"複句連接詞","formula":"如果［假設條件 💭］，就［可能出現嘅結果］。","tip":"「如果」代表仲未發生、想像中嘅條件；「就」講出成事後合情合理會發生嘅結果！","matchConfig":{"slot1Conn":"如果","slot2Conn":"就","arrow":"💭➡️","slot1Label":"假設條件圖（如果…）","slot2Label":"可能結果圖（就…）","pickPrompt":"望住左邊「假設條件圖」，喺右邊 2 幅純圖畫揀出合理嘅「將會發生結果圖」！","swapHint":"兩幅圖揀啱咗！但位置調轉咗，諗下邊幅係「先設條件（如果）」、邊幅係「之後結果（就）」？","wrongHint":"呢幅結果同左邊假設條件唔太夾呀，再試下揀另一幅圖！"},"structureSlots":[{"text":"如果","role":"conn"},{"text":"🖼️ 左圖（假設條件）","role":"what"},{"text":"就","role":"conn"},{"text":"🖼️ 右圖（可能結果）","role":"what"}],"sorting":[{"id":"cond_s1","emoji":"☀️🚲","answer":[{"text":"如果","role":"conn"},{"text":"聽日好天，","role":"time"},{"text":"我","role":"who"},{"text":"就","role":"conn"},{"text":"去公園踩單車。","role":"what"}],"order":[3,0,4,1,2]},{"id":"cond_s2","emoji":"📚📺","answer":[{"text":"如果","role":"conn"},{"text":"你","role":"who"},{"text":"做完功課，","role":"what"},{"text":"就","role":"conn"},{"text":"可以睇卡通片。","role":"what"}],"order":[3,0,4,1,2]},{"id":"cond_s3","emoji":"☂️💦","answer":[{"text":"如果","role":"conn"},{"text":"唔記得帶遮，","role":"what"},{"text":"落雨時","role":"time"},{"text":"就","role":"conn"},{"text":"會淋濕晒。","role":"what"}],"order":[3,0,4,1,2]},{"id":"cond_s4","emoji":"🥦💪","answer":[{"text":"如果","role":"conn"},{"text":"每日食蔬菜，","role":"what"},{"text":"身體","role":"obj"},{"text":"就","role":"conn"},{"text":"會更加強壯。","role":"what"}],"order":[3,0,4,1,2]},{"id":"cond_s5","emoji":"📖💯","answer":[{"text":"如果","role":"conn"},{"text":"測驗前有溫習，","role":"what"},{"text":"我","role":"who"},{"text":"就","role":"conn"},{"text":"會攞好成績。","role":"what"}],"order":[3,0,4,1,2]}],"twoPic":[{"id":"cond_p1","judge":{"sentence":"如果聽日落雨，我尋日就唔去野餐。","isCorrect":false,"explain":"時間唔夾呀！「如果聽日…」係將來嘅假設，唔可以配過去嘅「尋日」！"},"imgA":{"imgId":"sent_cond_1a","emoji":"💭☀️","title":"想像聽日好天","caption":"想像聽日天氣晴朗有大太陽","imageUrl":""},"imgB":{"imgId":"sent_cond_1b","emoji":"🏖️🪣","title":"去沙灘堆沙","caption":"一家人去沙灘玩水堆沙堡","imageUrl":""},"distractors":[{"imgId":"sent_cond_1d1","emoji":"⛈️☔🏠","title":"打風留屋企","caption":"窗外橫風橫雨留喺屋企","imageUrl":""},{"imgId":"sent_cond_1d2","emoji":"🍲🔥❄️","title":"冬天打邊爐","caption":"凍冰冰著羽絨食熱火鍋","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"如＿＿＿（條件），＿＿＿（結果）。","model":"如果聽日天氣晴朗，我哋一家人就去沙灘堆沙。","wrongImgB":{"imgId":"sent_cond_1d1","emoji":"⛈️☔🏠","title":"打風留屋企","caption":"窗外橫風橫雨留喺屋企","imageUrl":""},"rightFirst":false},{"id":"cond_p2","judge":{"sentence":"如果你夜晚早啲瞓，第二朝起身就會好有精神。","isCorrect":true,"explain":"啱晒！早瞓（假設條件）帶嚟有精神（合理結果）！"},"imgA":{"imgId":"sent_cond_2a","emoji":"💭🥦","title":"每日食蔬菜","caption":"想像每日餐餐食夠新鮮蔬菜","imageUrl":""},"imgB":{"imgId":"sent_cond_2b","emoji":"💪😄","title":"身體更強壯","caption":"身體健康強壯唔容易病","imageUrl":""},"distractors":[{"imgId":"sent_cond_2d1","emoji":"🍬🍭🦷","title":"食糖牙痛","caption":"食太多糖摸住塊面牙痛","imageUrl":""},{"imgId":"sent_cond_2d2","emoji":"🎮🌙😵","title":"熬夜打機","caption":"夜深仲玩電子遊戲機眼瞓","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"如果 ＿＿＿＿，就 ＿＿＿＿。","model":"如果每日都食夠蔬菜，身體就會更加強壯。","wrongImgB":{"imgId":"sent_cond_2d1","emoji":"🍬🍭🦷","title":"食糖牙痛","caption":"食太多糖摸住塊面牙痛","imageUrl":""},"rightFirst":true},{"id":"cond_p3","judge":{"sentence":"如果唔小心整爛玻璃杯，杯水就會變得更安全。","isCorrect":false,"explain":"唔合理喎！打爛玻璃杯好危險，點會更安全？"},"imgA":{"imgId":"sent_cond_3a","emoji":"💭📖","title":"默書前溫習","caption":"想像默書前一晚專心溫習生字","imageUrl":""},"imgB":{"imgId":"sent_cond_3b","emoji":"💯🎉","title":"攞到好成績","caption":"默書卷上面有個大紅一百分","imageUrl":""},"distractors":[{"imgId":"sent_cond_3d1","emoji":"📺🛋️🍿","title":"淨係睇電視","caption":"成晚坐梳化睇電視冇開書","imageUrl":""},{"imgId":"sent_cond_3d2","emoji":"🏖️🦀⛵","title":"海邊睇蟹仔","caption":"假期去海邊玩","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"如＿＿＿，就＿＿＿。","model":"如果默書前有專心溫習，我就會攞到好成績。","wrongImgB":{"imgId":"sent_cond_3d1","emoji":"📺🛋️🍿","title":"淨係睇電視","caption":"成晚坐梳化睇電視冇開書","imageUrl":""},"rightFirst":false},{"id":"cond_p4","judge":{"sentence":"如果搭港鐵出門，去銅鑼灣就會好快到達。","isCorrect":true,"explain":"啱晒！條件（搭港鐵）同結果（好快到達）合情合理！"},"imgA":{"imgId":"sent_cond_4a","emoji":"💭📝✅","title":"準時做完功課","caption":"功課簿全部寫好整齊完成","imageUrl":""},"imgB":{"imgId":"sent_cond_4b","emoji":"🛝🌳😄","title":"去公園玩滑梯","caption":"開心喺公園瀡滑梯","imageUrl":""},"distractors":[{"imgId":"sent_cond_4d1","emoji":"🛏️🤒🌡️","title":"發燒瞓床","caption":"探熱針發燒留喺床度","imageUrl":""},{"imgId":"sent_cond_4d2","emoji":"🌧️⛈️🏠","title":"落大雨","caption":"外面行雷閃電落大雨","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"如果 ＿＿＿＿，就 ＿＿＿＿。","model":"如果準時做完功課，就可以去公園玩滑梯。","wrongImgB":{"imgId":"sent_cond_4d1","emoji":"🛏️🤒🌡️","title":"發燒瞓床","caption":"探熱針發燒留喺床度","imageUrl":""},"rightFirst":true},{"id":"cond_p5","judge":{"sentence":"如果唔幫盆栽淋水，啲花就會越開越茂盛。","isCorrect":false,"explain":"唔啱！唔淋水啲花會枯萎，唔會越開越茂盛！"},"imgA":{"imgId":"sent_cond_5a","emoji":"💭🌧️❌☂️","title":"落雨冇帶遮","caption":"想像落大雨時兩手空空冇雨遮","imageUrl":""},"imgB":{"imgId":"sent_cond_5b","emoji":"💦🥶🤧","title":"淋濕成身","caption":"成身濕漉漉變落湯雞","imageUrl":""},"distractors":[{"imgId":"sent_cond_5d1","emoji":"🎂🥳🎁","title":"開生日會","caption":"戴生日帽切大蛋糕","imageUrl":""},{"imgId":"sent_cond_5d2","emoji":"🎨🖌️🖼️","title":"畫水彩畫","caption":"坐喺書枱開開心心畫畫","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"如＿＿＿，就＿＿＿。","model":"如果落大雨又唔記得帶遮，就會淋濕晒變落湯雞。","wrongImgB":{"imgId":"sent_cond_5d1","emoji":"🎂🥳🎁","title":"開生日會","caption":"戴生日帽切大蛋糕","imageUrl":""},"rightFirst":false}],"fourPanel":[{"id":"cond_4p1","storyTitle":"《出門前睇天氣》","panels":[{"imgId":"sent_cond_4p1_1","emoji":"📱⛅","title":"格1","desc":"媽媽睇天氣預報話可能有雨","imageUrl":""},{"imgId":"sent_cond_4p1_2","emoji":"💭🌧️","title":"格2","desc":"小明心諗：萬一放學落大雨點算","imageUrl":""},{"imgId":"sent_cond_4p1_3","emoji":"☂️🎒","title":"格3","desc":"預先放縮骨遮入書包","imageUrl":""},{"imgId":"sent_cond_4p1_4","emoji":"😄☂️","title":"格4","desc":"放學真係落雨有遮用","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格係「預先假設同準備」，最啱用「如果…就…」？","whyTarget":"格 2（假設放學落雨）加格 3（預先帶遮）正好用「如果…就…」講！","model":"如果放學落大雨，帶定雨遮就唔會淋濕身啦！"},{"id":"cond_4p2","storyTitle":"《儲錢買恐龍繪本》","panels":[{"imgId":"sent_cond_4p2_1","emoji":"📖🦖","title":"格1","desc":"書店見到心愛恐龍書","imageUrl":""},{"imgId":"sent_cond_4p2_2","emoji":"💭🐷💰","title":"格2","desc":"心諗每星期儲起五蚊零用錢","imageUrl":""},{"imgId":"sent_cond_4p2_3","emoji":"✅💵","title":"格3","desc":"四個星期後儲夠二十蚊","imageUrl":""},{"imgId":"sent_cond_4p2_4","emoji":"🎁😄","title":"格4","desc":"開心買到繪本返屋企","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「如果…就…」講出儲錢計劃？","whyTarget":"格 2（假設每週儲五蚊）加格 3（一個月後就夠錢）係假設推理！","model":"如果每星期儲起五蚊，一個月後就夠錢買恐龍繪本。"},{"id":"cond_4p3","storyTitle":"《出發前檢查水樽》","panels":[{"imgId":"sent_cond_4p3_1","emoji":"🥾⛰️","title":"格1","desc":"聽日學校去郊外旅行","imageUrl":""},{"imgId":"sent_cond_4p3_2","emoji":"💭☀️🥵","title":"格2","desc":"心諗萬一行山好熱口渴冇水點算","imageUrl":""},{"imgId":"sent_cond_4p3_3","emoji":"🧴💧🎒","title":"格3","desc":"即刻裝滿大水樽放喺書包側袋","imageUrl":""},{"imgId":"sent_cond_4p3_4","emoji":"😄🥤","title":"格4","desc":"第二日行山隨時有涼水飲","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「如果…就…」講行山前嘅想像同準備？","whyTarget":"格 2（假設行山口渴）同格 3（帶大水樽）構成條件準備！","model":"如果聽日行山覺得口渴，帶咗大水樽就可以隨時飲水！"},{"id":"cond_4p4","storyTitle":"《保護聲帶小約定》","panels":[{"imgId":"sent_cond_4p4_1","emoji":"🎤🎶","title":"格1","desc":"下星期有合唱團表演","imageUrl":""},{"imgId":"sent_cond_4p4_2","emoji":"💭🗣️❌","title":"格2","desc":"心諗如果呢幾日大嗌大叫把聲可能會沙","imageUrl":""},{"imgId":"sent_cond_4p4_3","emoji":"💧🤫✨","title":"格3","desc":"決定多飲暖水保持細聲講嘢","imageUrl":""},{"imgId":"sent_cond_4p4_4","emoji":"🌟🎵👏","title":"格4","desc":"表演日把聲清脆全場拍掌","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「如果…就…」講護聲小約定？","whyTarget":"格 2（假設大嗌會沙聲）加格 3（改為溫柔說話護聲）！","model":"如果呢幾日大嗌大叫，把聲就會變沙唱唔到歌。"},{"id":"cond_4p5","storyTitle":"《提早溫習時間表》","panels":[{"imgId":"sent_cond_4p5_1","emoji":"📅📝","title":"格1","desc":"月尾有中文默書","imageUrl":""},{"imgId":"sent_cond_4p5_2","emoji":"💭⏰📖","title":"格2","desc":"心諗每日只溫五個生字好輕鬆","imageUrl":""},{"imgId":"sent_cond_4p5_3","emoji":"💯😌","title":"格3","desc":"到默書前就唔使臨急抱佛腳","imageUrl":""},{"imgId":"sent_cond_4p5_4","emoji":"🎉🏅","title":"格4","desc":"輕鬆攞滿分仲有時間玩","imageUrl":""}],"targetPanels":[1,2],"question":"邊 2 格最啱用「如果…就…」講溫習計劃？","whyTarget":"格 2（假設每日溫五個字）加格 3（就唔使臨急溫得咁辛苦）！","model":"如果每日溫習五個生字，默書前就唔會緊張又可以攞滿分！"}]},{"id":"passive_irrev","category":"basic","name":"被動句・初階（非可逆）","shortName":"被動句(非可逆)","icon":"🍎⬅️😋","badge":"單句結構 · 初階","formula":"［受事物件］＋ 俾（被）＋［施事人物］＋［動作結果］。","tip":"非可逆被動句入面嘅物件唔會反向做動作（蘋果唔會食人），最啱先練好「受事物件擺最前＋俾（被）＋邊個做」語序！","matchConfig":{"slot1Conn":"原本物件","slot2Conn":"俾（被）改變後","arrow":"⬅️ 俾（被）","slot1Label":"原本物件圖","slot2Label":"俾（被）處理結果圖","pickPrompt":"望住下面 4 幅純圖畫，揀出同一樣物件「原本」同「俾（被）人處理後」嘅 2 幅圖！","swapHint":"兩幅圖揀啱咗！但前後倒轉咗，先放「原本物件圖」，右邊放「俾（被）處理後嘅結果圖」！"},"structureSlots":[{"text":"受事物件","role":"obj"},{"text":"俾（被）","role":"conn"},{"text":"邊個做","role":"who"},{"text":"發生咗咩結果","role":"what"}],"sorting":[{"id":"pir_s1","emoji":"🍎😋","answer":[{"text":"個蘋果","role":"obj"},{"text":"俾（被）","role":"conn"},{"text":"我","role":"who"},{"text":"食咗。","role":"what"}],"order":[2,0,3,1]},{"id":"pir_s2","emoji":"📝👦","answer":[{"text":"份功課","role":"obj"},{"text":"俾（被）","role":"conn"},{"text":"哥哥","role":"who"},{"text":"做完咗。","role":"what"}],"order":[2,0,3,1]},{"id":"pir_s3","emoji":"🏺💥","answer":[{"text":"個花樽","role":"obj"},{"text":"俾（被）","role":"conn"},{"text":"細佬","role":"who"},{"text":"打爛咗。","role":"what"}],"order":[2,0,3,1]},{"id":"pir_s4","emoji":"🎂🔪","answer":[{"text":"個蛋糕","role":"obj"},{"text":"俾（被）","role":"conn"},{"text":"爸爸","role":"who"},{"text":"切好晒。","role":"what"}],"order":[2,0,3,1]},{"id":"pir_s5","emoji":"🧸📦","answer":[{"text":"啲積木","role":"obj"},{"text":"俾（被）","role":"conn"},{"text":"妹妹","role":"who"},{"text":"執返入箱。","role":"what"}],"order":[2,0,3,1]}],"twoPic":[{"id":"pir_p1","judge":{"sentence":"廚師俾（被）碟炒飯煮熟咗。","isCorrect":false,"explain":"唔啱！炒飯唔會煮廚師，應該係「碟炒飯俾（被）廚師煮熟咗」。"},"imgA":{"imgId":"sent_pir_1a","emoji":"🍎🍽️","title":"桌上紅蘋果","caption":"碟上有個又紅又脆嘅蘋果","imageUrl":""},"imgB":{"imgId":"sent_pir_1b","emoji":"😋👦🍏","title":"小明食晒蘋果","caption":"蘋果剩返個芯俾小明食咗","imageUrl":""},"distractors":[{"imgId":"sent_pir_1d1","emoji":"🚲🌳","title":"泊喺公園單車","caption":"一架藍色單車停喺草地","imageUrl":""},{"imgId":"sent_pir_1d2","emoji":"📚✏️","title":"打開書本","caption":"書枱上擺住一本打開嘅書","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"［🍎 物件］ 俾（被） ＿＿＿ ＿＿＿。","model":"個蘋果俾（被）小明食咗啦。","wrongImgB":{"imgId":"sent_pir_1d1","emoji":"🚲🌳","title":"泊喺公園單車","caption":"一架藍色單車停喺草地","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_pir_1","emoji":"👦😋🍎","title":"小明食蘋果","caption":"一幅完整圖：小明大啖咬緊／食完碟上嘅紅蘋果，剩返個蘋果芯","imageUrl":""}},{"id":"pir_p2","judge":{"sentence":"扇窗俾（被）大風吹到砰一聲關埋咗。","isCorrect":true,"explain":"啱晒！受事物件（扇窗）放最前，大風吹關佢！"},"imgA":{"imgId":"sent_pir_2a","emoji":"🎂✨","title":"完整生日蛋糕","caption":"餐枱上完整士多啤梨蛋糕","imageUrl":""},"imgB":{"imgId":"sent_pir_2b","emoji":"👨🔪🍰","title":"爸爸切開蛋糕","caption":"蛋糕切好一塊塊分開","imageUrl":""},"distractors":[{"imgId":"sent_pir_2d1","emoji":"⚽🥅","title":"草地足球","caption":"一個足球擺喺龍門前面","imageUrl":""},{"imgId":"sent_pir_2d2","emoji":"☂️🌧️","title":"雨傘","caption":"一把開住嘅黃色雨遮","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"［物件］ 俾（被） ＿＿＿＿ ＿＿＿＿。","model":"個生日蛋糕俾（被）爸爸切好晒。","wrongImgB":{"imgId":"sent_pir_2d1","emoji":"⚽🥅","title":"草地足球","caption":"一個足球擺喺龍門前面","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_pir_2","emoji":"👨🔪🎂🍰","title":"爸爸切蛋糕","caption":"一幅完整圖：爸爸拎住蛋糕刀切開餐枱上嘅士多啤梨生日蛋糕","imageUrl":""}},{"id":"pir_p3","judge":{"sentence":"工人叔叔俾（被）張爛凳整好咗。","isCorrect":false,"explain":"語序調轉咗！應該係「張爛凳俾（被）工人叔叔整好咗」。"},"imgA":{"imgId":"sent_pir_3a","emoji":"🧸🧱","title":"地下散滿積木","caption":"客廳地下周圍都係積木","imageUrl":""},"imgB":{"imgId":"sent_pir_3b","emoji":"👧📦✨","title":"妹妹收齊入箱","caption":"積木全部放返好入箱","imageUrl":""},"distractors":[{"imgId":"sent_pir_3d1","emoji":"🍦😋","title":"食雪糕","caption":"喺公園食雲呢拿雪糕","imageUrl":""},{"imgId":"sent_pir_3d2","emoji":"🚌🏫","title":"搭校巴","caption":"排隊上黃色校巴","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"＿＿＿ 俾（被） ＿＿＿ ＿＿＿。","model":"啲積木俾（被）妹妹執返晒入箱。","wrongImgB":{"imgId":"sent_pir_3d1","emoji":"🍦😋","title":"食雪糕","caption":"喺公園食雲呢拿雪糕","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_pir_3","emoji":"👧📦🧸🧱","title":"妹妹執積木","caption":"一幅完整圖：妹妹將地下散落嘅積木全部執返晒入收納箱","imageUrl":""}},{"id":"pir_p4","judge":{"sentence":"封信俾（被）郵差叔叔準時送到信箱。","isCorrect":true,"explain":"啱晒！封信（受事）放最前，郵差叔叔（施事）放「俾（被）」後面！"},"imgA":{"imgId":"sent_pir_4a","emoji":"🏺🌷","title":"枱面花樽","caption":"客廳枱面插滿花嘅瓷花樽","imageUrl":""},"imgB":{"imgId":"sent_pir_4b","emoji":"🐱💥🏺","title":"花貓打爛花樽","caption":"花樽跌落地碎咗，花貓喺隔離嚇親","imageUrl":""},"distractors":[{"imgId":"sent_pir_4d1","emoji":"🎹🎵","title":"彈鋼琴","caption":"坐喺琴凳上彈鋼琴","imageUrl":""},{"imgId":"sent_pir_4d2","emoji":"🏊‍♂️💧","title":"游水","caption":"喺泳池戴泳鏡游水","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"［物件］ 俾（被） ＿＿＿ ＿＿＿。","model":"個花樽俾（被）小花貓唔小心打爛咗。","wrongImgB":{"imgId":"sent_pir_4d1","emoji":"🎹🎵","title":"彈鋼琴","caption":"坐喺琴凳上彈鋼琴","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_pir_4","emoji":"🐱💥🏺🌷","title":"花貓打爛花樽","caption":"一幅完整圖：小花貓跳上枱撞跌花樽，花樽碎晒喺地下，花貓嚇親","imageUrl":""}},{"id":"pir_p5","judge":{"sentence":"妹妹俾（被）幅畫油滿晒靚靚顏色。","isCorrect":false,"explain":"唔啱！幅畫唔會幫妹妹油顏色，應該係「幅畫俾（被）妹妹油滿顏色」。"},"imgA":{"imgId":"sent_pir_5a","emoji":"📄✏️","title":"空白功課紙","caption":"枱面上仲未寫完嘅空白練習","imageUrl":""},"imgB":{"imgId":"sent_pir_5b","emoji":"👦✅💯","title":"哥哥寫晒功課","caption":"功課全部寫得整整齊齊打晒剔","imageUrl":""},"distractors":[{"imgId":"sent_pir_5d1","emoji":"🪁☁️","title":"放風箏","caption":"天上飛住一隻彩色風箏","imageUrl":""},{"imgId":"sent_pir_5d2","emoji":"🍳🥓","title":"煎早餐","caption":"廚房平底鑊煎緊太陽蛋","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"＿＿＿ 俾（被） ＿＿＿ ＿＿＿。","model":"份功課俾（被）哥哥做完晒。","wrongImgB":{"imgId":"sent_pir_5d1","emoji":"🪁☁️","title":"放風箏","caption":"天上飛住一隻彩色風箏","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_pir_5","emoji":"👦📝✅💯","title":"哥哥做完功課","caption":"一幅完整圖：哥哥坐喺書枱做晒成份功課，練習寫得整齊打晒剔","imageUrl":""}}],"fourPanel":[{"id":"pir_4p1","storyTitle":"《曲奇餅失蹤記》","panels":[{"imgId":"sent_pir_4p1_1","emoji":"🍪🔥","title":"格1","desc":"媽媽焗好一盤曲奇","imageUrl":""},{"imgId":"sent_pir_4p1_2","emoji":"🐱👀","title":"格2","desc":"小花貓跳上凳偷望","imageUrl":""},{"imgId":"sent_pir_4p1_3","emoji":"🍽️🐱😋","title":"格3","desc":"成盤曲奇空晒花貓舔嘴","imageUrl":""},{"imgId":"sent_pir_4p1_4","emoji":"😂👩","title":"格4","desc":"媽媽見到花貓嘴角餅碎大笑","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用被動句講「盤曲奇」發生咗咩事？","whyTarget":"格 3 係盤曲奇受影響嘅結果——俾（被）花貓食晒！","model":"盤曲奇餅俾（被）小花貓食晒啦！"},{"id":"pir_4p2","storyTitle":"《變整齊嘅書枱》","panels":[{"imgId":"sent_pir_4p2_1","emoji":"📚🌪️","title":"格1","desc":"書枱亂晒龍","imageUrl":""},{"imgId":"sent_pir_4p2_2","emoji":"👧🧹","title":"格2","desc":"姐姐拎抹布動手執拾","imageUrl":""},{"imgId":"sent_pir_4p2_3","emoji":"✨📖","title":"格3","desc":"書本排整齊書枱變乾淨","imageUrl":""},{"imgId":"sent_pir_4p2_4","emoji":"👩👍","title":"格4","desc":"媽媽豎手指公大讚","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱由「啲書本／張書枱」講起用「俾（被）」？","whyTarget":"格 3 展示書本執整齊嘅結果——俾（被）姐姐排得好整齊！","model":"啲書本俾（被）姐姐排得好整齊！"},{"id":"pir_4p3","storyTitle":"《雪人溶化了》","panels":[{"imgId":"sent_pir_4p3_1","emoji":"⛄❄️👧","title":"格1","desc":"朝早妹妹堆咗個大雪人","imageUrl":""},{"imgId":"sent_pir_4p3_2","emoji":"☀️🔥","title":"格2","desc":"中午出咗個猛烈大太陽","imageUrl":""},{"imgId":"sent_pir_4p3_3","emoji":"💧🥕🎩","title":"格3","desc":"個雪人溶到淨返條紅蘿蔔同頂帽","imageUrl":""},{"imgId":"sent_pir_4p3_4","emoji":"📷😊","title":"格4","desc":"好彩朝早已同雪人影咗相","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用被動句講「個雪人」變成點？","whyTarget":"格 3 係雪人受太陽照射後嘅結果——俾（被）太陽曬溶咗！","model":"個雪人俾（被）猛烈嘅太陽曬溶晒啦！"},{"id":"pir_4p4","storyTitle":"《破咗嘅波》","panels":[{"imgId":"sent_pir_4p4_1","emoji":"⚽👦","title":"格1","desc":"弟弟喺花園踢新足球","imageUrl":""},{"imgId":"sent_pir_4p4_2","emoji":"⚽💨🌵","title":"格2","desc":"個波飛咗去仙人掌草叢","imageUrl":""},{"imgId":"sent_pir_4p4_3","emoji":"💥⚽😢","title":"格3","desc":"個波俾刺拮穿漏晒氣扁咗","imageUrl":""},{"imgId":"sent_pir_4p4_4","emoji":"👨🔧⚽","title":"格4","desc":"爸爸幫佢補好再打返氣","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用被動句由「個足球」講起？","whyTarget":"格 3 展示足球受影響漏氣——個足球俾（被）仙人掌拮穿咗！","model":"個足球俾（被）仙人掌嘅刺拮穿漏晒氣！"},{"id":"pir_4p5","storyTitle":"《吹走嘅紙飛機》","panels":[{"imgId":"sent_pir_4p5_1","emoji":"✈️📄👦","title":"格1","desc":"哥哥摺咗架白色紙飛機","imageUrl":""},{"imgId":"sent_pir_4p5_2","emoji":"🌬️🌳","title":"格2","desc":"陣大風一吹飛得好高","imageUrl":""},{"imgId":"sent_pir_4p5_3","emoji":"🌳✈️😮","title":"格3","desc":"紙飛機卡住喺高高樹枝上","imageUrl":""},{"imgId":"sent_pir_4p5_4","emoji":"🪜👨✈️","title":"格4","desc":"爸爸用長竹幫佢拎返落嚟","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用被動句講「架紙飛機」去咗邊？","whyTarget":"格 3 係紙飛機俾（被）大風吹上大樹嘅結果！","model":"架紙飛機俾（被）大風吹咗上大樹樹枝度！"}]},{"id":"passive_rev","category":"basic","name":"被動句・進階（可逆）","shortName":"被動句(可逆)","icon":"👦⬅️👩‍🏫👍","badge":"單句結構 · 進階","formula":"［接受動作嘅人］＋ 俾（被）＋［做出動作嘅人］＋［動作］。","tip":"兩個都係人或動物！要靠語法分清：企喺「俾（被）」前面嗰個係「接受動作」，後面嗰個先係「做動作」嘅人！","matchConfig":{"slot1Conn":"做動作（施事）","slot2Conn":"接受動作（受事）","arrow":"➡️ 俾（被）","slot1Label":"做出動作嘅人物圖","slot2Label":"接受動作嘅人物圖","pickPrompt":"望住 4 幅純圖畫，揀出邊幅係「做動作嘅人／動物」、邊幅係「接受動作嘅人／動物」！","swapHint":"兩幅圖揀啱咗！但邊個做動作、邊個接受動作調轉咗，再望清楚畫面邊個係主動作！"},"structureSlots":[{"text":"接受動作嘅人","role":"who"},{"text":"俾（被）","role":"conn"},{"text":"做出動作嘅人","role":"who"},{"text":"做咗咩動作","role":"what"}],"sorting":[{"id":"prev_s1","emoji":"👦👩‍🏫👍","answer":[{"text":"哥哥","role":"who"},{"text":"俾（被）","role":"conn"},{"text":"老師","role":"who"},{"text":"讚好乖。","role":"what"}],"order":[2,0,3,1]},{"id":"prev_s2","emoji":"👶👧🤗","answer":[{"text":"細佬","role":"who"},{"text":"俾（被）","role":"conn"},{"text":"家姐","role":"who"},{"text":"輕輕抱起。","role":"what"}],"order":[2,0,3,1]},{"id":"prev_s3","emoji":"🐕🐱💨","answer":[{"text":"小狗","role":"who"},{"text":"俾（被）","role":"conn"},{"text":"貓仔","role":"who"},{"text":"追住嚟跑。","role":"what"}],"order":[2,0,3,1]},{"id":"prev_s4","emoji":"👦👧💥","answer":[{"text":"弟弟","role":"who"},{"text":"俾（被）","role":"conn"},{"text":"妹妹","role":"who"},{"text":"唔小心撞跌。","role":"what"}],"order":[2,0,3,1]},{"id":"prev_s5","emoji":"👧👩😘","answer":[{"text":"妹妹","role":"who"},{"text":"俾（被）","role":"conn"},{"text":"媽媽","role":"who"},{"text":"錫咗一啖。","role":"what"}],"order":[2,0,3,1]}],"twoPic":[{"id":"prev_p1","judge":{"sentence":"消防員救起困住嘅小貓，即係消防員俾（被）小貓救起。","isCorrect":false,"explain":"受事同施事調轉咗！係小貓接受救援，應該講「小貓俾（被）消防員救起」。"},"imgA":{"imgId":"sent_prev_1a","emoji":"👩‍🏫👍⭐","title":"老師豎手指公讚賞","caption":"老師笑住豎起手指公貼星星","imageUrl":""},"imgB":{"imgId":"sent_prev_1b","emoji":"👦😄⭐","title":"哥哥開心受讚","caption":"哥哥拎住星星笑得好開心","imageUrl":""},"distractors":[{"imgId":"sent_prev_1d1","emoji":"🍽️🍜","title":"食麵","caption":"坐喺餐廳食湯麵","imageUrl":""},{"imgId":"sent_prev_1d2","emoji":"🚌🛑","title":"等巴士","caption":"企喺巴士站等車","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"［👦 受事］ 俾（被） ［👩‍🏫 施事］ ＿＿＿。","model":"哥哥俾（被）老師讚好乖。","wrongImgB":{"imgId":"sent_prev_1d1","emoji":"🍽️🍜","title":"食麵","caption":"坐喺餐廳食湯麵","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_prev_1","emoji":"👩‍🏫👍⭐👦😄","title":"老師讚哥哥","caption":"一幅完整圖：老師笑住豎起手指公貼星星，哥哥企喺前面開心受讚","imageUrl":""}},{"id":"prev_p2","judge":{"sentence":"迷路嘅小女孩俾（被）熱心嘅警察叔叔送返屋企。","isCorrect":true,"explain":"啱晒！小女孩接受幫忙放最前，警察叔叔做動作放「俾（被）」後面！"},"imgA":{"imgId":"sent_prev_2a","emoji":"👧💨","title":"妹妹跑太急撞過去","caption":"妹妹收唔切腳輕輕撞過去","imageUrl":""},"imgB":{"imgId":"sent_prev_2b","emoji":"👦😮🌿","title":"弟弟跌坐草地","caption":"弟弟跌坐喺草地度","imageUrl":""},"distractors":[{"imgId":"sent_prev_2d1","emoji":"🎨🖌️","title":"畫畫","caption":"坐喺書枱畫風景畫","imageUrl":""},{"imgId":"sent_prev_2d2","emoji":"😴🌙","title":"瞓覺","caption":"夜晚蓋好被瞓覺","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"＿＿＿＿ 俾（被） ＿＿＿＿ ＿＿＿＿。","model":"弟弟俾（被）媽媽鬧（罵）。","wrongImgB":{"imgId":"sent_prev_2d1","emoji":"🎨🖌️","title":"畫畫","caption":"坐喺書枱畫風景畫","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_prev_2","emoji":"👩😠👉👦😢","title":"媽媽鬧弟弟","caption":"一幅完整圖：媽媽皺眉叉腰指住鬧緊，弟弟低頭委屈喊緊","imageUrl":""}},{"id":"prev_p3","judge":{"sentence":"媽媽幫 BB 著好外套，即係媽媽俾（被）BB 著好外套。","isCorrect":false,"explain":"調轉咗呀！應該係「BB 俾（被）媽媽著好外套」。"},"imgA":{"imgId":"sent_prev_3a","emoji":"🐱💨","title":"花貓喺後面追","caption":"小花貓伸開腳喺後面追上去","imageUrl":""},"imgB":{"imgId":"sent_prev_3b","emoji":"🐕🏃","title":"小狗喺前面走","caption":"小狗喺前面跑住避開","imageUrl":""},"distractors":[{"imgId":"sent_prev_3d1","emoji":"🐟🌊","title":"金魚游水","caption":"金魚喺魚缸入面游來游去","imageUrl":""},{"imgId":"sent_prev_3d2","emoji":"🐦🌳","title":"雀仔唱歌","caption":"小鳥停喺樹枝上面唱歌","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"＿＿＿ 俾（被） ＿＿＿ ＿＿＿。","model":"小狗俾（被）小花貓追住嚟跑。","wrongImgB":{"imgId":"sent_prev_3d1","emoji":"🐟🌊","title":"金魚游水","caption":"金魚喺魚缸入面游來游去","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_prev_3","emoji":"🐱💨➡️🐕🏃","title":"花貓追小狗","caption":"一幅完整圖：公園草地上，小花貓喺後面追上去，小狗喺前面跑住避開","imageUrl":""}},{"id":"prev_p4","judge":{"sentence":"大灰狼俾（被）聰明嘅獵人趕出森林。","isCorrect":true,"explain":"啱晒！大灰狼（接受動作）放前面，獵人（做動作）放後面！"},"imgA":{"imgId":"sent_prev_4a","emoji":"👧🤗❤️","title":"家姐伸手抱抱","caption":"家姐張開雙手溫柔安慰","imageUrl":""},"imgB":{"imgId":"sent_prev_4b","emoji":"👶😊","title":"細佬俾家姐抱住","caption":"細佬停咗喊笑返","imageUrl":""},"distractors":[{"imgId":"sent_prev_4d1","emoji":"🚲🌳","title":"踩單車","caption":"喺公園單車徑踩單車","imageUrl":""},{"imgId":"sent_prev_4d2","emoji":"📖🪑","title":"睇故事書","caption":"坐喺凳度睇繪本","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"［受事］ 俾（被） ［施事］ ＿＿＿。","model":"細佬俾（被）家姐溫柔抱住安慰。","wrongImgB":{"imgId":"sent_prev_4d1","emoji":"🚲🌳","title":"踩單車","caption":"喺公園單車徑踩單車","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_prev_4","emoji":"👧🤗❤️👶😊","title":"家姐抱細佬","caption":"一幅完整圖：家姐張開雙手溫柔抱住細佬安慰，細佬停喊笑返","imageUrl":""}},{"id":"prev_p5","judge":{"sentence":"教練教小朋友游水，即係教練俾（被）小朋友教游水。","isCorrect":false,"explain":"調轉咗！係教練教小朋友，應該係「小朋友俾（被）教練教游水」。"},"imgA":{"imgId":"sent_prev_5a","emoji":"👨‍⚕️🪞🦷","title":"牙醫檢查牙齒","caption":"牙醫叔叔拎住小鏡幫人檢查","imageUrl":""},"imgB":{"imgId":"sent_prev_5b","emoji":"👦😮🪑","title":"小明張開嘴檢查","caption":"小明乖乖坐喺檢查椅張開口","imageUrl":""},"distractors":[{"imgId":"sent_prev_5d1","emoji":"⚽🥅","title":"踢波","caption":"喺草地踢足球","imageUrl":""},{"imgId":"sent_prev_5d2","emoji":"🎂🕯️","title":"吹蠟燭","caption":"慶祝生日吹蛋糕蠟燭","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"＿＿＿ 俾（被） ＿＿＿ ＿＿＿。","model":"小明俾（被）牙醫叔叔檢查牙齒。","wrongImgB":{"imgId":"sent_prev_5d1","emoji":"⚽🥅","title":"踢波","caption":"喺草地踢足球","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_prev_5","emoji":"👨‍⚕️🪞🦷👦🪑","title":"牙醫檢查小明牙齒","caption":"一幅完整圖：牙醫診所入面，牙醫叔叔拎住小鏡幫坐喺椅子張開口嘅小明檢查牙齒","imageUrl":""}}],"fourPanel":[{"id":"prev_4p1","storyTitle":"《課室小幫手》","panels":[{"imgId":"sent_prev_4p1_1","emoji":"👩‍🏫📚","title":"格1","desc":"老師捧住大疊簿行入課室","imageUrl":""},{"imgId":"sent_prev_4p1_2","emoji":"👦🙋","title":"格2","desc":"哥哥主動幫手派簿","imageUrl":""},{"imgId":"sent_prev_4p1_3","emoji":"👩‍🏫⭐👦","title":"格3","desc":"老師豎手指公讚哥哥貼金星","imageUrl":""},{"imgId":"sent_prev_4p1_4","emoji":"🏠😊","title":"格4","desc":"哥哥返屋企俾媽媽睇金星","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「可逆被動句」由「哥哥」講起？","whyTarget":"格 3 係老師向哥哥發出讚賞——哥哥俾（被）老師讚好幫得手！","model":"哥哥俾（被）老師讚好幫得手！"},{"id":"prev_4p2","storyTitle":"《公園捉迷藏》","panels":[{"imgId":"sent_prev_4p2_1","emoji":"🌳👧👦","title":"格1","desc":"家姐同弟弟喺公園玩捉伊因","imageUrl":""},{"imgId":"sent_prev_4p2_2","emoji":"🙈🔟","title":"格2","desc":"家姐蒙眼數十秒弟弟匿埋","imageUrl":""},{"imgId":"sent_prev_4p2_3","emoji":"😆👧👉👦","title":"格3","desc":"家姐喺樹後搵到並捉住弟弟","imageUrl":""},{"imgId":"sent_prev_4p2_4","emoji":"🔄😄","title":"格4","desc":"下一鋪交換角色再玩","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「可逆被動句」由「弟弟」講起？","whyTarget":"格 3 係家姐捉住弟弟——弟弟俾（被）家姐捉住咗！","model":"弟弟俾（被）家姐喺大樹後面捉住啦！"},{"id":"prev_4p3","storyTitle":"《大象救小兔》","panels":[{"imgId":"sent_prev_4p3_1","emoji":"🐰💧","title":"格1","desc":"小白兔跌咗落淺淺泥氹","imageUrl":""},{"imgId":"sent_prev_4p3_2","emoji":"🐘👀","title":"格2","desc":"大象伯伯行過聽到求救","imageUrl":""},{"imgId":"sent_prev_4p3_3","emoji":"🐘💪🐰","title":"格3","desc":"大象用長鼻輕輕捲起小白兔拉上草地","imageUrl":""},{"imgId":"sent_prev_4p3_4","emoji":"🐰🙏🐘","title":"格4","desc":"小白兔向大象鞠躬講多謝","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱由「小白兔」講起用可逆被動句？","whyTarget":"格 3 係大象救起小白兔——小白兔俾（被）大象救起咗！","model":"小白兔俾（被）大象用長鼻輕輕拉上草地！"},{"id":"prev_4p4","storyTitle":"《剪頭髮變靚仔》","panels":[{"imgId":"sent_prev_4p4_1","emoji":"👦💇‍♂️","title":"格1","desc":"哥哥頭髮長咗去髮型屋","imageUrl":""},{"imgId":"sent_prev_4p4_2","emoji":"💺🧣","title":"格2","desc":"坐上大凳圍好圍布","imageUrl":""},{"imgId":"sent_prev_4p4_3","emoji":"✂️👨‍🦱👦","title":"格3","desc":"髮型師叔叔細心幫哥哥剪頭髮","imageUrl":""},{"imgId":"sent_prev_4p4_4","emoji":"🪞😄","title":"格4","desc":"照鏡見到清爽新髮型好滿意","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱由「哥哥」講起用被動句？","whyTarget":"格 3 係髮型師幫哥哥剪頭髮——哥哥俾（被）髮型師剪咗個靚髮型！","model":"哥哥俾（被）髮型師叔叔細心剪好頭髮。"},{"id":"prev_4p5","storyTitle":"《小貓舔醒狗狗》","panels":[{"imgId":"sent_prev_4p5_1","emoji":"🐕💤☀️","title":"格1","desc":"黃狗仔喺地氈上面瞓晏覺","imageUrl":""},{"imgId":"sent_prev_4p5_2","emoji":"🐱🐾👀","title":"格2","desc":"花貓行過去想搵佢玩","imageUrl":""},{"imgId":"sent_prev_4p5_3","emoji":"🐱👅🐕😮","title":"格3","desc":"花貓輕輕舔下狗仔塊面整醒佢","imageUrl":""},{"imgId":"sent_prev_4p5_4","emoji":"🐕🐱🎾","title":"格4","desc":"佢哋兩個起身一齊玩網球","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱由「小狗」講起用可逆被動句？","whyTarget":"格 3 係小貓整醒小狗——小狗俾（被）小貓舔醒咗！","model":"小狗俾（被）小花貓輕輕舔醒咗！"}]},{"id":"ba_jiang","category":"basic","name":"將字句（將／把…）","shortName":"將字句","icon":"👧➡️🧸📦","badge":"單句結構","formula":"［人物］＋ 將（把）＋［受處理物件］＋［動作＋結果／位置］。","tip":"用「將（把）」時，動詞後面一定要講埋「去咗邊」或者「變成點」（例如執返入箱、飲晒、掛喺衣架），句子先完整！","matchConfig":{"slot1Conn":"處理前","slot2Conn":"將（把）處理後","arrow":"🪄 將（把）","slot1Label":"原本狀態圖","slot2Label":"處理後結果圖","pickPrompt":"望住左邊「處理前」嘅純圖畫，喺右邊 2 幅圖揀出啱嘅「處理後結果圖」！","swapHint":"兩幅圖揀啱咗！但先後調轉咗，左邊放「處理前」、右邊放「處理完嘅結果」！","wrongHint":"呢幅同左邊物件處理後嘅結果唔夾呀，再望下另一幅圖！"},"structureSlots":[{"text":"邊個人","role":"who"},{"text":"將（把）","role":"conn"},{"text":"咩物件","role":"obj"},{"text":"點處理＋結果","role":"what"}],"sorting":[{"id":"ba_s1","emoji":"👧🧸📦","answer":[{"text":"妹妹","role":"who"},{"text":"將（把）","role":"conn"},{"text":"啲玩具","role":"obj"},{"text":"執返入箱。","role":"what"}],"order":[2,0,3,1]},{"id":"ba_s2","emoji":"👦🥛✨","answer":[{"text":"哥哥","role":"who"},{"text":"將（把）","role":"conn"},{"text":"杯牛奶","role":"obj"},{"text":"一啖飲晒。","role":"what"}],"order":[2,0,3,1]},{"id":"ba_s3","emoji":"👨🧥🪝","answer":[{"text":"爸爸","role":"who"},{"text":"將（把）","role":"conn"},{"text":"件外套","role":"obj"},{"text":"掛喺衣架度。","role":"what"}],"order":[2,0,3,1]},{"id":"ba_s4","emoji":"👩🍎🔪","answer":[{"text":"媽媽","role":"who"},{"text":"將（把）","role":"conn"},{"text":"個蘋果","role":"obj"},{"text":"切成一塊塊。","role":"what"}],"order":[2,0,3,1]},{"id":"ba_s5","emoji":"👦💌📮","answer":[{"text":"弟弟","role":"who"},{"text":"將（把）","role":"conn"},{"text":"張生日卡","role":"obj"},{"text":"投入郵筒。","role":"what"}],"order":[2,0,3,1]}],"twoPic":[{"id":"ba_p1","judge":{"sentence":"雪櫃將（把）媽媽放咗盒雪糕入去。","isCorrect":false,"explain":"人物同物件調轉咗！應該係「媽媽將（把）盒雪糕放入雪櫃」。"},"imgA":{"imgId":"sent_ba_1a","emoji":"🧸🎲","title":"地下滿佈玩具","caption":"玩完遊戲地下散滿積木公仔","imageUrl":""},"imgB":{"imgId":"sent_ba_1b","emoji":"👧📦✨","title":"全部放入箱","caption":"妹妹將全部玩具整齊放返入箱","imageUrl":""},"distractors":[{"imgId":"sent_ba_1d1","emoji":"🚲🌳","title":"踩單車","caption":"喺公園踩單車","imageUrl":""},{"imgId":"sent_ba_1d2","emoji":"🍕🍽️","title":"食薄餅","caption":"餐枱上有一盤熱薄餅","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"［👧 人物］ 將（把） ［🧸 物件］ ＿＿＿（結果）。","model":"妹妹將（把）啲玩具執返晒入箱。","wrongImgB":{"imgId":"sent_ba_1d1","emoji":"🚲🌳","title":"踩單車","caption":"喺公園踩單車","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_ba_1","emoji":"👧🧸➡️📦✨","title":"妹妹收玩具入箱","caption":"一幅完整圖：妹妹跪喺地下將散落嘅玩具公仔同積木放晒入收納箱","imageUrl":""}},{"id":"ba_p2","judge":{"sentence":"廚師將（把）新鮮嘅魚蒸到好滑。","isCorrect":true,"explain":"啱晒！人物、將（把）、物件同處理結果都齊晒！"},"imgA":{"imgId":"sent_ba_2a","emoji":"🥛🔥","title":"滿滿一杯牛奶","caption":"早餐枱上有杯暖笠笠牛奶","imageUrl":""},"imgB":{"imgId":"sent_ba_2b","emoji":"👦😋🫗","title":"飲到一滴唔剩","caption":"哥哥將成杯牛奶飲晒見底","imageUrl":""},"distractors":[{"imgId":"sent_ba_2d1","emoji":"🌧️☂️","title":"落雨擔遮","caption":"落雨天開住雨遮行路","imageUrl":""},{"imgId":"sent_ba_2d2","emoji":"🎸🎶","title":"彈結他","caption":"坐喺凳度彈結他唱歌","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"［人物］ 將（把） ＿＿＿＿ ＿＿＿＿。","model":"哥哥將（把）杯暖牛奶一啖飲晒。","wrongImgB":{"imgId":"sent_ba_2d1","emoji":"🌧️☂️","title":"落雨擔遮","caption":"落雨天開住雨遮行路","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_ba_2","emoji":"👦😋🥛⬇️","title":"哥哥飲晒牛奶","caption":"一幅完整圖：哥哥喺早餐枱前拎起杯暖牛奶一啖飲晒見底","imageUrl":""}},{"id":"ba_p3","judge":{"sentence":"姐姐將（把）塊毛巾抹。","isCorrect":false,"explain":"句尾唔完整呀！要講埋處理去邊或變成點，例如「將塊毛巾掛喺架度」／「用毛巾將張枱抹乾淨」。"},"imgA":{"imgId":"sent_ba_3a","emoji":"💌✏️","title":"寫好生日卡","caption":"弟弟畫好一張靚靚生日卡","imageUrl":""},"imgB":{"imgId":"sent_ba_3b","emoji":"👦📮✉️","title":"投入郵筒寄出","caption":"弟弟將生日卡入好信封投入郵筒","imageUrl":""},"distractors":[{"imgId":"sent_ba_3d1","emoji":"🏊‍♂️🌊","title":"游水","caption":"喺沙灘玩水游水","imageUrl":""},{"imgId":"sent_ba_3d2","emoji":"🍎🌳","title":"摘蘋果","caption":"果園樹上掛滿紅蘋果","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"＿＿＿ 將（把） ＿＿＿ ＿＿＿。","model":"弟弟將（把）張生日卡放入信封投入郵筒。","wrongImgB":{"imgId":"sent_ba_3d1","emoji":"🏊‍♂️🌊","title":"游水","caption":"喺沙灘玩水游水","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_ba_3","emoji":"👦💌➡️📮","title":"弟弟寄生日卡","caption":"一幅完整圖：弟弟企喺紅色郵筒前面，將入好信封嘅生日卡投入郵筒","imageUrl":""}},{"id":"ba_p4","judge":{"sentence":"園丁叔叔將（把）枯黃嘅樹葉掃晒入垃圾袋。","isCorrect":true,"explain":"啱晒！清楚交代將物件（樹葉）掃去指定位置（垃圾袋）！"},"imgA":{"imgId":"sent_ba_4a","emoji":"🧥🛋️","title":"外套放喺梳化","caption":"件外套隨手放喺梳化扶手","imageUrl":""},"imgB":{"imgId":"sent_ba_4b","emoji":"👨🪝🧥","title":"掛喺衣架度","caption":"爸爸拎起外套整齊掛上衣架","imageUrl":""},"distractors":[{"imgId":"sent_ba_4d1","emoji":"🚌🏫","title":"搭巴士","caption":"坐雙層巴士出街","imageUrl":""},{"imgId":"sent_ba_4d2","emoji":"🍦☀️","title":"食雪糕","caption":"喺街頭食雪糕","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"［人物］ 將（把） ＿＿＿ ＿＿＿。","model":"爸爸將（把）件外套掛喺衣架度。","wrongImgB":{"imgId":"sent_ba_4d1","emoji":"🚌🏫","title":"搭巴士","caption":"坐雙層巴士出街","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_ba_4","emoji":"👨🧥➡️🪝","title":"爸爸掛外套","caption":"一幅完整圖：爸爸喺玄關拎起外套整齊掛上衣架","imageUrl":""}},{"id":"ba_p5","judge":{"sentence":"衣櫃將（把）弟弟疊好啲衫放進去。","isCorrect":false,"explain":"主語錯咗！應該係「弟弟將（把）啲衫疊好放入衣櫃」。"},"imgA":{"imgId":"sent_ba_5a","emoji":"📚✏️🪑","title":"枱面書本筆袋","caption":"書枱上擺滿功課簿同筆袋","imageUrl":""},"imgB":{"imgId":"sent_ba_5b","emoji":"👦🎒✨","title":"放好入書包","caption":"小明將書同筆袋整齊放入書包","imageUrl":""},"distractors":[{"imgId":"sent_ba_5d1","emoji":"🎂🎈","title":"生日會","caption":"一家人切生日蛋糕","imageUrl":""},{"imgId":"sent_ba_5d2","emoji":"🐶🎾","title":"狗仔玩波","caption":"小狗追住網球跑","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"＿＿＿ 將（把） ＿＿＿ ＿＿＿。","model":"小明將（把）書本同筆袋放返入書包。","wrongImgB":{"imgId":"sent_ba_5d1","emoji":"🎂🎈","title":"生日會","caption":"一家人切生日蛋糕","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_ba_5","emoji":"👦📚✏️➡️🎒","title":"小明收書入書包","caption":"一幅完整圖：小明坐喺書枱前將課本同筆袋放返入書包","imageUrl":""}}],"fourPanel":[{"id":"ba_4p1","storyTitle":"《小小沙律大廚》","panels":[{"imgId":"sent_ba_4p1_1","emoji":"🍎🍓🥬","title":"格1","desc":"準備好切粒生果同生菜","imageUrl":""},{"imgId":"sent_ba_4p1_2","emoji":"🧼👧","title":"格2","desc":"小美洗手戴好圍裙","imageUrl":""},{"imgId":"sent_ba_4p1_3","emoji":"🥗🥄","title":"格3","desc":"小美將生果沙律醬倒入大碗撈勻","imageUrl":""},{"imgId":"sent_ba_4p1_4","emoji":"👨‍👩‍👧😋","title":"格4","desc":"一家人食完大讚好味","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「將字句」講小美點處理食材？","whyTarget":"格 3 係處理物件並有清楚結果——將生果同沙律醬倒入碗撈勻！","model":"小美將（把）切好嘅生果同沙律醬倒入大碗撈勻。"},{"id":"ba_4p2","storyTitle":"《睡前執書包》","panels":[{"imgId":"sent_ba_4p2_1","emoji":"📝🕗","title":"格1","desc":"晚上八點做完功課","imageUrl":""},{"imgId":"sent_ba_4p2_2","emoji":"📋✅","title":"格2","desc":"核對學生手冊","imageUrl":""},{"imgId":"sent_ba_4p2_3","emoji":"🎒📚","title":"格3","desc":"將功課簿同筆袋整齊放返入書包","imageUrl":""},{"imgId":"sent_ba_4p2_4","emoji":"😴🌙","title":"格4","desc":"九點鐘準時上床瞓覺","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「將字句」講點樣收納書本？","whyTarget":"格 3 描述將指定物件（書本筆袋）放入位置（書包）！","model":"小明將（把）功課簿同筆袋整齊放返入書包。"},{"id":"ba_4p3","storyTitle":"《寄信俾婆婆》","panels":[{"imgId":"sent_ba_4p3_1","emoji":"🖍️💌","title":"格1","desc":"妹妹畫咗張靚靚感謝卡","imageUrl":""},{"imgId":"sent_ba_4p3_2","emoji":"✉️🏷️","title":"格2","desc":"貼上郵票寫好地址","imageUrl":""},{"imgId":"sent_ba_4p3_3","emoji":"👧📮✉️","title":"格3","desc":"妹妹踮高腳將封信投入紅色郵筒","imageUrl":""},{"imgId":"sent_ba_4p3_4","emoji":"👵😊💌","title":"格4","desc":"幾日後婆婆收到信開心打電話嚟","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「將字句」講點樣寄出封信？","whyTarget":"格 3 有明確動作同去向——將封信投入郵筒！","model":"妹妹將（把）封信投入紅色郵筒。"},{"id":"ba_4p4","storyTitle":"《分類回收小先鋒》","panels":[{"imgId":"sent_ba_4p4_1","emoji":"🥤📰","title":"格1","desc":"飲完膠樽水同睇完舊報紙","imageUrl":""},{"imgId":"sent_ba_4p4_2","emoji":"🧼💧","title":"格2","desc":"先沖乾淨個空膠樽","imageUrl":""},{"imgId":"sent_ba_4p4_3","emoji":"👦♻️🧴","title":"格3","desc":"哥哥將膠樽放入啡色回收箱","imageUrl":""},{"imgId":"sent_ba_4p4_4","emoji":"🌍👍","title":"格4","desc":"保護地球媽媽讚好環保","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「將字句」講回收動作？","whyTarget":"格 3 清楚呈現物件去向——將膠樽放入回收箱！","model":"哥哥將（把）洗乾淨嘅膠樽放入回收箱。"},{"id":"ba_4p5","storyTitle":"《幫小貓抹乾身》","panels":[{"imgId":"sent_ba_4p5_1","emoji":"🐱🛁🫧","title":"格1","desc":"幫小花貓沖暖水涼","imageUrl":""},{"imgId":"sent_ba_4p5_2","emoji":"💦🐱","title":"格2","desc":"沖完涼毛仔濕漉漉","imageUrl":""},{"imgId":"sent_ba_4p5_3","emoji":"👧🧻🐱","title":"格3","desc":"姐姐用大毛巾將花貓啲毛抹乾","imageUrl":""},{"imgId":"sent_ba_4p5_4","emoji":"🐱✨😊","title":"格4","desc":"花貓香噴噴又鬆軟好開心","imageUrl":""}],"targetPanels":[2],"question":"邊 1 格最啱用「將字句」講幫花貓整理毛仔？","whyTarget":"格 3 呈現動作結果——將小花貓啲毛抹乾！","model":"姐姐用大毛巾將（把）小花貓嘅毛抹乾淨。"}]},{"id":"relative","category":"basic","name":"關係子句（…嘅…）","shortName":"關係子句","icon":"🧢🟡👦🧋","badge":"修飾名詞 · 進階","formula":"［外觀／動作特徵］＋ 嘅（的）＋［人物／動物］＋［做緊咩］。","tip":"見到兩個相似人物或動物時，將特徵擺喺「嘅（的）」前面修飾佢，人哋就一眼知你講緊邊個！","matchConfig":{"slot1Conn":"🎯 目標人物","slot2Conn":"🆚 對比人物","arrow":"🆚 搵出同一組","slot1Label":"目標人物圖（要形容嗰個）","slot2Label":"同類對比圖（同類但特徵唔同）","pickPrompt":"望住 4 幅純圖畫，搵出屬於「同一類人／動物但特徵唔同」嗰一對對比圖！","swapHint":"呢兩幅係一對對比圖！試下將左邊放目標主角，右邊放對比角色！"},"structureSlots":[{"text":"外觀／位置特徵","role":"what"},{"text":"嘅（的）","role":"conn"},{"text":"邊個人／動物","role":"who"},{"text":"做緊咩事","role":"what"}],"sorting":[{"id":"rel_s1","emoji":"🧢🟡👦🧋","answer":[{"text":"戴黃色帽","role":"what"},{"text":"嘅（的）","role":"conn"},{"text":"男仔","role":"who"},{"text":"喺度飲珍珠奶茶。","role":"what"}],"order":[2,0,3,1]},{"id":"rel_s2","emoji":"👧☂️🔴🚌","answer":[{"text":"揸住紅色雨遮","role":"what"},{"text":"嘅（的）","role":"conn"},{"text":"女仔","role":"who"},{"text":"喺巴士站等車。","role":"what"}],"order":[2,0,3,1]},{"id":"rel_s3","emoji":"🐱🛋️💤","answer":[{"text":"瞓喺梳化上面","role":"where"},{"text":"嘅（的）","role":"conn"},{"text":"貓仔","role":"who"},{"text":"好得意。","role":"what"}],"order":[2,0,3,1]},{"id":"rel_s4","emoji":"🐶🎀🔴","answer":[{"text":"戴住紅絲帶","role":"what"},{"text":"嘅（的）","role":"conn"},{"text":"小狗","role":"who"},{"text":"不停搖尾巴。","role":"what"}],"order":[2,0,3,1]},{"id":"rel_s5","emoji":"👓👴📖","answer":[{"text":"戴圓形眼鏡","role":"what"},{"text":"嘅（的）","role":"conn"},{"text":"爺爺","role":"who"},{"text":"喺公園睇報紙。","role":"what"}],"order":[2,0,3,1]}],"twoPic":[{"id":"rel_p1","judge":{"sentence":"企鵝嘅（的）企喺冰山上面拍緊翼。","isCorrect":false,"explain":"語序倒轉咗！特徵要放喺「嘅（的）」前面：應該係「企喺冰山上面嘅（的）企鵝拍緊翼」。"},"imgA":{"imgId":"sent_rel_1a","emoji":"🧢🟡👦🧋","title":"戴黃色帽嘅男仔飲珍珠奶茶","caption":"戴黃色帽嘅男仔正喺度飲珍珠奶茶","imageUrl":""},"imgB":{"imgId":"sent_rel_1b","emoji":"🧢🔵👦🍦","title":"戴藍色帽嘅男仔食雪糕","caption":"戴藍色帽嘅男仔正喺度食雪糕","imageUrl":""},"distractors":[{"imgId":"sent_rel_1d1","emoji":"🚌🚦","title":"巴士行駛","caption":"一架巴士喺馬路上行駛","imageUrl":""},{"imgId":"sent_rel_1d2","emoji":"🍎🍌🍇","title":"生果籃","caption":"餐枱上放住一籃生果","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"［🧢🟡 特徵］ 嘅（的） ［👦 邊個］ ＿＿＿＿。","model":"戴黃色帽嘅（的）男仔喺度飲珍珠奶茶。","wrongImgB":{"imgId":"sent_rel_1d1","emoji":"🚌🚦","title":"巴士行駛","caption":"一架巴士喺馬路上行駛","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_rel_1","emoji":"👉🧢🟡👦🧋 ｜ 🧢🔵👦🍦","title":"黃帽男仔飲珍奶 vs 藍帽男仔食雪糕","caption":"一幅完整對比圖：左邊箭嘴指住戴黃色帽飲珍珠奶茶嘅男仔；右邊係戴藍色帽食雪糕嘅男仔","imageUrl":""}},{"id":"rel_p2","judge":{"sentence":"孭住粉紅色書包嘅（的）同學行入課室。","isCorrect":true,"explain":"啱晒！用「孭住粉紅色書包嘅（的）」修飾「同學」，語序非常準確！"},"imgA":{"imgId":"sent_rel_2a","emoji":"👧☂️🔴🚌","title":"揸紅遮嘅女仔等車","caption":"揸住紅色雨遮嘅女仔喺巴士站等車","imageUrl":""},"imgB":{"imgId":"sent_rel_2b","emoji":"👧🎒🟢🌳","title":"揹綠書包嘅女仔行公園","caption":"揹綠色書包嘅女仔行去公園","imageUrl":""},"distractors":[{"imgId":"sent_rel_2d1","emoji":"🍕🍽️","title":"薄餅","caption":"碟上面擺住一塊薄餅","imageUrl":""},{"imgId":"sent_rel_2d2","emoji":"⏰🛏️","title":"鬧鐘","caption":"床頭櫃上擺住個鬧鐘","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"［特徵］ 嘅（的） ［人物］ ＿＿＿＿。","model":"揸住紅色雨遮嘅（的）女仔喺巴士站等車。","wrongImgB":{"imgId":"sent_rel_2d1","emoji":"🍕🍽️","title":"薄餅","caption":"碟上面擺住一塊薄餅","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_rel_2","emoji":"👉👧☂️🔴🚌 ｜ 👧🎒🟢🌳","title":"紅遮女仔等車 vs 綠書包女仔行公園","caption":"一幅完整對比圖：左邊箭嘴指住揸紅色雨遮喺巴士站等車嘅女仔；右邊係揹綠色書包嘅女仔","imageUrl":""}},{"id":"rel_p3","judge":{"sentence":"巴士開緊過橋嘅（的）好大架紅色。","isCorrect":false,"explain":"語序亂咗呀！應該係「過緊橋嘅（的）紅色巴士好大架」。"},"imgA":{"imgId":"sent_rel_3a","emoji":"🐱🧣💤","title":"戴紅頸巾隻貓打喊露","caption":"戴住紅色頸巾嘅貓仔打緊喊露","imageUrl":""},"imgB":{"imgId":"sent_rel_3b","emoji":"🐱🧶🐾","title":"玩毛線球隻貓","caption":"喺地下玩毛線球嘅貓仔","imageUrl":""},"distractors":[{"imgId":"sent_rel_3d1","emoji":"🚗🛣️","title":"私家車","caption":"一架藍色私家車行緊公路","imageUrl":""},{"imgId":"sent_rel_3d2","emoji":"🎈🎂","title":"生日蛋糕","caption":"生日派對嘅蛋糕同氣球","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"＿＿＿ 嘅（的） ＿＿＿ ＿＿＿。","model":"戴紅頸巾嘅（的）貓仔喺度打喊露。","wrongImgB":{"imgId":"sent_rel_3d1","emoji":"🚗🛣️","title":"私家車","caption":"一架藍色私家車行緊公路","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_rel_3","emoji":"👉🐱🧣💤 ｜ 🐱🧶🐾","title":"戴紅頸巾貓打喊露 vs 地下貓玩毛線","caption":"一幅完整客廳圖：箭嘴指住戴住紅色頸巾打喊露嘅貓仔；旁邊地下另一隻貓玩緊黃色毛線球","imageUrl":""}},{"id":"rel_p4","judge":{"sentence":"喺操場吹哨子嘅（的）體育老師叫大家排隊。","isCorrect":true,"explain":"啱晒！清楚交代邊一位老師（喺操場吹哨子嘅）！"},"imgA":{"imgId":"sent_rel_4a","emoji":"🐶🎀🔴","title":"紅絲帶小狗搖尾","caption":"戴紅絲帶嘅小狗開心搖尾巴","imageUrl":""},"imgB":{"imgId":"sent_rel_4b","emoji":"🐶🧣🔵💤","title":"藍領巾小狗瞓覺","caption":"戴藍領巾嘅小狗捲埋瞓覺","imageUrl":""},"distractors":[{"imgId":"sent_rel_4d1","emoji":"✈️☁️","title":"飛機","caption":"一架客機喺藍天白雲飛過","imageUrl":""},{"imgId":"sent_rel_4d2","emoji":"📚✏️","title":"課本","caption":"打開咗嘅中文課本同鉛筆","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"［特徵］ 嘅（的） ［動物］ ＿＿＿＿。","model":"戴住紅色絲帶嘅（的）小狗不停搖尾巴。","wrongImgB":{"imgId":"sent_rel_4d1","emoji":"✈️☁️","title":"飛機","caption":"一架客機喺藍天白雲飛過","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_rel_4","emoji":"👉🐶🎀🔴 ｜ 🐶🧣🔵💤","title":"紅絲帶狗搖尾 vs 藍領巾狗瞓覺","caption":"一幅完整對比圖：箭嘴指住戴紅色絲帶開心搖尾巴嘅小狗；旁邊另一隻戴藍色領巾瞓緊覺","imageUrl":""}},{"id":"rel_p5","judge":{"sentence":"廚師戴白色高帽嘅（的）炒緊菜。","isCorrect":false,"explain":"「嘅（的）」擺錯位啦！應該係「戴白色高帽嘅（的）廚師炒緊菜」。"},"imgA":{"imgId":"sent_rel_5a","emoji":"👴👓📰","title":"戴眼鏡爺爺睇報紙","caption":"戴圓形眼鏡嘅爺爺喺長凳睇報紙","imageUrl":""},"imgB":{"imgId":"sent_rel_5b","emoji":"👴🎩☕","title":"戴紳士帽爺爺飲茶","caption":"戴紳士帽嘅爺爺喺度飲熱茶","imageUrl":""},"distractors":[{"imgId":"sent_rel_5d1","emoji":"🏀🥅","title":"籃球架","caption":"操場上一個橙色籃球","imageUrl":""},{"imgId":"sent_rel_5d2","emoji":"🌊⛵","title":"帆船","caption":"海面上飄住一艘白帆船","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"＿＿＿ 嘅（的） ＿＿＿ ＿＿＿。","model":"戴圓形眼鏡嘅（的）爺爺喺公園睇報紙。","wrongImgB":{"imgId":"sent_rel_5d1","emoji":"🏀🥅","title":"籃球架","caption":"操場上一個橙色籃球","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_rel_5","emoji":"👉👴👓📰 ｜ 👴🎩☕","title":"眼鏡爺爺睇報紙 vs 紳士帽爺爺飲茶","caption":"一幅完整公園長凳圖：箭嘴指住戴圓形眼鏡睇報紙嘅爺爺；旁邊另一位戴紳士帽飲熱茶","imageUrl":""}}],"fourPanel":[{"id":"rel_4p1","storyTitle":"《校門口搵好朋友》","panels":[{"imgId":"sent_rel_4p1_1","emoji":"🏫👥","title":"格1","desc":"放學時校門口企滿同學","imageUrl":""},{"imgId":"sent_rel_4p1_2","emoji":"🧢🟡👦🧋","title":"格2","desc":"左邊戴黃色帽男仔飲珍珠奶茶","imageUrl":""},{"imgId":"sent_rel_4p1_3","emoji":"🧢🔵👦🏀","title":"格3","desc":"右邊戴藍色帽男仔拍籃球","imageUrl":""},{"imgId":"sent_rel_4p1_4","emoji":"👧👋👦","title":"格4","desc":"小美行過去搵黃帽男仔返屋企","imageUrl":""}],"targetPanels":[1,3],"question":"邊 2 格最啱用關係子句講清楚「邊一個男仔」？","whyTarget":"因為現場有黃帽同藍帽兩個男仔，格 2 同格 4 用「戴黃色帽嘅（的）男仔」最清楚！","model":"戴黃色帽嘅（的）男仔喺度飲珍珠奶茶，小美行過去搵佢。"},{"id":"rel_4p2","storyTitle":"《寵物店選小狗》","panels":[{"imgId":"sent_rel_4p2_1","emoji":"🏪👨👦","title":"格1","desc":"週末爸爸帶弟弟行寵物店","imageUrl":""},{"imgId":"sent_rel_4p2_2","emoji":"🐶🎀🔴","title":"格2","desc":"戴紅絲帶小狗不停搖尾巴","imageUrl":""},{"imgId":"sent_rel_4p2_3","emoji":"🐶🧣🔵💤","title":"格3","desc":"戴藍領巾小狗瞓緊覺","imageUrl":""},{"imgId":"sent_rel_4p2_4","emoji":"❤️🐶","title":"格4","desc":"弟弟指住紅絲帶小狗話最鍾意","imageUrl":""}],"targetPanels":[1,3],"question":"邊 2 格最啱用關係子句講出弟弟鍾意邊隻小狗？","whyTarget":"店內有兩隻狗仔，格 2 同格 4 用「戴紅絲帶嘅（的）小狗」就分得清！","model":"戴紅絲帶嘅（的）小狗不停搖尾巴，弟弟最鍾意佢！"},{"id":"rel_4p3","storyTitle":"《公園搵失物》","panels":[{"imgId":"sent_rel_4p3_1","emoji":"🌳👧","title":"格1","desc":"姐姐喺公園搵唔見咗嘅水樽","imageUrl":""},{"imgId":"sent_rel_4p3_2","emoji":"🧴⭐🟡","title":"格2","desc":"長凳上有個貼星星貼紙嘅黃色水樽","imageUrl":""},{"imgId":"sent_rel_4p3_3","emoji":"🧴🔵","title":"格3","desc":"隔離有個普通純藍色水樽","imageUrl":""},{"imgId":"sent_rel_4p3_4","emoji":"😄👧🧴","title":"格4","desc":"姐姐拎返星星黃色水樽好開心","imageUrl":""}],"targetPanels":[1,3],"question":"邊 2 格最啱用關係子句分清楚邊個係姐姐嘅水樽？","whyTarget":"長凳上有兩個水樽，格 2 同格 4 用「貼住星星貼紙嘅（的）水樽」最準確！","model":"貼住星星貼紙嘅（的）黃色水樽係姐姐唔見咗嗰個！"},{"id":"rel_4p4","storyTitle":"《巴士站認表姐》","panels":[{"imgId":"sent_rel_4p4_1","emoji":"🚌🌧️","title":"格1","desc":"落雨天媽媽去巴士站接表姐","imageUrl":""},{"imgId":"sent_rel_4p4_2","emoji":"👩☂️🔴","title":"格2","desc":"揸紅色雨遮嘅表姐向佢哋揮手","imageUrl":""},{"imgId":"sent_rel_4p4_3","emoji":"👩☂️🟢","title":"格3","desc":"隔離企咗位揸綠色雨遮嘅阿姨","imageUrl":""},{"imgId":"sent_rel_4p4_4","emoji":"🤗☂️","title":"格4","desc":"大家見面開開心心一齊行去飲茶","imageUrl":""}],"targetPanels":[1,3],"question":"邊 2 格最啱用關係子句指出邊位係表姐？","whyTarget":"雨中好多人擔遮，格 2 同格 4 用「揸住紅色雨遮嘅（的）女仔／表姐」一眼認出！","model":"揸住紅色雨遮嘅（的）表姐正喺巴士站向我哋揮手！"},{"id":"rel_4p5","storyTitle":"《尋找貪睡小貓》","panels":[{"imgId":"sent_rel_4p5_1","emoji":"🏠👀","title":"格1","desc":"婆婆喺屋企搵唔見隻小貓","imageUrl":""},{"imgId":"sent_rel_4p5_2","emoji":"🐱🛋️💤","title":"格2","desc":"原來瞓喺梳化上面嘅貓仔打緊呼嚕","imageUrl":""},{"imgId":"sent_rel_4p5_3","emoji":"🐱🧶🐾","title":"格3","desc":"另一隻黑貓就喺地氈玩毛線球","imageUrl":""},{"imgId":"sent_rel_4p5_4","emoji":"👵😊🐱","title":"格4","desc":"婆婆輕輕幫梳化上隻貓蓋毛毯","imageUrl":""}],"targetPanels":[1,3],"question":"邊 2 格最啱用關係子句講婆婆幫邊隻貓蓋毯？","whyTarget":"屋企有兩隻貓，格 2 同格 4 用「瞓喺梳化上面嘅（的）貓仔」最清楚！","model":"婆婆幫瞓喺梳化上面嘅（的）貓仔輕輕蓋好毛毯。"}]},{"id":"four_elements","category":"basic","name":"四素句（時・人・地・事）","shortName":"四素句","icon":"⏰👤📍🎬","badge":"完整句基礎","formula":"［⏰ 時間］＋［👤 人物］＋［📍 地點］＋［🎬 事情］。","tip":"伸出 4 隻手指逐一核對：幾時（時）？邊個（人）？喺邊度（地）？做緊咩（事）？缺一不可，亦要合情合理！","matchConfig":{"slot1Conn":"⏰時＋📍地","slot2Conn":"👤人＋🎬事","arrow":"➕ 合成四素句","slot1Label":"時間＋地點圖","slot2Label":"人物＋事情圖","pickPrompt":"望住左邊「時間＋地點圖」，喺右邊 2 幅純圖畫揀出最合情合理嘅「人物＋事情圖」！","swapHint":"兩幅圖好夾！但次序調轉咗，左邊放「時間＋地點」、右邊放「人物＋事情」！","wrongHint":"呢幅圖嘅活動同左邊時間地點唔太夾呀，再揀另一幅試下！"},"structureSlots":[{"text":"幾時（時）","role":"time"},{"text":"邊個（人）","role":"who"},{"text":"喺邊度（地）","role":"where"},{"text":"做緊咩（事）","role":"what"}],"sorting":[{"id":"fe_s1","emoji":"🌆👦🌳⚽","answer":[{"text":"放學後，","role":"time"},{"text":"小明","role":"who"},{"text":"喺公園","role":"where"},{"text":"同同學踢波。","role":"what"}],"order":[2,0,3,1]},{"id":"fe_s2","emoji":"🌅👨‍👩‍👧🏮🥟","answer":[{"text":"星期日朝早，","role":"time"},{"text":"一家人","role":"who"},{"text":"喺茶樓","role":"where"},{"text":"飲茶食點心。","role":"what"}],"order":[2,0,3,1]},{"id":"fe_s3","emoji":"🌙👧🛋️🧩","answer":[{"text":"昨晚飯後，","role":"time"},{"text":"妹妹","role":"who"},{"text":"喺客廳","role":"where"},{"text":"同爸爸砌拼圖。","role":"what"}],"order":[2,0,3,1]},{"id":"fe_s4","emoji":"🌤️👧📚📖","answer":[{"text":"小息時，","role":"time"},{"text":"姐姐","role":"who"},{"text":"喺圖書館","role":"where"},{"text":"專心睇故事書。","role":"what"}],"order":[2,0,3,1]},{"id":"fe_s5","emoji":"☀️👨‍👩‍👧🏖️🏰","answer":[{"text":"星期六上午，","role":"time"},{"text":"我哋一家","role":"who"},{"text":"喺沙灘","role":"where"},{"text":"合力堆沙堡。","role":"what"}],"order":[2,0,3,1]}],"twoPic":[{"id":"fe_p1","judge":{"sentence":"喺公園，哥哥，踢波，星期六。","isCorrect":false,"explain":"次序亂晒呀！四素句要按「時 → 人 → 地 → 事」排列先通順：星期六，哥哥喺公園踢波。"},"imgA":{"imgId":"sent_fe_1a","emoji":"🌅🏞️","title":"星期日朝早 · 公園","caption":"朝早太陽升起大草地公園","imageUrl":""},"imgB":{"imgId":"sent_fe_1b","emoji":"👨‍👩‍👧🪁","title":"一家人放風箏","caption":"一家人喺草地開心放風箏","imageUrl":""},"distractors":[{"imgId":"sent_fe_1d1","emoji":"🌙🛏️😴","title":"深夜瞓覺","caption":"半夜三更喺房瞓覺","imageUrl":""},{"imgId":"sent_fe_1d2","emoji":"🛁🫧🦆","title":"浴室沖涼","caption":"喺浴缸玩黃鴨仔沖泡泡涼","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"＿＿＿＿，＿＿＿＿ 去／喺 ＿＿＿＿ ＿＿＿＿。","model":"今日早上，我同媽媽去超級市場買水果。","wrongImgB":{"imgId":"sent_fe_1d1","emoji":"🌙🛏️😴","title":"深夜瞓覺","caption":"半夜三更喺房瞓覺","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_fe_1","emoji":"🌅 👩🧒 🛒🍎🍊","title":"今朝同媽媽去超市買生果","caption":"一幅完整場景圖：朝早太陽升起（時），我同媽媽（人）推住購物車喺超級市場（地）買蘋果同橙等水果（事）","imageUrl":""},"orderTask":{"tokens":[{"text":"星期六下午，","role":"time"},{"text":"表弟","role":"who"},{"text":"喺公園遊樂場","role":"where"},{"text":"開心瀡滑梯。","role":"what"}],"scramble":[2,0,3,1],"fullSentence":"星期六下午，表弟喺公園遊樂場開心瀡滑梯。"}},{"id":"fe_p2","judge":{"sentence":"週末下晝，表哥喺游泳池練習自由式。","isCorrect":true,"explain":"啱晒！時（週末下晝）、人（表哥）、地（游泳池）、事（練習自由式）全部齊晒！"},"imgA":{"imgId":"sent_fe_2a","emoji":"🌆📚","title":"放學後 · 圖書館","caption":"黃昏放學後學校圖書館","imageUrl":""},"imgB":{"imgId":"sent_fe_2b","emoji":"👧📖✨","title":"姐姐睇故事書","caption":"姐姐靜靜坐低專心睇書","imageUrl":""},"distractors":[{"imgId":"sent_fe_2d1","emoji":"⚽🥅📢","title":"大嗌踢波","caption":"喺球場大聲叫住踢波","imageUrl":""},{"imgId":"sent_fe_2d2","emoji":"🏊‍♂️🌊","title":"沙灘游水","caption":"戴水泡喺大海游水","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"［⏰ 幾時］，［👤 邊個］ ［📍 邊度］ ［🎬 做咩］。","model":"放學後，姐姐喺圖書館專心睇故事書。","wrongImgB":{"imgId":"sent_fe_2d1","emoji":"⚽🥅📢","title":"大嗌踢波","caption":"喺球場大聲叫住踢波","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_fe_2","emoji":"🌆 👧 📚📖","title":"放學後姐姐喺圖書館睇書","caption":"一幅完整場景圖：黃昏放學後（時），姐姐（人）坐喺擺滿書架嘅圖書館（地）專心睇故事書（事）","imageUrl":""},"orderTask":{"tokens":[{"text":"今朝八點，","role":"time"},{"text":"小鳥","role":"who"},{"text":"喺課室窗外","role":"where"},{"text":"清脆唱歌。","role":"what"}],"scramble":[1,3,0,2],"fullSentence":"今朝八點，小鳥喺課室窗外清脆唱歌。"}},{"id":"fe_p3","judge":{"sentence":"半夜三點，小朋友喺課室開開心心畫水彩畫。","isCorrect":false,"explain":"時間同地點唔合理呀！半夜三點學校閂晒門，小朋友應該喺屋企瞓緊覺。"},"imgA":{"imgId":"sent_fe_3a","emoji":"🌙🍽️","title":"夜晚 · 屋企飯廳","caption":"夜晚七點屋企飯廳餐枱","imageUrl":""},"imgB":{"imgId":"sent_fe_3b","emoji":"👦👩🍲","title":"哥哥同媽媽食晚飯","caption":"哥哥同媽媽一齊食熱騰騰晚餐","imageUrl":""},"distractors":[{"imgId":"sent_fe_3d1","emoji":"🏖️☀️🪣","title":"沙灘堆沙","caption":"烈日下喺海邊堆沙堡","imageUrl":""},{"imgId":"sent_fe_3d2","emoji":"🚲🛣️","title":"單車徑踩車","caption":"戶外戴頭盔踩單車","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"＿＿＿，＿＿＿ 喺 ＿＿＿ ＿＿＿。","model":"夜晚，哥哥同媽媽喺屋企飯廳一齊食晚餐。","wrongImgB":{"imgId":"sent_fe_3d1","emoji":"🏖️☀️🪣","title":"沙灘堆沙","caption":"烈日下喺海邊堆沙堡","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_fe_3","emoji":"🌙 👦👩 🏠🍲","title":"夜晚哥哥同媽媽喺飯廳食晚飯","caption":"一幅完整場景圖：窗外彎月夜晚（時），哥哥同媽媽（人）喺屋企飯廳餐枱（地）一齊食晚餐（事）","imageUrl":""},"orderTask":{"tokens":[{"text":"星期五放學後，","role":"time"},{"text":"同學仔","role":"who"},{"text":"喺學校操場","role":"where"},{"text":"一齊跳繩。","role":"what"}],"scramble":[3,1,2,0],"fullSentence":"星期五放學後，同學仔喺學校操場一齊跳繩。"}},{"id":"fe_p4","judge":{"sentence":"聖誕節晚上，一家人喺尖沙咀海傍睇燈飾。","isCorrect":true,"explain":"啱晒！時、人、地、事順序準確又貼合香港生活！"},"imgA":{"imgId":"sent_fe_4a","emoji":"🌅🏮","title":"星期日朝早 · 茶樓","caption":"朝早中式茶樓大廳","imageUrl":""},"imgB":{"imgId":"sent_fe_4b","emoji":"👨‍👩‍👧🥟🍵","title":"一家人飲茶食點心","caption":"一家人圍埋歎一盅兩件點心","imageUrl":""},"distractors":[{"imgId":"sent_fe_4d1","emoji":"⛺🌌🔥","title":"野外露營","caption":"夜晚喺郊外紮營睇星星","imageUrl":""},{"imgId":"sent_fe_4d2","emoji":"⛷️❄️🏔️","title":"雪山滑雪","caption":"喺雪地著雪衣滑雪","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"［⏰ 時間］，［👤 人物］ 喺 ［📍 地點］ ［🎬 事情］。","model":"星期日朝早，一家人喺茶樓飲茶食點心。","wrongImgB":{"imgId":"sent_fe_4d1","emoji":"⛺🌌🔥","title":"野外露營","caption":"夜晚喺郊外紮營睇星星","imageUrl":""},"rightFirst":true,"singleImg":{"imgId":"sent_fe_4","emoji":"🌅 👨‍👩‍👧 🏮🥟🍵","title":"星期日朝早一家人喺茶樓飲茶","caption":"一幅完整場景圖：星期日朝早陽光（時），一家人（人）喺中式茶樓大廳（地）飲茶食點心（事）","imageUrl":""},"orderTask":{"tokens":[{"text":"中秋節夜晚，","role":"time"},{"text":"爺爺同我","role":"who"},{"text":"喺維園草地","role":"where"},{"text":"賞月玩燈籠。","role":"what"}],"scramble":[2,3,1,0],"fullSentence":"中秋節夜晚，爺爺同我喺維園草地賞月玩燈籠。"}},{"id":"fe_p5","judge":{"sentence":"小花貓捉住一隻蝴蝶。","isCorrect":false,"explain":"漏咗「時間」同「地點」呀！四素句要講齊幾時同喺邊度。"},"imgA":{"imgId":"sent_fe_5a","emoji":"☀️🏖️","title":"星期六上午 · 沙灘","caption":"陽光海灘同藍天白雲","imageUrl":""},"imgB":{"imgId":"sent_fe_5b","emoji":"👦👧🪣🏰","title":"兄妹堆沙堡","caption":"兄妹拎住膠桶合力堆沙堡","imageUrl":""},"distractors":[{"imgId":"sent_fe_5d1","emoji":"🏫🔔📝","title":"課室默書","caption":"坐喺課室書枱寫默書","imageUrl":""},{"imgId":"sent_fe_5d2","emoji":"🦷🏥","title":"牙醫診所","caption":"喺診所檢查牙齒","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"＿＿＿，＿＿＿ 喺 ＿＿＿ ＿＿＿。","model":"星期六上午，哥哥同妹妹喺沙灘合力堆沙堡。","wrongImgB":{"imgId":"sent_fe_5d1","emoji":"🏫🔔📝","title":"課室默書","caption":"坐喺課室書枱寫默書","imageUrl":""},"rightFirst":false,"singleImg":{"imgId":"sent_fe_5","emoji":"☀️ 👦👧 🏖️🪣🏰","title":"星期六上午兄妹喺沙灘堆沙堡","caption":"一幅完整場景圖：星期六晴朗上午（時），哥哥同妹妹（人）喺海邊沙灘（地）拎住膠桶合力堆沙堡（事）","imageUrl":""},"orderTask":{"tokens":[{"text":"假期朝早，","role":"time"},{"text":"爸爸同妹妹","role":"who"},{"text":"喺街市菜檔","role":"where"},{"text":"揀新鮮蔬菜。","role":"what"}],"scramble":[1,2,0,3],"fullSentence":"假期朝早，爸爸同妹妹喺街市菜檔揀新鮮蔬菜。"}}],"fourPanel":[{"id":"fe_4p1","storyTitle":"《淺水灣堆沙堡》","panels":[{"imgId":"sent_fe_4p1_1","emoji":"☀️🏖️👨‍👩‍👧","title":"格1","desc":"星期六朝早一家人喺沙灘堆沙堡","imageUrl":""},{"imgId":"sent_fe_4p1_2","emoji":"🌊😮","title":"格2","desc":"海浪沖走沙堡城門","imageUrl":""},{"imgId":"sent_fe_4p1_3","emoji":"🪣🏰","title":"格3","desc":"合力再堆更大城堡","imageUrl":""},{"imgId":"sent_fe_4p1_4","emoji":"📸😄","title":"格4","desc":"影開心大合照","imageUrl":""}],"targetPanels":[0],"question":"講故事時，邊 1 格最啱用「四素句」做開頭交代背景？","whyTarget":"格 1 齊晒時間（星期六朝早）、人物（一家人）、地點（沙灘）同事情（堆沙堡）！","model":"星期六朝早，小明一家人喺沙灘堆沙堡。"},{"id":"fe_4p2","storyTitle":"《學校陸運會》","panels":[{"imgId":"sent_fe_4p2_1","emoji":"🌤️🏟️🏃","title":"格1","desc":"星期五上午同學喺運動場參加接力跑","imageUrl":""},{"imgId":"sent_fe_4p2_2","emoji":"🏃‍♂️💨","title":"格2","desc":"小樂全力衝刺","imageUrl":""},{"imgId":"sent_fe_4p2_3","emoji":"📣👏","title":"格3","desc":"同學大聲拍手打氣","imageUrl":""},{"imgId":"sent_fe_4p2_4","emoji":"🏅🎉","title":"格4","desc":"奪得亞軍好開心","imageUrl":""}],"targetPanels":[0],"question":"邊 1 格最啱用「四素句（時・人・地・事）」交代故事背景？","whyTarget":"格 1 齊晒星期五上午（時）、同學（人）、運動場（地）、接力跑（事）！","model":"星期五上午，三年級同學喺運動場參加接力跑比賽。"},{"id":"fe_4p3","storyTitle":"《逛花市買年花》","panels":[{"imgId":"sent_fe_4p3_1","emoji":"🌙🏮🌸👨‍👩‍👧","title":"格1","desc":"年三十晚一家人喺維園花市行街買年花","imageUrl":""},{"imgId":"sent_fe_4p3_2","emoji":"🍊👀","title":"格2","desc":"見到好多金黃色大桔同桃花","imageUrl":""},{"imgId":"sent_fe_4p3_3","emoji":"🛍️🌸","title":"格3","desc":"揀咗一盆靚靚水仙花","imageUrl":""},{"imgId":"sent_fe_4p3_4","emoji":"🏠🧧😊","title":"格4","desc":"捧返屋企擺喺客廳迎新年","imageUrl":""}],"targetPanels":[0],"question":"邊 1 格最啱用「四素句」為故事開場？","whyTarget":"格 1 交代晒年三十晚（時）、一家人（人）、花市（地）、買年花（事）！","model":"年三十晚，一家人喺維園花市行街買年花。"},{"id":"fe_4p4","storyTitle":"《圖書館借書記》","panels":[{"imgId":"sent_fe_4p4_1","emoji":"🌆📚👧","title":"格1","desc":"放學後妹妹喺圖書館搵恐龍故事書","imageUrl":""},{"imgId":"sent_fe_4p4_2","emoji":"📖✨","title":"格2","desc":"搵到一本精彩立體圖書","imageUrl":""},{"imgId":"sent_fe_4p4_3","emoji":"💳✅","title":"格3","desc":"去自助機掃圖書證借書","imageUrl":""},{"imgId":"sent_fe_4p4_4","emoji":"🏠📖😄","title":"格4","desc":"返屋企同爸爸一齊講故事","imageUrl":""}],"targetPanels":[0],"question":"邊 1 格最啱用「四素句」介紹幾時、邊個、去邊度做咩？","whyTarget":"格 1 交代齊放學後（時）、妹妹（人）、圖書館（地）、搵故事書（事）！","model":"放學後，妹妹喺圖書館搵恐龍故事書。"},{"id":"fe_4p5","storyTitle":"《海洋公園睇熊貓》","panels":[{"imgId":"sent_fe_4p5_1","emoji":"☀️🐼👦👩","title":"格1","desc":"星期日下晝哥哥同媽媽喺海洋公園睇大熊貓","imageUrl":""},{"imgId":"sent_fe_4p5_2","emoji":"🐼🎋😋","title":"格2","desc":"熊貓坐喺石頭度大啖食竹葉","imageUrl":""},{"imgId":"sent_fe_4p5_3","emoji":"📸😄","title":"格3","desc":"哥哥舉機幫熊貓影得意相","imageUrl":""},{"imgId":"sent_fe_4p5_4","emoji":"🧸🛍️","title":"格4","desc":"走之前仲買咗隻熊貓匙扣留念","imageUrl":""}],"targetPanels":[0],"question":"邊 1 格最啱用「四素句」做故事開端？","whyTarget":"格 1 有齊星期日下晝（時）、哥哥同媽媽（人）、海洋公園（地）、睇大熊貓（事）！","model":"星期日下晝，哥哥同媽媽喺海洋公園睇大熊貓。"}]},{"id":"temporal","category":"basic","name":"時間詞（首先…跟住…最後…）","shortName":"首先…跟住…最後","icon":"1️⃣➡️2️⃣➡️3️⃣","badge":"步驟與敘事順序","formula":"首先［第一步］，跟住（然後）［第二步］，最後［完成步驟］。","tip":"按事情真正發生嘅先後次序排列：「首先」一定係最開頭，「跟住（然後）」係中間過程，「最後」係收尾完成！","matchConfig":{"slot1Conn":"首先…跟住…","slot2Conn":"最後…","arrow":"①② ➡️ ③","slot1Label":"開頭與中間步驟圖","slot2Label":"最後完成步驟圖","pickPrompt":"望住左邊「先做步驟圖」，喺右邊 2 幅純圖畫揀出啱嘅「最後完成步驟圖」！","swapHint":"兩幅圖屬於同一件事！但先後次序調轉咗，諗下邊一步要先做、邊一步係最後完成！","wrongHint":"呢幅唔係同一個活動嘅最後步驟呀，再望下另一幅圖！"},"structureSlots":[{"text":"首先","role":"conn"},{"text":"第一步","role":"what"},{"text":"跟住（然後）","role":"conn"},{"text":"第二步","role":"what"},{"text":"最後","role":"conn"},{"text":"完成步驟","role":"what"}],"sorting":[{"id":"tmp_s1","emoji":"🪥😁💧","answer":[{"text":"首先","role":"conn"},{"text":"擠牙膏，","role":"what"},{"text":"跟住（然後）","role":"conn"},{"text":"刷乾淨啲牙，","role":"what"},{"text":"最後","role":"conn"},{"text":"漱口抹嘴。","role":"what"}],"order":[4,1,0,5,2,3]},{"id":"tmp_s2","emoji":"🧼🍱🍽️","answer":[{"text":"首先","role":"conn"},{"text":"洗乾淨雙手，","role":"what"},{"text":"跟住（然後）","role":"conn"},{"text":"坐好食飯，","role":"what"},{"text":"最後","role":"conn"},{"text":"收拾碗筷。","role":"what"}],"order":[4,1,0,5,2,3]},{"id":"tmp_s3","emoji":"🖍️🐼✍️","answer":[{"text":"首先","role":"conn"},{"text":"拎出畫紙，","role":"obj"},{"text":"跟住（然後）","role":"conn"},{"text":"畫大熊貓，","role":"what"},{"text":"最後","role":"conn"},{"text":"寫上自己名。","role":"what"}],"order":[4,1,0,5,2,3]},{"id":"tmp_s4","emoji":"🍞🧀🥪","answer":[{"text":"首先","role":"conn"},{"text":"拎兩塊方包，","role":"obj"},{"text":"跟住（然後）","role":"conn"},{"text":"夾芝士生菜，","role":"what"},{"text":"最後","role":"conn"},{"text":"切開擺上碟。","role":"what"}],"order":[4,1,0,5,2,3]},{"id":"tmp_s5","emoji":"🌱💧🌻","answer":[{"text":"首先","role":"conn"},{"text":"放種子入泥，","role":"what"},{"text":"跟住（然後）","role":"conn"},{"text":"每日淋水，","role":"what"},{"text":"最後","role":"conn"},{"text":"曬太陽開花。","role":"what"}],"order":[4,1,0,5,2,3]}],"twoPic":[{"id":"tmp_p1","judge":{"sentence":"首先吹熄生日蠟燭，跟住切蛋糕食，最後先點火點著蠟燭。","isCorrect":false,"explain":"步驟倒轉晒！點可以吹熄咗先點著蠟燭？應該係「首先點蠟燭，跟住許願吹熄，最後切蛋糕」。"},"imgA":{"imgId":"sent_tmp_1a","emoji":"🪥①➡️②😁","title":"擠牙膏→刷牙","caption":"先擠牙膏落牙刷再刷乾淨牙齒","imageUrl":""},"imgB":{"imgId":"sent_tmp_1b","emoji":"💧③🧻","title":"漱口抹嘴","caption":"最後用清水漱口再用毛巾抹嘴","imageUrl":""},"distractors":[{"imgId":"sent_tmp_1d1","emoji":"⚽🥅","title":"踢波","caption":"去操場踢足球","imageUrl":""},{"imgId":"sent_tmp_1d2","emoji":"🚌🏫","title":"搭巴士","caption":"坐校巴返學","imageUrl":""}],"choiceOrder":[2,0,3,1],"fadeCue":"首＿＿＿，跟＿＿＿，最＿＿＿。","model":"首先擠牙膏落牙刷，跟住（然後）刷乾淨啲牙，最後漱口抹嘴。","wrongImgB":{"imgId":"sent_tmp_1d1","emoji":"⚽🥅","title":"踢波","caption":"去操場踢足球","imageUrl":""},"rightFirst":false},{"id":"tmp_p2","judge":{"sentence":"首先打開水龍頭淋濕手，跟住搽梘液搓乾淨，最後沖水抹乾。","isCorrect":true,"explain":"啱晒！洗手步驟先後次序好清晰！"},"imgA":{"imgId":"sent_tmp_2a","emoji":"🍞①➡️②🧀","title":"拎方包→夾芝士","caption":"準備兩塊方包再夾芝士生菜","imageUrl":""},"imgB":{"imgId":"sent_tmp_2b","emoji":"🥪③😋","title":"切開上碟分享","caption":"最後切成三角形擺上碟食","imageUrl":""},"distractors":[{"imgId":"sent_tmp_2d1","emoji":"🏊‍♂️🌊","title":"游水","caption":"喺海灘游水","imageUrl":""},{"imgId":"sent_tmp_2d2","emoji":"🎹🎵","title":"彈鋼琴","caption":"喺房練琴","imageUrl":""}],"choiceOrder":[1,3,0,2],"fadeCue":"首先 ＿＿＿＿，跟住 ＿＿＿＿，最後 ＿＿＿＿。","model":"首先拎兩塊方包，跟住（然後）夾入芝士同生菜，最後切開擺上碟。","wrongImgB":{"imgId":"sent_tmp_2d1","emoji":"🏊‍♂️🌊","title":"游水","caption":"喺海灘游水","imageUrl":""},"rightFirst":true},{"id":"tmp_p3","judge":{"sentence":"首先落巴士行去公園，跟住拍八達通上車，最後喺車站等車。","isCorrect":false,"explain":"步驟完全倒轉咗！應該係先等車→上車拍卡→最後落車去公園。"},"imgA":{"imgId":"sent_tmp_3a","emoji":"🌱①➡️②💧","title":"放種子→淋水","caption":"先將種子放入泥土再淋水","imageUrl":""},"imgB":{"imgId":"sent_tmp_3b","emoji":"☀️③🌻","title":"曬太陽開花","caption":"最後放窗邊曬太陽發芽開花","imageUrl":""},"distractors":[{"imgId":"sent_tmp_3d1","emoji":"❄️⛄","title":"堆雪人","caption":"冬天喺雪地堆雪人","imageUrl":""},{"imgId":"sent_tmp_3d2","emoji":"📺🍿","title":"睇電影","caption":"坐喺戲院食爆谷","imageUrl":""}],"choiceOrder":[3,1,2,0],"fadeCue":"首＿＿＿，跟＿＿＿，最＿＿＿。","model":"首先將種子放入泥土，跟住（然後）每日淋少少水，最後放喺窗邊曬太陽開花。","wrongImgB":{"imgId":"sent_tmp_3d1","emoji":"❄️⛄","title":"堆雪人","caption":"冬天喺雪地堆雪人","imageUrl":""},"rightFirst":false},{"id":"tmp_p4","judge":{"sentence":"首先拆開禮物紙，跟住打開個盒，最後見到入面嘅公仔好開心。","isCorrect":true,"explain":"啱晒！拆禮物過程由開頭去到最後好流暢！"},"imgA":{"imgId":"sent_tmp_4a","emoji":"🧼①➡️②🍱","title":"洗手→食飯","caption":"先搓梘液洗手再坐低食午飯","imageUrl":""},"imgB":{"imgId":"sent_tmp_4b","emoji":"🍽️③✨","title":"收拾碗筷","caption":"最後將碗筷收拾放返廚房","imageUrl":""},"distractors":[{"imgId":"sent_tmp_4d1","emoji":"🪁🌳","title":"放風箏","caption":"喺草地放風箏","imageUrl":""},{"imgId":"sent_tmp_4d2","emoji":"🛏️😴","title":"瞓覺","caption":"夜晚關燈瞓覺","imageUrl":""}],"choiceOrder":[0,2,1,3],"fadeCue":"首先 ＿＿＿＿，跟住 ＿＿＿＿，最後 ＿＿＿＿。","model":"首先洗乾淨雙手，跟住（然後）坐好食午飯，最後收拾碗筷。","wrongImgB":{"imgId":"sent_tmp_4d1","emoji":"🪁🌳","title":"放風箏","caption":"喺草地放風箏","imageUrl":""},"rightFirst":true},{"id":"tmp_p5","judge":{"sentence":"首先沖完涼著睡衣，跟住開暖水入浴室，最後除衫沖涼。","isCorrect":false,"explain":"次序亂晒啦！應該先入浴室除衫，跟住沖涼，最後著睡衣！"},"imgA":{"imgId":"sent_tmp_5a","emoji":"🧦①➡️②👟","title":"著襪→著波鞋","caption":"先著好一對襪再著波鞋","imageUrl":""},"imgB":{"imgId":"sent_tmp_5b","emoji":"🎒③🚪","title":"揹書包出門","caption":"最後揹好書包開心出門口","imageUrl":""},"distractors":[{"imgId":"sent_tmp_5d1","emoji":"🎨🖼️","title":"畫畫","caption":"喺美術室畫水彩畫","imageUrl":""},{"imgId":"sent_tmp_5d2","emoji":"🍜🥢","title":"煮麵","caption":"喺廚房煮熱湯麵","imageUrl":""}],"choiceOrder":[2,3,1,0],"fadeCue":"首＿＿＿，跟＿＿＿，最＿＿＿。","model":"首先著好對襪，跟住（然後）著波鞋綁鞋帶，最後揹書包出門口。","wrongImgB":{"imgId":"sent_tmp_5d1","emoji":"🎨🖼️","title":"畫畫","caption":"喺美術室畫水彩畫","imageUrl":""},"rightFirst":false}],"fourPanel":[{"id":"tmp_4p1","storyTitle":"《自己整愛心三文治》","panels":[{"imgId":"sent_tmp_4p1_1","emoji":"🍞1️⃣","title":"格1","desc":"準備兩塊方包","imageUrl":""},{"imgId":"sent_tmp_4p1_2","emoji":"🧀🥬2️⃣","title":"格2","desc":"夾入芝士同生菜","imageUrl":""},{"imgId":"sent_tmp_4p1_3","emoji":"🔪🔺3️⃣","title":"格3","desc":"小心切開三角形","imageUrl":""},{"imgId":"sent_tmp_4p1_4","emoji":"😋👩4️⃣","title":"格4","desc":"端俾媽媽一齊分享","imageUrl":""}],"targetPanels":[0,1,3],"question":"點選出代表「首先（開頭）」、「跟住（中間）」同「最後（結尾）」嘅 3 格！","whyTarget":"格 1（準備方包）→ 格 2（夾餡料）→ 格 4（端俾媽媽分享）串連成清晰步驟！","model":"首先準備兩塊方包，跟住（然後）夾入芝士生菜，最後切好端俾媽媽分享！"},{"id":"tmp_4p2","storyTitle":"《種出向日葵》","panels":[{"imgId":"sent_tmp_4p2_1","emoji":"🪴🌱1️⃣","title":"格1","desc":"花盆裝泥放種子","imageUrl":""},{"imgId":"sent_tmp_4p2_2","emoji":"💧☀️2️⃣","title":"格2","desc":"每日淋水曬太陽","imageUrl":""},{"imgId":"sent_tmp_4p2_3","emoji":"🌿✨3️⃣","title":"格3","desc":"泥土冒出綠色小芽","imageUrl":""},{"imgId":"sent_tmp_4p2_4","emoji":"🌻😄4️⃣","title":"格4","desc":"開出靚靚向日葵","imageUrl":""}],"targetPanels":[0,1,3],"question":"點選出代表「首先」、「跟住」同「最後」嘅 3 格來講種花步驟！","whyTarget":"格 1（播種）→ 格 2（淋水照顧）→ 格 4（開出向日葵）！","model":"首先將種子放入花盆，跟住（然後）每日淋水曬太陽，最後開出靚靚向日葵！"},{"id":"tmp_4p3","storyTitle":"《洗手七步曲》","panels":[{"imgId":"sent_tmp_4p3_1","emoji":"💧👐1️⃣","title":"格1","desc":"開水喉整濕雙手","imageUrl":""},{"imgId":"sent_tmp_4p3_2","emoji":"🫧🧴2️⃣","title":"格2","desc":"搽梘液搓起泡泡廿秒","imageUrl":""},{"imgId":"sent_tmp_4p3_3","emoji":"💦✨3️⃣","title":"格3","desc":"用清水徹底沖乾淨泡泡","imageUrl":""},{"imgId":"sent_tmp_4p3_4","emoji":"🧻😄4️⃣","title":"格4","desc":"用毛巾抹乾雙手","imageUrl":""}],"targetPanels":[0,1,3],"question":"點選出「首先」、「跟住」同「最後」3 格來講洗手步驟！","whyTarget":"格 1（整濕手）→ 格 2（搽梘液搓泡泡）→ 格 4（抹乾雙手）！","model":"首先整濕雙手，跟住（然後）搽梘液搓乾淨沖水，最後用毛巾抹乾！"},{"id":"tmp_4p4","storyTitle":"《摺紙飛機比賽》","panels":[{"imgId":"sent_tmp_4p4_1","emoji":"📄1️⃣","title":"格1","desc":"拎出一張長方形白紙","imageUrl":""},{"imgId":"sent_tmp_4p4_2","emoji":"📐🙌2️⃣","title":"格2","desc":"對摺再摺出尖頭同機翼","imageUrl":""},{"imgId":"sent_tmp_4p4_3","emoji":"🖍️⭐3️⃣","title":"格3","desc":"喺機翼畫上星星圖案","imageUrl":""},{"imgId":"sent_tmp_4p4_4","emoji":"✈️💨4️⃣","title":"格4","desc":"企喺起跑線用力飛出紙飛機","imageUrl":""}],"targetPanels":[0,1,3],"question":"點選出「首先」、「跟住」同「最後」3 格來講整紙飛機！","whyTarget":"格 1（拎白紙）→ 格 2（摺機翼）→ 格 4（飛出紙飛機）！","model":"首先拎出一張白紙，跟住（然後）摺出機翼，最後飛出紙飛機！"},{"id":"tmp_4p5","storyTitle":"《放學返屋企習慣》","panels":[{"imgId":"sent_tmp_4p5_1","emoji":"👟🚪1️⃣","title":"格1","desc":"返到屋企除鞋排整齊","imageUrl":""},{"imgId":"sent_tmp_4p5_2","emoji":"🧼💧2️⃣","title":"格2","desc":"即刻去洗手間洗手洗面","imageUrl":""},{"imgId":"sent_tmp_4p5_3","emoji":"🍎🥛3️⃣","title":"格3","desc":"食少少生果飲杯水休息","imageUrl":""},{"imgId":"sent_tmp_4p5_4","emoji":"📝📚4️⃣","title":"格4","desc":"坐喺書枱專心完成功課","imageUrl":""}],"targetPanels":[0,1,3],"question":"點選出「首先」、「跟住」同「最後」3 格講返屋企流程！","whyTarget":"格 1（除鞋排好）→ 格 2（洗手）→ 格 4（專心做功課）！","model":"首先返屋企除鞋排整齊，跟住（然後）去洗手，最後坐低專心做功課！"}]}];
 
-    const STORIES = [
-      {
-        id: 'tram_adventure',
-        title: '《叮叮車上的失物》',
-        level: '初階 · 4 格故事',
-        cards: [
-          { order: 0, tag: '開端', emoji: '🚃🎒', text: '星期六朝早，熊貓仔同媽媽搭香港叮叮車去銅鑼灣買書。' },
-          { order: 1, tag: '起因', emoji: '😲🧸', text: '落車之後，熊貓仔突然發現自己唔見咗最鍾意嘅小毛公仔，佢好焦急。' },
-          { order: 2, tag: '經過', emoji: '🙋‍♂️👮', text: '媽媽冷靜咁安慰佢，仲一齊去電車總站搵站長叔叔幫忙查問。' },
-          { order: 3, tag: '結果', emoji: '🧸🥰', text: '好彩司機叔叔執返隻公仔！熊貓仔好有禮貌講唔該，學識落車前要檢查隨身物品。' }
-        ],
-        guides: [
-          { k: '人物', q: '故事有邊幾位人物？（熊貓仔、媽媽、站長叔叔）' },
-          { k: '時間地點', q: '幾時發生？佢哋搭緊咩交通工具去邊度？' },
-          { k: '起因', q: '落車之後發生咗咩意外？' },
-          { k: '感受', q: '唔見咗公仔嗰陣，佢心入面覺得點呀？' },
-          { k: '經過', q: '佢哋用咗咩方法去解決問題？' },
-          { k: '結果', q: '最後搵得返嗎？佢學識咗咩教訓？' }
-        ]
-      },
-      {
-        id: 'park_puppy',
-        title: '《維園失蹤的小狗》',
-        level: '中階 · 4 格故事',
-        cards: [
-          { order: 0, tag: '開端', emoji: '🌳🐶🎾', text: '放學後天氣好爽朗，小銘帶住狗仔波比去維多利亞公園玩拋波。' },
-          { order: 1, tag: '起因', emoji: '🦋🌿😟', text: '波比追住隻蝴蝶衝入草叢唔見咗影，小銘周圍搵都搵唔到，好擔心。' },
-          { order: 2, tag: '經過', emoji: '📣👮🔍', text: '小銘大聲叫波比個名，又請公園保安叔叔一齊分頭幫手搵。' },
-          { order: 3, tag: '結果', emoji: '🪑🐶🎉', text: '最後佢哋喺涼亭長凳下面搵返波比，小銘以後一定會幫波比扣好狗帶！' }
-        ],
-        guides: [
-          { k: '人物', q: '故事入面有邊啲人同動物？' },
-          { k: '時間地點', q: '件事幾時、喺香港邊個公園發生？' },
-          { k: '起因', q: '點解波比會走失？' },
-          { k: '感受', q: '搵唔到波比時，小銘有咩感受？' },
-          { k: '經過', q: '小銘點樣冷靜求助？' },
-          { k: '結果', q: '最後點樣？有咩安全提醒？' }
-        ]
-      }
-    ];
+    const NARRATIVE_9_ELEMENTS = [{"id": "time", "num": 1, "name": "時間", "shortQ": "幾時發生？", "fullQ": "個故事喺幾時發生㗎？", "icon": "images/narrative/cues/cue_1_icon.webp", "bg": "#FFF6E0", "border": "#E88B97", "text": "#7A2736"}, {"id": "place", "num": 2, "name": "地點", "shortQ": "邊度發生？", "fullQ": "個故事喺邊度發生㗎？", "icon": "images/narrative/cues/cue_2_icon.webp", "bg": "#FFF6E0", "border": "#E88B7D", "text": "#7A3324"}, {"id": "who", "num": 3, "name": "人物", "shortQ": "邊個做緊咩？", "fullQ": "故事入面有邊啲人物？佢哋原本做緊咩？", "icon": "images/narrative/cues/cue_3_icon.webp", "bg": "#FFF6E0", "border": "#E47A86", "text": "#7A2431"}, {"id": "cause", "num": 4, "name": "起因", "shortQ": "突然發生咩事？", "fullQ": "突然之間發生咗咩事／遇到咩問題？", "icon": "images/narrative/cues/cue_4_icon.webp", "bg": "#FCE8DB", "border": "#EA9655", "text": "#7C3E0E"}, {"id": "plan", "num": 5, "name": "計劃", "shortQ": "主角想做咩？", "fullQ": "主角心入面打算點做？想做啲咩？", "icon": "images/narrative/cues/cue_5_icon.webp", "bg": "#FFF9D6", "border": "#E9BA3B", "text": "#6B4B06"}, {"id": "attempt", "num": 6, "name": "經過", "shortQ": "佢之後做咗咩事？（發生咩事？）", "fullQ": "佢之後做咗咩事？跟住發生咗咩經過？", "icon": "images/narrative/cues/cue_6_icon.webp", "bg": "#E8F7DF", "border": "#65B34D", "text": "#225B18"}, {"id": "result", "num": 7, "name": "結果", "shortQ": "最後結果係點？", "fullQ": "件事最後嘅結果係點樣？", "icon": "images/narrative/cues/cue_7_icon.webp", "bg": "#E3F0FC", "border": "#62A2DF", "text": "#1B4878"}, {"id": "feeling", "num": 8, "name": "感受", "shortQ": "主角心情係點？", "fullQ": "佢哋當時覺得點樣？心情係點？", "icon": "images/narrative/cues/cue_8_icon.webp", "bg": "#EFE3FA", "border": "#9C6CD4", "text": "#4A2478"}, {"id": "internal", "num": 9, "name": "內在反應", "shortQ": "主角知道後有咩心情／諗法？", "fullQ": "佢哋知道之後心入面諗緊啲咩？學到咩道理？", "icon": "images/narrative/cues/cue_9_icon.webp", "bg": "#FDE8EC", "border": "#E34A4A", "text": "#821E24"}];
+    const NARRATIVE_CONNECTIVES = [{"id": "conn_time", "label": "時間／順序連接詞", "examples": "一開始、啱啱、呢個時候、然後、之後、突然之間、結果、最後"}, {"id": "conn_causal", "label": "因果連接詞", "examples": "因為…所以…、於是、搞到"}, {"id": "conn_adv", "label": "轉折連接詞", "examples": "雖然…但係…、點知、幸好"}, {"id": "conn_prog", "label": "遞進連接詞", "examples": "唔單止…而且…、不但…而且…、仲"}, {"id": "conn_para", "label": "並列／條件連接詞", "examples": "一邊…一邊…、就算…都…、無論…都…、只要…就…"}];
+    const NARRATIVE_COMPLEX_CHECKS = [{"id": "cx_clause", "label": "運用複句串連情節", "desc": "成功用「因為…所以…」「雖然…但係…」「唔單止…而且…」等複句講出因果或轉折"}, {"id": "cx_mental", "label": "描述人物內心感受與想法", "desc": "講到人物「心入面覺得…」「諗住…」「明白到…」等心理狀態"}, {"id": "cx_fluent", "label": "完整連貫、時序清晰", "desc": "按 4 格圖畫順序自然銜接，語句完整清楚"}];
+    const STORIES = [{"id": "tsa_1", "num": 1, "title": "《圖書館入面嘅小風波》", "emoji": "📚", "panels": ["images/narrative/story_1_p1.webp", "images/narrative/story_1_p2.webp", "images/narrative/story_1_p3.webp", "images/narrative/story_1_p4.webp"], "suggestedStory": ["星期六下晝，社區圖書館入面好安靜，好多小朋友都喺度專心揀書同睇書。小明同佢嘅好朋友阿傑都嚟咗圖書館溫習。雖然圖書館入面掛住保持安靜嘅告示牌，但係佢哋啱啱坐低無幾耐，小明就突然諗起之前同同學玩蒙眼捉迷藏嘅趣事，忍唔住手舞足蹈咁大聲講起嚟；阿傑唔單止冇提佢細聲啲，而且仲偷偷地拎包零食出嚟，一邊食一邊大笑。坐喺隔離嘅眼鏡姐姐畀佢哋嘈到完全專心唔到，嬲到皺晒眉頭咁望實佢哋。", "因為小明同阿傑覺得靜靜地睇書實在太悶，心入面淨係想繼續玩，所以佢哋決定不如喺書架之間玩追逐遊戲。於是，阿傑即刻喺張凳度彈起身向前跑，小明就喺後面哈哈大笑咁追住佢。點知佢哋跑得太急，竟然唔小心撞到一位捧住一大疊書嘅橙衫叔叔，搞到啲書即刻跌到周圍都係，嚇到隔離啲讀者個個都目瞪口呆。", "呢個時候，一個著住黃色裙仔嘅妹妹見到，即刻指住佢哋向戴住紅呔嘅圖書館管理員叔叔告狀。管理員叔叔行過嚟之後，好嚴肅咁責備佢哋喺圖書館入面食嘢、大聲講嘢同周圍跑，嚴重影響到其他讀者。小明同阿傑聽完之後嚇到滿頭大汗，心入面覺得好慚愧，即刻低頭向被撞到嘅叔叔同管理員道歉，仲一齊幫手執返地下啲書。"], "answers": {"time": "星期六下晝", "place": "社區圖書館入面", "who": "小明、阿傑（仲有眼鏡姐姐、橙衫叔叔、黃裙妹妹、圖書館管理員）", "cause": "小明大聲講捉迷藏趣事、阿傑偷食零食，仲喺書架之間追逐，唔小心撞跌橙衫叔叔一大疊書", "plan": "佢哋覺得睇書太悶，決定喺書架之間玩追逐遊戲", "attempt": "阿傑彈起身向前跑、小明喺後面追，結果撞到橙衫叔叔；黃裙妹妹向管理員告狀", "result": "管理員嚴肅責備佢哋，佢哋低頭向叔叔同管理員道歉，並一齊執返啲書", "feeling": "眼鏡姐姐嬲到皺眉；讀者目瞪口呆；小明同阿傑嚇到滿頭大汗、好慚愧", "internal": "明白唔應該喺圖書館大聲講嘢、食嘢同周圍跑，以後要守規矩"}}, {"id": "tsa_2", "num": 2, "title": "《獨一無二嘅手印 T 恤》", "emoji": "🎨", "panels": ["images/narrative/story_2_p1.webp", "images/narrative/story_2_p2.webp", "images/narrative/story_2_p3.webp", "images/narrative/story_2_p4.webp"], "suggestedStory": ["星期三上晝嘅視覺藝術堂，Miss Chan 喺課室入面拎起一件印滿星星同花朵嘅白色 T 恤，示範點樣用海綿印章同彩色顏料設計圖案。同學仔睇完都好期待，個個即刻拎起印章開始喺自己件白衫度印出靚靚嘅花仔同笑臉。", "坐喺前面嘅樂仔望住自己件全白嘅 T 恤，心入面覺得淨係用印章有啲普通，好想設計一件同人哋唔同嘅特別作品。突然之間，佢靈機一觸，決定唔用枱面嘅印章，改用自己雙手嚟做畫筆。於是，樂仔將左右手分別點滿紫色、藍色、綠色同粉紅色嘅顏料，一邊開心咁笑，一邊將五顏六色嘅手印直接印落件白 T 恤上面。", "當佢完成之後，佢好自豪咁企起身舉高件「手印 T 恤」畀大家睇。雖然 Miss Chan 一開始見到佢整到成手顏料有少少驚訝，但係周圍嘅同學唔單止冇笑佢，而且個個都睇到眼定定，讚佢件衫好有創意。樂仔見到大家咁欣賞自己嘅作品，覺得好有成功感好自豪，明白到只要敢於發揮創意，就可以創作出獨一無二嘅藝術品。"], "answers": {"time": "星期三上晝嘅視覺藝術堂", "place": "學校課室入面", "who": "樂仔、Miss Chan 同班入面嘅同學", "cause": "樂仔覺得淨係用海綿印章太普通，好想設計一件特別作品", "plan": "靈機一觸，決定唔用印章，改用自己雙手點顏料印圖案", "attempt": "左右手點滿紫、藍、綠、粉紅顏料，將五顏六色嘅手印印落白 T 恤，完成後舉高畀大家睇", "result": "Miss Chan 雖然有少少驚訝，但同學個個睇到眼定定，大讚佢件衫好有創意", "feeling": "樂仔覺得好開心、好有成功感同好自豪", "internal": "明白到只要敢於發揮創意，就可以創作出獨一無二嘅藝術品"}}, {"id": "tsa_3", "num": 3, "title": "《快餐店入面嘅小意外》", "emoji": "🍔", "panels": ["images/narrative/story_3_p1.webp", "images/narrative/story_3_p2.webp", "images/narrative/story_3_p3.webp", "images/narrative/story_3_p4.webp"], "suggestedStory": ["星期六中午，琪琪同媽媽一齊去快餐店食午飯。琪琪想食堡包、炸雞髀、薯條同汽水，於是媽媽畀咗錢琪琪，等佢自己去櫃檯買，買完嘢食之後就小心翼翼咁捧住個餐盤行返去座位。", "點知就喺呢個時候，突然之間隔離有個著藍色衫嘅男仔喺餐廳入面周圍亂跑，就算佢爸爸喺後面大聲叫住佢，佢都完全冇停低。因為個男仔跑得太快又冇睇路，所以就撞咗落琪琪身上！結果成個餐盤飛咗起嚟，漢堡包、薯條同汽水全部倒晒落地下，嚇到琪琪、媽媽同隔離嘅店員哥哥都目瞪口呆。", "琪琪見到啲嘢食跌晒落地下，心入面覺得又驚又委屈，眼濕濕咁攬住媽媽。男仔爸爸見狀即刻行過嚟，帶住已經知錯、好唔好意思嘅男仔向琪琪同媽媽鄭重道歉；而熱心嘅店員哥哥不但冇責怪佢哋，而且仲好快咁免費換咗一份全新嘅套餐畀琪琪。經過呢件事之後，男仔深深體會到喺公眾地方亂跑好容易整親人，以後一定會乖乖地行路。"], "answers": {"time": "星期六中午", "place": "快餐店入面", "who": "琪琪、媽媽、藍衫男仔、男仔爸爸、熱心嘅店員哥哥", "cause": "藍衫男仔喺餐廳周圍亂跑冇睇路，撞到捧住餐盤嘅琪琪", "plan": "男仔爸爸即刻帶男仔去道歉；熱心店員哥哥幫手免費換一份新套餐", "attempt": "琪琪買完餐行返位時被撞跌成個餐盤；爸爸帶男仔鄭重道歉，店員換新餐", "result": "琪琪得到一份全新套餐，男仔向琪琪同媽媽道咗歉", "feeling": "琪琪又驚又委屈（眼濕濕）；男仔好唔好意思同知錯", "internal": "男仔深深體會到喺公眾地方亂跑好容易整親人，以後一定乖乖行路"}}, {"id": "tsa_4", "num": 4, "title": "《齊心協力抹水漬》", "emoji": "💧", "panels": ["images/narrative/story_4_p1.webp", "images/narrative/story_4_p2.webp", "images/narrative/story_4_p3.webp", "images/narrative/story_4_p4.webp"], "suggestedStory": ["星期二嘅午膳時間，課室入面非常熱鬧，同學們都放好餐墊同湯匙，準備開開心心食午飯。坐喺前排嘅浩仔同隔離位嘅同學傾偈傾得好投入，完全唔記得咗枱角放住一個冇閂實蓋嘅水樽。", "點知浩仔講到興起嗰陣，手舞足蹈咁唔小心掃跌咗個水樽，成樽水即刻倒晒落掛喺枱邊嘅藍色書包上面，搞到書包同地下濕晒。浩仔見到自己闖禍，嚇到呆咗，心入面覺得非常驚慌同不知所措。", "幸好班入面嘅同學見到之後，不但冇怪責佢，而且仲即刻商量點樣一齊幫手善後。於是，大家立刻分工合作：有同學舉手去拎地拖抹乾地下，有女同學幫手將濕咗嘅書本拎出嚟用毛巾抹乾，另一位女同學就彎低腰執返地下個水樽。結果好快就將成個課室清理乾淨，濕咗嘅書本亦都整齊咁攤開喺枱面風乾。老師睇見全班同學咁團結，忍唔住拍手讚賞大家。浩仔覺得好感動又慚愧，笑住向同學道謝，並提醒自己以後無論幾開心都好，都要小心放好水樽。"], "answers": {"time": "星期二嘅午膳時間", "place": "學校課室入面", "who": "浩仔、全班同學同老師", "cause": "浩仔傾偈手舞足蹈，唔小心掃跌冇閂實蓋嘅水樽，倒濕藍色書包同地下", "plan": "同學們冇怪責佢，即刻商量分工合作一齊幫手善後", "attempt": "有同學拎地拖抹地下、有女同學用毛巾抹乾濕書、另一位女同學執返水樽", "result": "課室好快清理乾淨，濕書攤開喺枱面風乾，老師拍手讚賞全班團結", "feeling": "浩仔一開始非常驚慌、不知所措；之後覺得好感動又慚愧", "internal": "向同學道謝，提醒自己以後無論幾開心都要小心放好水樽"}}, {"id": "tsa_5", "num": 5, "title": "《落雨天嘅客廳露營》", "emoji": "⛺", "panels": ["images/narrative/story_5_p1.webp", "images/narrative/story_5_p2.webp", "images/narrative/story_5_p3.webp", "images/narrative/story_5_p4.webp"], "suggestedStory": ["三月八號星期日之前，爸爸指住牆上嘅月曆，開開心心咁宣布週末會帶一家人去郊外露營。細佬同家姐聽到之後興奮到跳起，日日都好期待快啲到出發嗰日。", "點知到咗星期日朝早，窗外竟然落起傾盆大雨。因為天氣太差去唔到郊外，所以爸爸只好無奈地宣布取消露營。細佬聽到之後傷心到即刻喊，家姐亦都失望到雙手交疊喺胸前、嘟長晒嘴。", "媽媽見到兩個小朋友咁失落，心入面好想氹返佢哋開心，突然之間佢靈機一觸，諗到一個「室內露營」嘅好主意！於是，一家四口即刻喺屋企分工合作：爸爸同細佬一齊喺客廳搭起個藍色大帳篷，而媽媽同家姐就喺餐桌一邊傾偈，一邊整美味嘅三文治同準備生果飲品。", "結果，客廳就變成咗一個溫馨嘅露營場地。雖然窗外仲係落緊大雨，但係一家人點起露營燈，舒舒服服咁坐喺帳篷入面食三文治同飲果汁，笑聲不斷。經過今次之後，細佬同家姐都覺得好滿足，明白到只要一家人齊心轉念，就算落大雨都可以過到一個難忘嘅週末。"], "answers": {"time": "三月八號星期日朝早", "place": "屋企客廳（原本想去郊外）", "who": "爸爸、媽媽、家姐同細佬（一家四口）", "cause": "星期日朝早落傾盆大雨，去唔到郊外露營，爸爸無奈宣布取消", "plan": "媽媽靈機一觸，諗到喺屋企客廳搞「室內露營」氹小朋友開心", "attempt": "爸爸同細佬喺客廳搭起藍色大帳篷；媽媽同家姐整三文治同準備生果飲品", "result": "客廳變成溫馨露營場地，一家人點起露營燈喺帳篷食嘢笑聲不斷", "feeling": "由最初好期待 → 落雨取消時好傷心失望 → 最後覺得好開心滿足", "internal": "明白到只要一家人齊心轉念，就算落大雨都可以過到難忘嘅週末"}}, {"id": "tsa_6", "num": 6, "title": "《港鐵車廂內嘅讓座》", "emoji": "🚇", "panels": ["images/narrative/story_6_p1.webp", "images/narrative/story_6_p2.webp", "images/narrative/story_6_p3.webp", "images/narrative/story_6_p4.webp"], "suggestedStory": ["星期五放學後，爸爸媽媽帶住哥哥同細佬一齊搭港鐵返屋企。因為車廂入面剛好有四個空位，所以一家四口都舒舒服服咁坐低，一邊傾偈一邊開心咁笑。", "去到下一個站之後，車門打開，一位頭髮全白、拎住一大袋餸菜兼撐住柺杖嘅婆婆行咗入車廂。哥哥見到婆婆企得好辛苦，心入面覺得好唔忍心，擔心佢企唔穩會跌親，於是決定主動讓座畀婆婆。", "點知當哥哥企起身嗰陣，爸爸亦都同時彈起身，兩父子一齊笑住伸出手，禮貌地請婆婆坐低。最後，哥哥堅持企喺隔離，讓婆婆坐喺自己原本嘅位置，而爸爸就坐返低睇住佢。婆婆坐低之後非常開心，即刻向哥哥豎起手指公大讚佢有愛心，媽媽睇見亦都忍唔住讚賞佢。哥哥覺得好自豪，深深體會到只要每個人多啲關懷身邊有需要嘅人，車廂就會變得更加溫暖。"], "answers": {"time": "星期五放學後", "place": "港鐵車廂入面", "who": "哥哥、細佬、爸爸、媽媽同一位白髮撐柺杖嘅婆婆", "cause": "去到下一個站，一位拎住大袋餸兼撐柺杖嘅婆婆行入車廂冇位坐，企得好辛苦", "plan": "哥哥唔忍心兼擔心婆婆跌親，決定主動讓座畀婆婆", "attempt": "哥哥同爸爸一齊彈起身禮貌請婆婆坐低；哥哥堅持企喺隔離，讓自己個位畀婆婆", "result": "婆婆坐低後非常開心，豎起手指公大讚哥哥有愛心，媽媽都讚賞佢", "feeling": "哥哥一開始覺得好唔忍心、擔心；最後覺得好自豪", "internal": "體會到只要每個人多啲關懷身邊有需要嘅人，車廂就會變得更溫暖"}}, {"id": "tsa_7", "num": 7, "title": "《充滿愛意嘅生日蛋糕》", "emoji": "🎂", "panels": ["images/narrative/story_7_p1.webp", "images/narrative/story_7_p2.webp", "images/narrative/story_7_p3.webp", "images/narrative/story_7_p4.webp"], "suggestedStory": ["六月十七號係媽媽嘅生日。喺生日前夕，軒仔指住牆上嘅月曆，同爸爸喺屋企商量點樣幫媽媽慶祝。因為軒仔好感激媽媽平日咁辛苦照顧自己，好想畀佢一個難忘嘅驚喜，所以佢決定同爸爸一齊去烘焙教室，親手整一個士多啤梨生日蛋糕送畀媽媽。", "去到烘焙教室之後，爸爸同軒仔著上綠色圍裙，一邊睇住材料，一邊落力咁打發忌廉同麵糊，仲細心咁喺蛋糕上面擺滿新鮮士多啤梨。整完蛋糕之後，爸爸買咗一大束紅玫瑰，軒仔就小心翼翼咁捧住個紫色蛋糕盒，兩父子準備搭巴士返屋企。", "點知行到巴士站嗰陣，有個趕住追三號巴士嘅男仔突然衝過嚟，唔小心撞到軒仔手上嘅蛋糕盒！軒仔入面覺得非常驚慌同不知所措，但係都繼續返屋企。返到屋企打開盒一睇，個蛋糕已經撞到有啲歪咗。雖然個蛋糕嘅賣相唔再完美，但係媽媽見到軒仔同爸爸嘅心意，不但冇介意，而且仲笑得好開心咁捧住個蛋糕。軒仔見到媽媽咁感動，即刻鬆咗一口氣，明白到無論禮物係咪完美，只要係用心準備，媽媽都會好鍾意。"], "answers": {"time": "六月十七號媽媽生日前夕／生日當天", "place": "屋企、烘焙教室、巴士站", "who": "軒仔、爸爸、媽媽（仲有追巴士嘅男仔）", "cause": "喺巴士站有個追三號巴士嘅男仔衝過嚟，唔小心撞到軒仔手上嘅蛋糕盒", "plan": "軒仔好感激媽媽，打算同爸爸去烘焙教室親手整士多啤梨生日蛋糕畀驚喜", "attempt": "兩父子喺烘焙教室整好蛋糕、買紅玫瑰，返屋企途中被撞歪蛋糕，最後仍送畀媽媽", "result": "雖然蛋糕賣相有啲歪，但媽媽不但冇介意，仲笑得好開心捧住個蛋糕", "feeling": "被撞嗰刻非常驚慌、不知所措；見到媽媽感動後即刻鬆咗一口氣", "internal": "明白到無論禮物係咪完美，只要係用心準備，媽媽都會好鍾意"}}, {"id": "tsa_8", "num": 8, "title": "《唔洗手食蛋糕嘅教訓》", "emoji": "🧁", "panels": ["images/narrative/story_8_p1.webp", "images/narrative/story_8_p2.webp", "images/narrative/story_8_p3.webp", "images/narrative/story_8_p4.webp"], "suggestedStory": ["星期四放學後，大偉啱啱踢完足球返到屋企，成身同雙手都污糟晒。佢一推開大門，見到客廳枱面放住一碟好靚嘅杯子蛋糕，肚餓到即刻衝過去拎起一個大啖食。", "媽媽行出嚟見到佢成手泥塵，即刻舉起雙手阻止佢，提醒佢食嘢之前一定要先去洗手。雖然媽媽講得好嚴肅，但係大偉覺得自己身壯力健，心入面諗住少少污糟唔會有事，於是佢唔單止冇去洗手，而且仲得意洋洋咁舉起手臂話自己好強壯，繼續將啲蛋糕吞落肚。", "結果到咗夜晚，大偉突然覺得個肚絞痛難當，痛到面青口唇白。媽媽嚇到好擔心，即刻帶佢去診所睇醫生。醫生檢查完之後，笑住提醒大偉，因為佢踢完波冇洗手就食嘢，搞到細菌入晒肚，所以先會搞到肚痛。大偉聽完之後好後悔，以後無論幾肚餓都好，食嘢之前都一定會先用番梘徹底洗乾淨雙手。"], "answers": {"time": "星期四放學後至夜晚", "place": "屋企客廳同診所", "who": "大偉、媽媽同醫生", "cause": "大偉踢完波雙手污糟晒，見到杯子蛋糕唔聽媽媽勸告，冇洗手就大啖食", "plan": "大偉覺得自己身壯力健，打算唔洗手照食蛋糕；夜晚肚痛後媽媽決定帶佢睇醫生", "attempt": "大偉得意洋洋話自己強壯照食蛋糕，夜晚肚痛到面青，媽媽即刻帶佢去診所檢查", "result": "醫生指出係冇洗手令細菌入肚引致肚痛，大偉得到教訓", "feeling": "一開始得意洋洋；肚痛時非常難受，媽媽好擔心；聽完醫生講後好後悔", "internal": "明白衛生好重要，以後無論幾肚餓，食嘢前都一定用番梘徹底洗手"}}, {"id": "tsa_9", "num": 9, "title": "《衝門夾書包驚魂》", "emoji": "🎒", "panels": ["images/narrative/story_9_p1.webp", "images/narrative/story_9_p2.webp", "images/narrative/story_9_p3.webp", "images/narrative/story_9_p4.webp"], "suggestedStory": ["星期六下晝，媽媽行完街拎住大袋細袋，拖住細佬同哥哥一齊搭扶手電梯落去港鐵月台。哥哥落到月台嗰陣，突然見到一班列車停咗喺前面，車門仲開住，佢心入面好心急想即刻上車，唔想等下一班，於是決定自己衝過去先。", "雖然媽媽喺後面見到已經即刻伸出手大叫佢停低，但係哥哥跑得太快，完全冇理會媽媽嘅呼喊，一味向住開始關埋嘅車門衝入去。點知就喺佢剛跨入車廂嘅一瞬間，車門突然「砰」一聲閂埋，竟然死死夾住佢背脊個藍色書包！哥哥喺車廂入面嚇到，而企喺月台嘅媽媽同細佬亦都驚慌失措，媽媽仲焦急咁拍打車門想幫佢拉返出嚟。", "幸好車門感應到夾住嘢之後好快重新打開，哥哥先至有驚無險咁退返出月台。媽媽見到佢無事，但又嬲又擔心，即刻叉住腰嚴肅咁責備佢唔應該衝門。哥哥好慚愧，經過今次驚險嘅經歷之後，佢明白到寧願等多幾分鐘搭下一班車，都絕對唔可以喺關門嗰陣衝入車廂，免得發生危險。"], "answers": {"time": "星期六下晝", "place": "港鐵月台同列車車門位置", "who": "哥哥、媽媽同細佬", "cause": "哥哥見到列車停喺前面，心急唔想等下一班，衝入開始關埋嘅車門", "plan": "哥哥決定自己衝入車廂先；被夾後媽媽焦急拍打車門想救佢出嚟", "attempt": "哥哥唔理媽媽呼喊衝門，結果車門「砰」一聲死死夾住佢背脊個藍色書包", "result": "車門感應到夾住嘢後重新打開，哥哥退返出月台有驚無險，媽媽嚴肅責備佢", "feeling": "哥哥嚇到驚呆、最後好慚愧；媽媽同細佬驚慌失措，媽媽又嬲又擔心", "internal": "明白到寧願等多幾分鐘搭下一班車，都絕對唔可以衝門免生危險"}}, {"id": "tsa_10", "num": 10, "title": "《超市手推車大災難》", "emoji": "🛒", "panels": ["images/narrative/story_10_p1.webp", "images/narrative/story_10_p2.webp", "images/narrative/story_10_p3.webp", "images/narrative/story_10_p4.webp"], "suggestedStory": ["星期日朝早，媽媽帶住哥哥同細佬去超級市場買嘢。入到去之後，媽媽話要去雪櫃嗰邊買芝士同牛奶，叫佢哋喺附近等一下。兩兄弟見到門口擺住一排手推車，心入面覺得靜靜地企喺度好悶，於是打算借架手推車嚟玩賽車遊戲。", "細佬好興奮咁爬咗入架手推車入面坐好，哥哥就喺後面推住架車喺貨架通道度飛奔。佢哋一邊大聲歡呼，一邊左穿右插，不但嚇親隔離推緊車嘅伯伯，而且仲嚇到一個畀媽媽孭住嘅 BB 即刻喊起嚟。因為哥哥推得太快，根本煞唔切掣，所以轉彎嗰陣成架手推車失控撞咗落隔離疊得好高嘅紅色紙盒貨堆度！", "結果幾十盒貨好似山泥傾瀉咁全部倒晒落地下。媽媽聽到巨響行過嚟見到成地都係貨，嬲到指住佢哋兩個大聲責備，而一位超市職員叔叔亦只好無奈地蹲低幫手執返啲貨。哥哥同細佬見到自己闖咗大禍，覺得非常內疚，連忙向職員叔叔道歉，並明白到超級市場係買嘢嘅地方，絕對唔可以把手推車當成玩具亂推。"], "answers": {"time": "星期日朝早", "place": "超級市場貨架通道", "who": "哥哥、細佬、媽媽（仲有伯伯、BB 同超市職員叔叔）", "cause": "兩兄弟等媽媽時覺得好悶，借手推車喺通道飛奔玩賽車，轉彎煞唔切掣撞冧貨堆", "plan": "覺得靜靜企喺度太悶，打算借架手推車玩賽車遊戲", "attempt": "細佬坐入手推車、哥哥喺後面高速推住左穿右插，嚇親伯伯同 BB，最後失控撞落高高嘅紅色紙盒貨堆", "result": "幾十盒貨倒晒落地下，媽媽嬲到責備佢哋，超市職員無奈執貨，兩兄弟連忙道歉", "feeling": "由一開始好興奮 → 闖禍後非常內疚；媽媽好嬲；職員好無奈", "internal": "明白到超級市場係買嘢嘅地方，絕對唔可以把手推車當玩具亂推"}}];
 
     const VOICE_PRACTICE_LINES = [
       '鍾姑娘早晨，今日我會用柔和聲線講嘢。',
@@ -1087,9 +1051,17 @@
         sessionReview: 0
       },
       storyIdx: 0,
+      storyPart: 1, // 1 = 排圖＋家長講故事與9元素提問 | 2 = 視覺提示講故事（逐步淡出）＋核對表
       storyShuffled: [2, 0, 3, 1],
       storyPicked: [],
       storyVerified: null,
+      storyShowScript: true,
+      storyShowAns: false,
+      storyPart1Checks: {},
+      storyCueStage: 1, // 1=完整視覺提示 | 2=保留故事文法元素 | 3=保留問題提示 | 4=全淡出
+      storyPart2Grammar: {},
+      storyPart2Conn: {},
+      storyPart2Complex: {},
       storyGrammar: {},
       // Recordings
       mediaRecorder: null,
@@ -4032,139 +4004,552 @@
       }
     }
 
-    // --- 2B. 故事小導演 ---
+    // --- 2B. 敘事小島（10 套 TSA 故事 · 兩大部分＋9 元素逐步淡出視覺提示）---
+    function shuffleStoryOrder() {
+      const orders = [
+        [2, 0, 3, 1],
+        [1, 3, 0, 2],
+        [3, 1, 2, 0],
+        [2, 3, 0, 1],
+        [1, 0, 3, 2]
+      ];
+      return [...orders[Math.floor(Math.random() * orders.length)]];
+    }
+
+    function renderNarrativeCueCard(el, stage) {
+      // stage 1: 完整視覺提示 (元素名 + 圖示 + 問題)
+      // stage 2: 保留故事文法元素 (元素名 + 圖示，淡出問題)
+      // stage 3: 保留問題提示 (問題，淡出元素名與圖示)
+      // stage 4: 全淡出 (獨立講故事)
+      if (stage === 4) {
+        return `
+          <div class="rounded-2xl p-3 border-2 border-dashed border-[#DFD4BE] bg-[#FAF6ED]/70 flex flex-col items-center justify-center min-h-[84px] text-center select-none">
+            <span class="w-8 h-8 rounded-full bg-[#EFE7D6] text-[#8A7967] text-xs font-extrabold flex items-center justify-center">${el.num}</span>
+            <span class="text-[11px] font-bold text-[#A19280] mt-1.5">已淡出提示 · 自行回想</span>
+          </div>
+        `;
+      }
+      if (stage === 3) {
+        return `
+          <div class="rounded-2xl p-3 border-2 bg-[#FFFDF8] flex flex-col justify-between gap-2 min-h-[92px]" style="border-color:${el.border};">
+            <div class="flex items-center justify-between">
+              <span class="w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center text-white" style="background:${el.border};">${el.num}</span>
+              <span class="text-[10px] font-bold text-[#8A7967]">問題提示</span>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold leading-snug text-[#3A2B1D]">❓ ${escapeHtml(el.fullQ)}</p>
+          </div>
+        `;
+      }
+      // stage 1 (full) or stage 2 (elements + icon only)
+      return `
+        <div class="rounded-2xl p-2.5 sm:p-3 border-2 flex flex-col items-center text-center gap-1.5 shadow-xs" style="background:${el.bg}; border-color:${el.border};">
+          <div class="w-full flex items-center justify-between">
+            <span class="w-5 h-5 rounded-full text-[10px] font-extrabold flex items-center justify-center text-white" style="background:${el.border};">${el.num}</span>
+            <span class="text-sm sm:text-base font-extrabold" style="color:${el.text};">${escapeHtml(el.name)}</span>
+            <span class="w-5"></span>
+          </div>
+          <div class="w-full h-16 sm:h-20 flex items-center justify-center overflow-hidden rounded-xl bg-white/55 p-1">
+            <img src="${el.icon}" alt="${escapeHtml(el.name)}" class="max-h-full max-w-full object-contain block" loading="lazy" />
+          </div>
+          ${stage === 1 ? `
+            <p class="text-[11px] sm:text-xs font-bold leading-snug" style="color:${el.text};">（${escapeHtml(el.shortQ)}）</p>
+          ` : `
+            <span class="text-[10px] font-bold text-[#8A7967] italic">（已淡出問題提示）</span>
+          `}
+        </div>
+      `;
+    }
+
     function renderNarrativeModule() {
-      const st = STORIES[rt.storyIdx];
+      const st = STORIES[rt.storyIdx] || STORIES[0];
       const clipKey = `story_${st.id}`;
       const clip = rt.clips[clipKey];
       const isRec = rt.recKey === clipKey;
+      const part = rt.storyPart || 1;
+      const stage = rt.storyCueStage || 1;
+
+      const p1CheckedCount = NARRATIVE_9_ELEMENTS.filter(el => !!rt.storyPart1Checks[`${st.id}_${el.id}`]).length;
+      const p2GrammarCount = NARRATIVE_9_ELEMENTS.filter(el => !!rt.storyPart2Grammar[`${st.id}_${el.id}`]).length;
+      const p2ConnCount = NARRATIVE_CONNECTIVES.filter(c => !!rt.storyPart2Conn[`${st.id}_${c.id}`]).length;
+      const p2ComplexCount = NARRATIVE_COMPLEX_CHECKS.filter(c => !!rt.storyPart2Complex[`${st.id}_${c.id}`]).length;
+
+      const stageMeta = [
+        { s: 1, title: '階段 1｜完整提示', desc: '顯示全部 9 個故事文法元素、視覺圖示及問題提示' },
+        { s: 2, title: '階段 2｜保留文法元素', desc: '保留 9 個故事文法元素同圖示，淡出問題提示' },
+        { s: 3, title: '階段 3｜保留問題提示', desc: '保留 9 個引導問題提示，淡出元素名稱同圖示' },
+        { s: 4, title: '階段 4｜全淡出獨立講', desc: '淡出所有視覺提示，望住 4 格故事圖獨立完整講述' }
+      ];
+      const curStageInfo = stageMeta[stage - 1] || stageMeta[0];
 
       return `
-        <div class="space-y-5">
+        <div class="space-y-5 animate-in">
+          <!-- Header + 10 TSA Story Picker -->
           <div class="sb-panel rounded-[26px] p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg font-extrabold">📖 故事小導演</h2>
-                <p class="text-xs text-[#7A6957]">依時間先後點擊 4 張圖卡排好故事，再跟故事文法六要素錄音講故事 (+5⭐)</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#3A2B1D]">📖 敘事小島 · TSA 故事敘述訓練</h2>
+                <p class="text-xs text-[#7A6957]">自由揀選 10 套 TSA 故事，分「第一部分：排圖與家長提問」及「第二部分：逐步淡出視覺提示講故事」兩步練習！</p>
               </div>
-              <div class="flex flex-wrap gap-2">
-                ${STORIES.map((s, i) => `
-                  <button type="button" data-sidx="${i}" class="rounded-full px-3.5 py-1.5 text-xs font-bold border cursor-pointer ${i === rt.storyIdx ? 'bg-[#F8E1A1] border-[#CBA44C] text-[#4C3205]' : 'bg-[#FFFBF2] border-[#E4D8C1] text-[#6B5A49]'}">
-                    ${s.title}
-                  </button>
-                `).join('')}
-              </div>
+              <span class="pill-gold rounded-full px-3 py-1 text-xs font-extrabold">共 10 套 TSA 故事 · +5⭐</span>
             </div>
 
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-[#6B5A49]">步驟 1：依發生次序點擊圖片（1 → 4）</span>
-              <button type="button" id="storyReset" class="pill-cream rounded-full px-3 py-1 text-xs font-bold cursor-pointer">🔄 重新排圖</button>
+            <!-- 10 TSA Stories Selector -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+              ${STORIES.map((s, i) => `
+                <button
+                  type="button"
+                  data-sidx="${i}"
+                  class="rounded-2xl px-2.5 py-2 text-left border-2 transition cursor-pointer flex items-center gap-2 ${i === rt.storyIdx
+                    ? 'bg-[#FFF2C6] border-[#D9A736] text-[#4C3205] shadow-xs'
+                    : 'bg-[#FFFDF8] border-[#EAE0CC] text-[#5F4F3F] hover:border-[#D9A736] hover:bg-[#FFF9E8]'}"
+                >
+                  <span class="text-lg shrink-0">${s.emoji}</span>
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-extrabold text-[#9A6B16]">TSA 故事 ${s.num}</div>
+                    <div class="text-xs font-extrabold truncate">${escapeHtml(s.title.replace(/[《》]/g, ''))}</div>
+                  </div>
+                </button>
+              `).join('')}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              ${rt.storyShuffled.map(cIdx => {
-                const c = st.cards[cIdx];
-                const pos = rt.storyPicked.indexOf(cIdx);
-                const picked = pos !== -1;
-                return `
-                  <button type="button" data-scard="${cIdx}" class="rounded-2xl p-4 text-left border-2 transition cursor-pointer flex flex-col justify-between gap-3 ${picked ? 'bg-[#FFF6DA] border-[#D9A736] shadow-sm' : 'bg-[#FFFDF8] border-[#E8DEC8] hover:border-[#D9A736]'}">
-                    <div class="flex items-center justify-between">
-                      <span class="text-3xl">${c.emoji}</span>
-                      <span class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold ${picked ? 'bg-[#F5BA42] text-[#4E3104]' : 'bg-[#F3ECE0] text-[#8A7967]'}">${picked ? pos + 1 : '?'}</span>
-                    </div>
-                    <p class="text-xs sm:text-sm leading-relaxed text-[#463728] font-medium">${c.text}</p>
-                  </button>
-                `;
-              }).join('')}
-            </div>
+            <!-- Two-Part Switcher -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button
+                type="button"
+                data-story-part="1"
+                class="rounded-2xl px-4 py-3 text-left border-2 transition cursor-pointer flex items-center justify-between gap-2 ${part === 1
+                  ? 'bg-gradient-to-r from-[#FFF3C8] to-[#FFE79E] border-[#D69B25] text-[#4A2E04] shadow-sm'
+                  : 'bg-[#FFFDF8] border-[#E4D8C1] text-[#6B5A49] hover:border-[#D69B25]'}"
+              >
+                <div>
+                  <div class="text-xs font-extrabold">🧩 第一部分｜排圖 ＋ 家長講故事與 9 元素提問</div>
+                  <div class="text-[11px] opacity-80 mt-0.5">學生排序 4 格圖卡 · 家長跟建議故事講述 · 回答 9 元素打勾</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${p1CheckedCount === 9 ? 'bg-[#2F9E64] text-white' : 'bg-white/80 text-[#6E4706]'}">${p1CheckedCount}/9</span>
+              </button>
 
-            ${rt.storyVerified !== null ? `
-              <div class="rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 ${rt.storyVerified ? 'bg-[#E5F7ED] border-[#78C299] text-[#1D5E3B]' : 'bg-[#FDECEC] border-[#E39898] text-[#8E2626]'}">
-                ${rt.storyVerified ? '🎉 故事排圖完全正確！而家跟住下面六要素完整口述一次啦！' : '次序仲差少少喎～睇下邊格係「發生意外（起因）」，邊格係「最後結果」，再試一次！'}
-              </div>
-            ` : ''}
+              <button
+                type="button"
+                data-story-part="2"
+                class="rounded-2xl px-4 py-3 text-left border-2 transition cursor-pointer flex items-center justify-between gap-2 ${part === 2
+                  ? 'bg-gradient-to-r from-[#E4F7EC] to-[#CCF0DC] border-[#42A46F] text-[#154A2D] shadow-sm'
+                  : 'bg-[#FFFDF8] border-[#E4D8C1] text-[#6B5A49] hover:border-[#42A46F]'}"
+              >
+                <div>
+                  <div class="text-xs font-extrabold">🗣️ 第二部分｜視覺提示講故事（逐步淡出）＋ 核對表</div>
+                  <div class="text-[11px] opacity-80 mt-0.5">4 階段增減視覺提示 · 核對 9 元素、連接詞與複句 · 錄音</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${p2GrammarCount === 9 ? 'bg-[#2F9E64] text-white' : 'bg-white/80 text-[#1D5E3B]'}">${p2GrammarCount}/9</span>
+              </button>
+            </div>
           </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div class="lg:col-span-2 sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm sm:text-base font-extrabold">步驟 2：故事文法六要素（家長共讀提問）</h3>
-                <button type="button" id="storyReadAll" class="pill-cream rounded-full px-3 py-1 text-xs font-bold cursor-pointer">🔊 讀出故事</button>
+          ${part === 1 ? `
+            <!-- ==================== PART 1 ==================== -->
+            <!-- 1A. Student Story Card Sequencing -->
+            <div class="sb-panel rounded-[26px] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">
+                    🧩 第一部分（1）｜學生排序故事卡：${escapeHtml(st.title)}
+                  </h3>
+                  <p class="text-xs text-[#7A6957]">請小朋友細心睇圖，按故事發生嘅先後次序依次點擊 4 張圖卡（1 → 4）</p>
+                </div>
+                <button type="button" id="storyReset" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔄 重新洗牌排圖</button>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                ${st.guides.map((g, idx) => {
-                  const gk = `${st.id}_${idx}`;
-                  const ok = !!rt.storyGrammar[gk];
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${rt.storyShuffled.map(cIdx => {
+                  const imgSrc = st.panels[cIdx];
+                  const pos = rt.storyPicked.indexOf(cIdx);
+                  const picked = pos !== -1;
+                  const isRightSpot = rt.storyVerified === true || (rt.storyVerified === false && pos === cIdx);
                   return `
-                    <label class="rounded-2xl p-3 border-2 cursor-pointer transition ${ok ? 'bg-[#E9F8EF] border-[#82C9A0]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold text-[#3E2F20]">${g.k}</span>
-                        <input type="checkbox" data-sg="${gk}" ${ok ? 'checked' : ''} class="w-4 h-4 accent-[#D69B25]" />
+                    <button
+                      type="button"
+                      data-scard="${cIdx}"
+                      class="relative rounded-2xl overflow-hidden border-3 transition cursor-pointer text-left bg-white group ${picked
+                        ? (rt.storyVerified === false && !isRightSpot ? 'border-[#E06464] ring-2 ring-[#F5B5B5]' : 'border-[#D9A736] ring-2 ring-[#FCE59E] shadow-md')
+                        : 'border-[#E6DAC4] hover:border-[#D9A736]'}"
+                    >
+                      <img src="${imgSrc}" alt="故事圖卡" class="w-full aspect-[16/11] object-contain bg-[#FAF6EE] block" loading="lazy" />
+                      <span class="absolute top-2.5 left-2.5 w-9 h-9 rounded-full flex items-center justify-center text-sm font-extrabold shadow-md border-2 border-white ${picked
+                        ? (rt.storyVerified === false && !isRightSpot ? 'bg-[#E04F5F] text-white' : 'bg-[#F5BA42] text-[#4E3104]')
+                        : 'bg-white/90 text-[#8A7967]'}">
+                        ${picked ? pos + 1 : '?'}
+                      </span>
+                      ${picked ? `
+                        <span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-black/65 text-white text-[11px] font-bold">
+                          第 ${pos + 1} 格（再㩒可取消）
+                        </span>
+                      ` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${rt.storyVerified !== null ? `
+                <div class="rounded-2xl p-3.5 text-xs sm:text-sm font-extrabold border-2 animate-in ${rt.storyVerified ? 'bg-[#E5F7ED] border-[#78C299] text-[#1D5E3B]' : 'bg-[#FDECEC] border-[#E39898] text-[#8E2626]'}">
+                  ${rt.storyVerified
+                    ? '🎉 故事排圖完全正確！而家家長可以照住下面嘅「建議故事」講一次畀小朋友聽，再一齊答 9 個故事文法元素問題！'
+                    : '次序仲爭少少喎～紅框嗰格可以再諗下邊幅係「開始背景」、邊幅係「發生意外」、邊幅係「最後結果」，再試多次！'}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 1B. Parent Suggested Story Script -->
+            <div class="sb-panel rounded-[26px] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">📖 第一部分（2）｜家長建議故事欄位（畀家長跟住講）</h3>
+                  <p class="text-xs text-[#7A6957]">家長可配合排好嘅 4 格故事卡生動講出故事，並強調時間、人物感受、內心諗法同連接詞。</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" id="storyReadAll" class="pill-gold rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔊 粵語朗讀故事</button>
+                  <button type="button" id="storyStopRead" class="pill-cream rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">⏹️ 停止</button>
+                  <button type="button" id="storyToggleScript" class="pill-cream rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">
+                    ${rt.storyShowScript ? '▲ 收起故事' : '▼ 展開故事'}
+                  </button>
+                </div>
+              </div>
+
+              ${rt.storyShowScript ? `
+                <div class="rounded-2xl bg-[#FFFBF2] border-2 border-[#EAE0CC] p-4 sm:p-5 space-y-3 text-sm sm:text-base leading-relaxed text-[#3A2B1D]">
+                  <div class="font-extrabold text-[#9A5A16]">${st.emoji} ${escapeHtml(st.title)}</div>
+                  ${st.suggestedStory.map(para => `<p>${escapeHtml(para)}</p>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 1C. 9 Story Grammar Elements Q&A + Checklist -->
+            <div class="sb-panel rounded-[26px] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">✅ 第一部分（3）｜9 個故事文法元素提問與打勾核對</h3>
+                  <p class="text-xs text-[#7A6957]">家長逐題向小朋友發問，小朋友答到就喺右上角打勾 ✓（已答對 ${p1CheckedCount} / 9 個元素）</p>
+                </div>
+                <button type="button" id="storyToggleAns" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">
+                  ${rt.storyShowAns ? '🙈 隱藏參考答案' : '💡 顯示家長參考答案'}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${NARRATIVE_9_ELEMENTS.map(el => {
+                  const ckKey = `${st.id}_${el.id}`;
+                  const checked = !!rt.storyPart1Checks[ckKey];
+                  const refAns = st.answers[el.id] || '';
+                  return `
+                    <label class="rounded-2xl p-3.5 border-2 cursor-pointer transition flex flex-col justify-between gap-2.5 ${checked ? 'ring-2 ring-[#52B788] shadow-sm' : ''}" style="background:${checked ? '#ECFBF2' : el.bg}; border-color:${checked ? '#42A46F' : el.border};">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <img src="${el.icon}" alt="${escapeHtml(el.name)}" class="w-11 h-11 rounded-xl object-contain bg-white/80 p-0.5 border border-black/5 shrink-0" loading="lazy" />
+                          <div>
+                            <div class="text-xs font-extrabold" style="color:${el.text};">${el.num}. ${escapeHtml(el.name)}</div>
+                            <div class="text-xs sm:text-sm font-bold text-[#3A2B1D] leading-snug mt-0.5">${escapeHtml(el.fullQ)}</div>
+                          </div>
+                        </div>
+                        <input type="checkbox" data-p1-ck="${ckKey}" ${checked ? 'checked' : ''} class="w-5 h-5 mt-0.5 accent-[#2F9E64] shrink-0 cursor-pointer" />
                       </div>
-                      <p class="text-xs text-[#6E5E4E] mt-1.5 leading-snug">${g.q}</p>
+                      ${rt.storyShowAns ? `
+                        <div class="rounded-xl bg-white/85 border border-[#E6DAC4] px-2.5 py-1.5 text-xs text-[#5A4837] leading-snug">
+                          <span class="font-extrabold text-[#9A5A16]">參考答案：</span>${escapeHtml(refAns)}
+                        </div>
+                      ` : ''}
                     </label>
                   `;
                 }).join('')}
               </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#ECE2CE]">
+                <span class="text-xs font-extrabold text-[#5A4837]">
+                  第一部分進度：排圖 ${rt.storyVerified ? '✓ 完成' : '未完成'} · 9 元素提問 ${p1CheckedCount}/9
+                </span>
+                <button type="button" data-story-part="2" class="pill-gold rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer">
+                  前往第二部分：視覺提示講故事 →
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- ==================== PART 2 ==================== -->
+            <!-- 2A. Ordered 4-Panel Story Cards -->
+            <div class="sb-panel rounded-[26px] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">🖼️ 第二部分（1）｜睇住排好嘅故事圖卡講故事：${escapeHtml(st.title)}</h3>
+                  <p class="text-xs text-[#7A6957]">學生望住 1 → 4 圖卡，配合下面嘅視覺提示由頭到尾講一次完整故事！</p>
+                </div>
+                <button type="button" data-story-part="1" class="pill-cream rounded-full px-3.5 py-1 text-xs font-bold cursor-pointer">← 返回第一部分</button>
+              </div>
+
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${st.panels.map((imgSrc, idx) => `
+                  <div class="relative rounded-2xl overflow-hidden border-2 border-[#E3CFA0] bg-[#FAF6EE]">
+                    <img src="${imgSrc}" alt="第 ${idx + 1} 格" class="w-full aspect-[16/11] object-contain block" loading="lazy" />
+                    <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#F5BA42] text-[#4E3104] text-[11px] font-extrabold shadow-xs">第 ${idx + 1} 格</span>
+                  </div>
+                `).join('')}
+              </div>
             </div>
 
-            <div class="sb-panel rounded-[26px] p-5 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <h3 class="text-sm sm:text-base font-extrabold">步驟 3：錄低我嘅故事交功課</h3>
-                <p class="text-xs text-[#736252] leading-relaxed">錄完音後可即時重聽，亦會同步顯示喺鍾姑娘後台俾姑娘聽返你講故事嘅進步！</p>
+            <!-- 2B. Progressive Scaffolding Visual Cues (Step Up / Step Down) -->
+            <div class="sb-panel rounded-[26px] p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">🎯 第二部分（2）｜逐步增減視覺提示（鷹架淡出步驟）</h3>
+                  <p class="text-xs text-[#7A6957]">${escapeHtml(curStageInfo.desc)}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="storyCueMore" ${stage <= 1 ? 'disabled' : ''} class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                    ← 增加提示
+                  </button>
+                  <button type="button" id="storyCueLess" ${stage >= 4 ? 'disabled' : ''} class="pill-gold rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+                    減少提示 →
+                  </button>
+                </div>
               </div>
-              <div class="space-y-2.5">
-                <button type="button" id="storyRec" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer border-2 ${isRec ? 'bg-[#E04F5F] border-[#B42F3E] text-white rec-pulse' : 'pill-cream'}">
-                  ${isRec ? '⏹️ 停止錄故事' : '🎙️ 開始錄音講故事'}
-                </button>
-                ${clip ? `
-                  <div class="sb-subpanel rounded-xl p-2.5 text-xs space-y-1">
-                    <div class="font-bold">🎧 故事錄音（${clip.time}）</div>
-                    ${clip.sim ? `<div class="text-[#7D6C5A]">已同步至鍾姑娘後台</div>` : `<audio controls src="${clip.url}" class="w-full h-8"></audio>`}
+
+              <!-- 4 Progressive Fading Stage Selector -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                ${stageMeta.map(m => `
+                  <button
+                    type="button"
+                    data-cue-stage="${m.s}"
+                    class="rounded-xl px-3 py-2 text-left border-2 transition cursor-pointer ${stage === m.s
+                      ? 'bg-[#FFF2C6] border-[#D9A736] text-[#4C3205] shadow-xs'
+                      : 'bg-[#FFFDF8] border-[#EAE0CC] text-[#7A6957] hover:border-[#D9A736]'}"
+                  >
+                    <div class="text-xs font-extrabold">${m.title}</div>
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- 9 Story Grammar Visual Cues Grid -->
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                ${NARRATIVE_9_ELEMENTS.map(el => renderNarrativeCueCard(el, stage)).join('')}
+              </div>
+
+              ${stage <= 3 ? `
+                <div class="rounded-2xl bg-[#FFF9EB] border border-[#EAD6A5] px-4 py-2.5 text-xs text-[#5A4319] flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold">🔗 連接詞小貼士：</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">因為…所以…</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">雖然…但係…</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">唔單止…而且…</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5D3A8] font-bold">突然之間 / 點知 / 於是 / 結果</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 2C. Retell Checklist (9 Elements + Connectives + Complex Sentences) + Recording -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div class="lg:col-span-2 sb-panel rounded-[26px] p-5 space-y-5">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">📋 第二部分（3）｜學生講故事表現核對表</h3>
+                  <p class="text-xs text-[#7A6957]">家長或治療師喺小朋友講故事時即時打勾，檢視佢有冇用到 9 個故事文法元素、連接詞同複雜句子：</p>
+                </div>
+
+                <!-- Checklist A: 9 Story Grammar Elements -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">1️⃣ 9 個故事文法元素</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p2GrammarCount === 9 ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">${p2GrammarCount} / 9</span>
                   </div>
-                ` : ''}
-                <button type="button" id="storyDone" class="pill-gold w-full py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
-                  ⭐ 完成故事小導演 (+5⭐)
-                </button>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${NARRATIVE_9_ELEMENTS.map(el => {
+                      const k = `${st.id}_${el.id}`;
+                      const ok = !!rt.storyPart2Grammar[k];
+                      return `
+                        <label class="rounded-xl px-2.5 py-2 border-2 cursor-pointer transition flex items-center justify-between gap-1.5 ${ok ? 'bg-[#E9F8EF] border-[#5BB883]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
+                          <span class="text-xs font-extrabold text-[#3E2F20] truncate">${el.num}. ${escapeHtml(el.name)}</span>
+                          <input type="checkbox" data-p2-g="${k}" ${ok ? 'checked' : ''} class="w-4 h-4 accent-[#2F9E64] shrink-0 cursor-pointer" />
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Checklist B: Connectives -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">2️⃣ 連接詞運用</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p2ConnCount >= 3 ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">${p2ConnCount} / ${NARRATIVE_CONNECTIVES.length}</span>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${NARRATIVE_CONNECTIVES.map(c => {
+                      const k = `${st.id}_${c.id}`;
+                      const ok = !!rt.storyPart2Conn[k];
+                      return `
+                        <label class="rounded-xl p-2.5 border-2 cursor-pointer transition flex items-start justify-between gap-2 ${ok ? 'bg-[#E9F8EF] border-[#5BB883]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
+                          <div>
+                            <div class="text-xs font-extrabold text-[#3E2F20]">${escapeHtml(c.label)}</div>
+                            <div class="text-[11px] text-[#7A6957] mt-0.5">${escapeHtml(c.examples)}</div>
+                          </div>
+                          <input type="checkbox" data-p2-conn="${k}" ${ok ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-[#2F9E64] shrink-0 cursor-pointer" />
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Checklist C: Complex Sentences -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-extrabold text-[#3A2B1D]">3️⃣ 複雜句子與敘事表達</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p2ComplexCount === NARRATIVE_COMPLEX_CHECKS.length ? 'bg-[#DFF6EA] text-[#1D633E]' : 'bg-[#FFF2C6] text-[#6E4706]'}">${p2ComplexCount} / ${NARRATIVE_COMPLEX_CHECKS.length}</span>
+                  </div>
+                  <div class="space-y-2">
+                    ${NARRATIVE_COMPLEX_CHECKS.map(c => {
+                      const k = `${st.id}_${c.id}`;
+                      const ok = !!rt.storyPart2Complex[k];
+                      return `
+                        <label class="rounded-xl p-2.5 border-2 cursor-pointer transition flex items-start justify-between gap-2 ${ok ? 'bg-[#E9F8EF] border-[#5BB883]' : 'bg-[#FFFDF8] border-[#EAE0CC]'}">
+                          <div>
+                            <div class="text-xs font-extrabold text-[#3E2F20]">${escapeHtml(c.label)}</div>
+                            <div class="text-[11px] text-[#7A6957] mt-0.5">${escapeHtml(c.desc)}</div>
+                          </div>
+                          <input type="checkbox" data-p2-cx="${k}" ${ok ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-[#2F9E64] shrink-0 cursor-pointer" />
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recording & Submit Card -->
+              <div class="sb-panel rounded-[26px] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <h3 class="text-sm sm:text-base font-extrabold text-[#3A2B1D]">🎙️ 錄低我嘅故事交功課</h3>
+                  <p class="text-xs text-[#736252] leading-relaxed">
+                    而家係「<strong>${escapeHtml(curStageInfo.title)}</strong>」。錄完音可即時重聽，亦會連同核對成績同步顯示喺鍾姑娘後台！
+                  </p>
+                  <div class="rounded-2xl bg-[#FFFBF2] border border-[#EAE0CC] p-3 text-xs space-y-1 text-[#5A4837]">
+                    <div>✅ 故事文法元素：<strong>${p2GrammarCount} / 9</strong></div>
+                    <div>🔗 連接詞運用：<strong>${p2ConnCount} / ${NARRATIVE_CONNECTIVES.length}</strong></div>
+                    <div>🧩 複雜句子表達：<strong>${p2ComplexCount} / ${NARRATIVE_COMPLEX_CHECKS.length}</strong></div>
+                  </div>
+                </div>
+                <div class="space-y-2.5">
+                  <button type="button" id="storyRec" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer border-2 ${isRec ? 'bg-[#E04F5F] border-[#B42F3E] text-white rec-pulse' : 'pill-cream'}">
+                    ${isRec ? '⏹️ 停止錄故事' : '🎙️ 開始錄音講故事'}
+                  </button>
+                  ${clip ? `
+                    <div class="sb-subpanel rounded-xl p-2.5 text-xs space-y-1">
+                      <div class="font-bold">🎧 故事錄音（${clip.time}）</div>
+                      ${clip.sim ? `<div class="text-[#7D6C5A]">已同步至鍾姑娘後台</div>` : `<audio controls src="${clip.url}" class="w-full h-8"></audio>`}
+                    </div>
+                  ` : ''}
+                  <button type="button" id="storyDone" class="pill-gold w-full py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer">
+                    ⭐ 完成敘事小島任務 (+5⭐)
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          `}
         </div>
       `;
     }
 
     function bindNarrative() {
-      const st = STORIES[rt.storyIdx];
+      const st = STORIES[rt.storyIdx] || STORIES[0];
       const clipKey = `story_${st.id}`;
 
       document.querySelectorAll('[data-sidx]').forEach(b => b.addEventListener('click', () => {
-        rt.storyIdx = Number(b.dataset.sidx); rt.storyPicked = []; rt.storyVerified = null; renderAll();
+        rt.storyIdx = Number(b.dataset.sidx);
+        rt.storyShuffled = shuffleStoryOrder();
+        rt.storyPicked = [];
+        rt.storyVerified = null;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        renderAll();
       }));
+
+      document.querySelectorAll('[data-story-part]').forEach(b => b.addEventListener('click', () => {
+        rt.storyPart = Number(b.dataset.storyPart);
+        renderAll();
+      }));
+
       document.getElementById('storyReset')?.addEventListener('click', () => {
-        rt.storyPicked = []; rt.storyVerified = null; renderAll();
+        rt.storyShuffled = shuffleStoryOrder();
+        rt.storyPicked = [];
+        rt.storyVerified = null;
+        renderAll();
       });
+
       document.querySelectorAll('[data-scard]').forEach(b => b.addEventListener('click', () => {
         const idx = Number(b.dataset.scard);
         const pos = rt.storyPicked.indexOf(idx);
-        if (pos !== -1) { rt.storyPicked.splice(pos, 1); rt.storyVerified = null; }
-        else {
+        if (pos !== -1) {
+          rt.storyPicked.splice(pos, 1);
+          rt.storyVerified = null;
+        } else {
           rt.storyPicked.push(idx);
           if (rt.storyPicked.length === 4) {
             rt.storyVerified = rt.storyPicked.every((v, p) => v === p);
+            playArticSfx(rt.storyVerified ? 'unlock' : 'wrong');
+          } else {
+            playArticSfx('star');
           }
         }
         renderAll();
       }));
-      document.querySelectorAll('[data-sg]').forEach(cb => cb.addEventListener('change', () => {
-        rt.storyGrammar[cb.dataset.sg] = cb.checked; renderAll();
-      }));
+
       document.getElementById('storyReadAll')?.addEventListener('click', () => {
-        speakHK(st.cards.map(c => c.text).join(' '), 0.86);
+        speakHK(st.suggestedStory.join(' '), 0.85);
       });
-      document.getElementById('storyRec')?.addEventListener('click', () => toggleRec(clipKey, `故事：${st.title}`, renderAll));
+      document.getElementById('storyStopRead')?.addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      });
+      document.getElementById('storyToggleScript')?.addEventListener('click', () => {
+        rt.storyShowScript = !rt.storyShowScript;
+        renderAll();
+      });
+      document.getElementById('storyToggleAns')?.addEventListener('click', () => {
+        rt.storyShowAns = !rt.storyShowAns;
+        renderAll();
+      });
+
+      // Part 1: 9-element Q&A checkboxes
+      document.querySelectorAll('[data-p1-ck]').forEach(cb => cb.addEventListener('change', () => {
+        rt.storyPart1Checks[cb.dataset.p1Ck] = cb.checked;
+        renderAll();
+      }));
+
+      // Part 2: Progressive cue fading controls (step up / step down)
+      document.getElementById('storyCueMore')?.addEventListener('click', () => {
+        if (rt.storyCueStage > 1) {
+          rt.storyCueStage -= 1;
+          renderAll();
+        }
+      });
+      document.getElementById('storyCueLess')?.addEventListener('click', () => {
+        if (rt.storyCueStage < 4) {
+          rt.storyCueStage += 1;
+          renderAll();
+        }
+      });
+      document.querySelectorAll('[data-cue-stage]').forEach(b => b.addEventListener('click', () => {
+        rt.storyCueStage = Number(b.dataset.cueStage);
+        renderAll();
+      }));
+
+      // Part 2: Checklists
+      document.querySelectorAll('[data-p2-g]').forEach(cb => cb.addEventListener('change', () => {
+        rt.storyPart2Grammar[cb.dataset.p2G] = cb.checked;
+        renderAll();
+      }));
+      document.querySelectorAll('[data-p2-conn]').forEach(cb => cb.addEventListener('change', () => {
+        rt.storyPart2Conn[cb.dataset.p2Conn] = cb.checked;
+        renderAll();
+      }));
+      document.querySelectorAll('[data-p2-cx]').forEach(cb => cb.addEventListener('change', () => {
+        rt.storyPart2Complex[cb.dataset.p2Cx] = cb.checked;
+        renderAll();
+      }));
+
+      document.getElementById('storyRec')?.addEventListener('click', () => toggleRec(clipKey, `敘事小島：${st.title}`, renderAll));
       document.getElementById('storyDone')?.addEventListener('click', () => {
-        const n = st.guides.filter((_, i) => rt.storyGrammar[`${st.id}_${i}`]).length;
-        awardMission('故事小導演', `完成${st.title}排圖與口述（涵蓋 ${n}/6 故事要素）`, 5);
+        const gN = NARRATIVE_9_ELEMENTS.filter(el => !!rt.storyPart2Grammar[`${st.id}_${el.id}`]).length;
+        const cN = NARRATIVE_CONNECTIVES.filter(c => !!rt.storyPart2Conn[`${st.id}_${c.id}`]).length;
+        const xN = NARRATIVE_COMPLEX_CHECKS.filter(c => !!rt.storyPart2Complex[`${st.id}_${c.id}`]).length;
+        awardMission('敘事小島', `完成${st.title}（9元素 ${gN}/9 · 連接詞 ${cN}/${NARRATIVE_CONNECTIVES.length} · 複句 ${xN}/${NARRATIVE_COMPLEX_CHECKS.length} · 提示階段 ${rt.storyCueStage}）`, 5);
         renderAll();
       });
     }
