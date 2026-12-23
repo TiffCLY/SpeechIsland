@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/webp" href="images/ui/logo.webp" />
   <title>言語尋寶島 · 鍾姑娘校本言語治療家居訓練</title>
   <meta name="description" content="言語尋寶島：由鍾姑娘設計的校本言語治療家居訓練網頁應用，儲星星環遊世界解鎖不同國家，每完成任務即可解鎖各國美食（連代表國家、製作方法及味道）或動物新衣服，支援 12 款學生動物頭像。" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
@@ -267,6 +268,24 @@
       animation: wrongTapRipple 0.55s ease-out forwards;
     }
 
+    @keyframes skyFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(270px) rotate(220deg) scale(1.1); opacity: 0; }
+    }
+    .sky-star { animation: skyFall 2.2s ease-in forwards; }
+    @keyframes bubbleRise {
+      0% { transform: translateY(240px) scale(0.5); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-30px) scale(1.25); opacity: 0; }
+    }
+    .sky-bubble { animation: bubbleRise 2.5s ease-out forwards; }
+    .buddy-stage-bg {
+      background: linear-gradient(180deg, #B8E4FA 0%, #DEF4FF 44%, #CBEFBF 45%, #9FD88E 100%);
+    }
+    .locked-silhouette { filter: grayscale(100%) brightness(0.75) opacity(0.35); }
+
     .breath-orb { transition: transform 0.95s ease-in-out; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -280,7 +299,7 @@
       <!-- Row 1: Brand + Status Pills -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <button type="button" id="brandHomeBtn" class="flex items-center gap-2.5 text-left cursor-pointer group">
-          <img id="headerTherapistImg" alt="鍾姑娘頭像" class="w-11 h-11 rounded-full object-cover border-2 border-[#E5D5B5] bg-white shadow-sm group-hover:scale-105 transition" />
+          <img id="headerTherapistImg" src="images/ui/logo.webp" alt="言語尋寶島標誌" class="w-11 h-11 rounded-2xl object-contain border-2 border-[#E5D5B5] bg-white p-0.5 shadow-sm group-hover:scale-105 transition" />
           <div>
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#3A2B1D] leading-tight">言語尋寶島</h1>
             <p class="text-xs text-[#7D6B59] flex items-center gap-1">
@@ -292,8 +311,8 @@
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <!-- Logged-in Student Animal Icon + 5-Digit Student ID + Logout -->
           <div class="pill-cream rounded-full pl-1.5 pr-2 py-1 flex items-center gap-1.5 text-xs font-bold">
-            <button type="button" id="headerAnimalAvatarBtn" class="w-7 h-7 rounded-full bg-[#FFF2C6] border border-[#DFB247] flex items-center justify-center text-base shadow-xs cursor-pointer hover:scale-105 transition" title="點擊更換學生動物頭像 / 探望寵物">
-              <span id="headerPetIcon" aria-hidden="true">🐼</span>
+            <button type="button" id="headerAnimalAvatarBtn" class="w-7 h-7 rounded-full bg-[#FFF2C6] border border-[#DFB247] flex items-center justify-center text-base shadow-xs cursor-pointer hover:scale-105 transition overflow-hidden p-0.5" title="點擊更換學生動物頭像 / 探望寵物">
+              <span id="headerPetIcon" class="w-full h-full flex items-center justify-center" aria-hidden="true">🐼</span>
             </button>
             <span id="headerStudentLabel" class="font-extrabold text-[#4A3B2C] px-1 whitespace-nowrap">ID 12345 · 勇敢的大熊貓</span>
             <button type="button" id="logoutBtn" class="rounded-full px-2 py-0.5 bg-[#FFF1F1] border border-[#E5B8B8] text-[11px] font-extrabold text-[#9A3232] cursor-pointer hover:bg-[#FDE2E2] transition" title="登出並切換學生編號">登出</button>
@@ -425,6 +444,7 @@
     const TRAINING_MODULES = [
       {
         id: 'articulation',
+        img: 'images/ui/tasks/articulation.webp',
         name: '發音藏寶屋',
         shortName: '發音訓練',
         icon: '💬',
@@ -436,6 +456,7 @@
       },
       {
         id: 'narrative',
+        img: 'images/ui/tasks/narrative.webp',
         name: '敘事小島',
         shortName: '敘事小島',
         icon: '📖',
@@ -447,6 +468,7 @@
       },
       {
         id: 'sentences',
+        img: 'images/ui/tasks/sentences.webp',
         name: '句子魔法工坊',
         shortName: '句子訓練',
         icon: '🪄',
@@ -458,6 +480,7 @@
       },
       {
         id: 'voice',
+        img: 'images/ui/tasks/voice.webp',
         name: '聲線小精靈',
         shortName: '聲線訓練',
         icon: '🎙️',
@@ -469,6 +492,7 @@
       },
       {
         id: 'fluency',
+        img: 'images/ui/tasks/fluency.webp',
         name: '流暢小烏龜',
         shortName: '口吃訓練',
         icon: '🐢',
@@ -574,139 +598,19 @@
       { id: 'australia', name: '澳洲', spotTitle: '澳洲 · 悉尼海港樹熊樂園', storyDesc: '登上潔白悉尼歌劇院海港，向可愛樹熊打招呼，成為環遊世界尋寶大師！', flag: '🇦🇺', region: '大洋洲 · 樹熊與大堡礁', landmark: '🐨 悉尼歌劇院 · 大堡礁', reqStars: 60, icon: '🇦🇺', color: '#1E8BA8', foodId: 'pavlova', challenge: '向可愛嘅澳洲樹熊同袋鼠打招呼，介紹你最鍾意食嘅世界美食！' }
     ];
 
-    const PET_SPECIES = [
-      { id: 'panda', name: '大熊貓', emoji: '🐼', hasArt: true },
-      { id: 'rabbit', name: '小白兔', emoji: '🐰' },
-      { id: 'dolphin', name: '小海豚', emoji: '🐬' },
-      { id: 'shiba', name: '小柴犬', emoji: '🐕' },
-      { id: 'cat', name: '小花貓', emoji: '🐱' },
-      { id: 'fox', name: '小狐狸', emoji: '🦊' },
-      { id: 'koala', name: '小樹熊', emoji: '🐨' },
-      { id: 'hamster', name: '小倉鼠', emoji: '🐹' },
-      { id: 'penguin', name: '小企鵝', emoji: '🐧' },
-      { id: 'corgi', name: '小哥基', emoji: '🐶' },
-      { id: 'owl', name: '貓頭鷹', emoji: '🦉' },
-      { id: 'turtle', name: '小海龜', emoji: '🐢' }
-    ];
+    const PET_SPECIES = [{"id": "cat", "name": "軟萌小貓", "emoji": "🐱", "img": "images/ui/animals/cat.webp", "desc": "溫柔好奇的喵星人", "fit": {"hatTop": -10, "hatW": 56, "eyeTop": 27, "eyeW": 44, "bodyTop": 56, "bodyW": 54}}, {"id": "shiba", "name": "小柴犬", "emoji": "🐕", "img": "images/ui/animals/shiba.webp", "desc": "忠心活潑的社區小隊長", "fit": {"hatTop": -10, "hatW": 54, "eyeTop": 24, "eyeW": 42, "bodyTop": 53, "bodyW": 52}}, {"id": "rabbit", "name": "雪白兔仔", "emoji": "🐰", "img": "images/ui/animals/rabbit.webp", "desc": "蹦蹦跳跳的軟綿小兔", "fit": {"hatTop": 8, "hatW": 48, "eyeTop": 37, "eyeW": 38, "bodyTop": 60, "bodyW": 50}}, {"id": "dolphin", "name": "小海豚", "emoji": "🐬", "img": "images/ui/animals/dolphin.webp", "desc": "聰明愛跳躍的海洋精靈", "fit": {"hatTop": 2, "hatW": 46, "eyeTop": 36, "eyeW": 34, "bodyTop": 56, "bodyW": 42}}, {"id": "fox", "name": "機靈小狐狸", "emoji": "🦊", "img": "images/ui/animals/fox.webp", "desc": "聰明勇敢的森林小探險家", "fit": {"hatTop": -8, "hatW": 54, "eyeTop": 28, "eyeW": 44, "bodyTop": 56, "bodyW": 48}}, {"id": "koala", "name": "澳洲小樹熊", "emoji": "🐨", "img": "images/ui/animals/koala.webp", "desc": "最愛抱抱的溫柔小樹熊", "fit": {"hatTop": -8, "hatW": 52, "eyeTop": 27, "eyeW": 40, "bodyTop": 56, "bodyW": 50}}, {"id": "hamster", "name": "圓滾倉鼠", "emoji": "🐹", "img": "images/ui/animals/hamster.webp", "desc": "臉頰鼓鼓愛吃瓜子", "fit": {"hatTop": -10, "hatW": 54, "eyeTop": 25, "eyeW": 44, "bodyTop": 54, "bodyW": 56}}, {"id": "penguin", "name": "小企鵝", "emoji": "🐧", "img": "images/ui/animals/penguin.webp", "desc": "搖搖擺擺的冰原小紳士", "fit": {"hatTop": -12, "hatW": 52, "eyeTop": 23, "eyeW": 38, "bodyTop": 48, "bodyW": 52}}, {"id": "corgi", "name": "微笑哥基", "emoji": "🐶", "img": "images/ui/animals/corgi.webp", "desc": "短腿大耳超治癒小萌犬", "fit": {"hatTop": -4, "hatW": 52, "eyeTop": 31, "eyeW": 40, "bodyTop": 58, "bodyW": 50}}, {"id": "owl", "name": "魔法貓頭鷹", "emoji": "🦉", "img": "images/ui/animals/owl.webp", "desc": "博學多才的語言小博士", "fit": {"hatTop": -12, "hatW": 52, "eyeTop": 24, "eyeW": 46, "bodyTop": 53, "bodyW": 52}}, {"id": "turtle", "name": "探險小海龜", "emoji": "🐢", "img": "images/ui/animals/turtle.webp", "desc": "穩重又愛漫遊的小海龜", "fit": {"hatTop": 4, "hatW": 44, "eyeTop": 36, "eyeW": 34, "bodyTop": 56, "bodyW": 44}}, {"id": "panda", "name": "港產熊貓", "emoji": "🐼", "img": "images/ui/tasks/buddy.webp", "desc": "香港人最愛的胖胖國寶", "fit": {"hatTop": -8, "hatW": 52, "eyeTop": 25, "eyeW": 42, "bodyTop": 54, "bodyW": 52}}];
 
     const PET_ADJECTIVES = ['勇敢的', '善良的', '樂觀的', '活潑的', '堅強的', '醒目的', '愛笑的', '開心的', '溫柔的', '細心的', '聰明的', '乖巧的', '熱心的', '努力的', '禮貌的', '好奇的', '穩重的', '可愛的', '閃亮的', '環遊世界的'];
 
-    const WORLD_FOODS = [
-      {
-        id: 'sushi',
-        name: '日式壽司',
-        country: '🇯🇵 日本',
-        countryId: 'japan',
-        icon: '🍣',
-        howMade: '將加入米醋調味嘅壽司飯捏成小飯團，再鋪上新鮮三文魚、玉子燒或青瓜，有時會用香脆紫菜捲起切件。',
-        taste: '飯粒微酸帶甜、軟糯彈牙，配上鮮甜食材同脆口紫菜，清爽又開胃！',
-        cost: 2,
-        boost: 18,
-        mood: '+18 開心度'
-      },
-      {
-        id: 'mango_rice',
-        name: '泰式芒果糯米飯',
-        country: '🇹🇭 泰國',
-        countryId: 'thailand',
-        icon: '🥭',
-        howMade: '將糯米蒸熟後淋上熱辣辣嘅香甜椰漿，配上新鮮切開嘅金黃色熟芒果，最後撒上香脆綠豆仁。',
-        taste: '芒果清甜多汁，糯米煙韌滑溜，散發濃郁椰香味，甜而不膩！',
-        cost: 2,
-        boost: 20,
-        mood: '+20 開心度'
-      },
-      {
-        id: 'bibimbap',
-        name: '韓式石鍋拌飯',
-        country: '🇰🇷 韓國',
-        countryId: 'korea',
-        icon: '🥘',
-        howMade: '喺熱騰騰嘅石鍋放入白飯，整齊鋪滿紅蘿蔔絲、菠菜、芽菜、嫩肉同太陽蛋，再加少少拌飯醬撈勻。',
-        taste: '蔬菜爽脆清新，鍋底仲有香噴噴嘅微脆飯焦，撈埋惹味醬汁好有層次！',
-        cost: 3,
-        boost: 20,
-        mood: '+20 開心度'
-      },
-      {
-        id: 'pizza',
-        name: '意大利拿坡里薄餅',
-        country: '🇮🇹 意大利',
-        countryId: 'italy',
-        icon: '🍕',
-        howMade: '將發酵好嘅麵糰用手拉成圓形薄餅底，搽上新鮮番茄醬，撒滿水牛芝士同羅勒葉，放入高溫窯爐烤焗。',
-        taste: '餅邊香脆鬆軟、芝士熱熔拉絲，番茄醬酸甜醒胃，香氣撲鼻！',
-        cost: 3,
-        boost: 22,
-        mood: '+22 開心度'
-      },
-      {
-        id: 'croissant',
-        name: '法式牛角包',
-        country: '🇫🇷 法國',
-        countryId: 'france',
-        icon: '🥐',
-        howMade: '將麵糰同香濃牛油反覆摺疊成好多層薄片，捲成彎月形狀後放入焗爐烤到金黃脹卜卜。',
-        taste: '外皮酥脆鬆化，咬落去有濃濃牛油奶香，入面一層層鬆軟好味！',
-        cost: 2,
-        boost: 18,
-        mood: '+18 開心度'
-      },
-      {
-        id: 'fish_chips',
-        name: '英式炸魚薯條',
-        country: '🇬🇧 英國',
-        countryId: 'uk',
-        icon: '🍟',
-        howMade: '將新鮮白魚柳沾上脆漿炸到金黃香脆，配搭切得厚厚嘅炸薯條，通常會配檸檬汁或青豆蓉。',
-        taste: '外層金黃香脆，入面魚肉嫩滑鮮甜，薯條外脆內軟好滿足！',
-        cost: 3,
-        boost: 20,
-        mood: '+20 開心度'
-      },
-      {
-        id: 'taco',
-        name: '墨西哥玉米夾餅',
-        country: '🇲🇽 墨西哥',
-        countryId: 'mexico',
-        icon: '🌮',
-        howMade: '用粟米粉烤成薄薄嘅圓形餅皮，夾入香烤肉碎、新鮮番茄粒、爽脆生菜、牛油果醬同芝士對摺起來。',
-        taste: '餅皮帶淡淡粟米香，餡料豐富多汁、酸香清爽，每一口都好有驚喜！',
-        cost: 3,
-        boost: 22,
-        mood: '+22 開心度'
-      },
-      {
-        id: 'pavlova',
-        name: '澳洲水果蛋白脆餅',
-        country: '🇦🇺 澳洲',
-        countryId: 'australia',
-        icon: '🍰',
-        howMade: '將蛋白同砂糖打發到好似白雲咁挺身，用低溫慢焗定型，最後擠上忌廉同鋪滿士多啤梨、奇異果等鮮果。',
-        taste: '外殼輕盈香脆、入面好似棉花糖般軟滑，配搭酸甜鮮果好清新！',
-        cost: 3,
-        boost: 25,
-        mood: '+25 開心度'
-      }
-    ];
+    const WORLD_FOODS = [{"id": "sushi", "name": "日式壽司", "country": "🇯🇵 日本", "countryId": "japan", "icon": "🍣", "img": "images/ui/foods/sushi.webp", "ingredients": ["壽司米", "米醋", "三文魚", "紫菜"], "features": "色彩繽紛、粒粒晶瑩飽滿，配鮮甜三文魚清爽開胃。", "howMade": "將加入米醋調味嘅壽司飯捏成小飯團，再鋪上新鮮三文魚、玉子燒或青瓜。", "taste": "飯粒微酸帶甜、軟糯彈牙，配上鮮甜食材清爽又開胃！", "cost": 2, "boost": 18, "mood": "+18 開心度"}, {"id": "ramen", "name": "日式拉麵", "country": "🇯🇵 日本", "countryId": "japan", "icon": "🍜", "img": "images/ui/foods/ramen.webp", "ingredients": ["拉麵", "豚骨湯", "溏心蛋", "叉燒", "紫菜"], "features": "熱騰騰香氣撲鼻，麵條彈牙配上滑溜溏心蛋。", "howMade": "用長時間熬製嘅濃郁湯底，放入彈牙拉麵、叉燒、鳴門卷同溏心蛋。", "taste": "湯底濃郁鮮香，麵條爽滑彈牙，每一口都暖笠笠！", "cost": 2, "boost": 20, "mood": "+20 開心度"}, {"id": "mango_rice", "name": "泰式芒果糯米飯", "country": "🇹🇭 泰國", "countryId": "thailand", "icon": "🥭", "img": "images/ui/foods/mango_rice.webp", "ingredients": ["糯米", "熟芒果", "椰漿", "綠豆仁"], "features": "金黃香甜芒果配潔白煙韌糯米，充滿熱帶椰香。", "howMade": "將糯米蒸熟後淋上香甜椰漿，配上新鮮切開嘅金黃色熟芒果。", "taste": "芒果清甜多汁，糯米煙韌滑溜，散發濃郁椰香味！", "cost": 2, "boost": 20, "mood": "+20 開心度"}, {"id": "pad_thai", "name": "泰式炒金邊粉", "country": "🇹🇭 泰國", "countryId": "thailand", "icon": "🍤", "img": "images/ui/foods/pad_thai.webp", "ingredients": ["金邊粉", "鮮蝦", "芽菜", "青檸", "花生碎"], "features": "酸甜惹味、色彩豐富，唧上青檸汁份外清新。", "howMade": "用大火將金邊粉、鮮蝦、雞蛋同酸甜醬汁炒香，撒上花生碎同青檸。", "taste": "酸甜開胃又帶花生香脆口感，層次豐富！", "cost": 2, "boost": 20, "mood": "+20 開心度"}, {"id": "bibimbap", "name": "韓式石鍋拌飯", "country": "🇰🇷 韓國", "countryId": "korea", "icon": "🥘", "img": "images/ui/foods/bibimbap.webp", "ingredients": ["白飯", "紅蘿蔔絲", "菠菜", "太陽蛋", "拌飯醬"], "features": "五色蔬菜整齊鋪滿石鍋，鍋底帶香脆飯焦。", "howMade": "喺熱騰騰嘅石鍋放入白飯，鋪滿蔬菜、嫩肉同太陽蛋再撈勻。", "taste": "蔬菜爽脆清新，仲有香噴噴嘅微脆飯焦好有層次！", "cost": 3, "boost": 20, "mood": "+20 開心度"}, {"id": "k_chicken", "name": "韓式脆皮炸雞", "country": "🇰🇷 韓國", "countryId": "korea", "icon": "🍗", "img": "images/ui/foods/k_chicken.webp", "ingredients": ["雞槌", "脆漿", "蜂蜜蒜醬", "白芝麻"], "features": "金黃酥脆外皮裹上閃亮甜辣或蜂蜜醬汁。", "howMade": "將雞件炸到外脆內嫩，再均勻裹上香甜惹味醬汁同白芝麻。", "taste": "咬落去咔滋作響，外脆內多汁！", "cost": 3, "boost": 22, "mood": "+22 開心度"}, {"id": "pizza", "name": "意大利拿坡里薄餅", "country": "🇮🇹 意大利", "countryId": "italy", "icon": "🍕", "img": "images/ui/foods/pizza.webp", "ingredients": ["麵糰", "番茄醬", "水牛芝士", "羅勒葉"], "features": "圓形金黃餅底、芝士熱熔拉絲，紅白綠配搭鮮明。", "howMade": "將麵糰拉成薄餅底，搽上番茄醬、鋪水牛芝士同羅勒葉高溫烤焗。", "taste": "餅邊香脆鬆軟、芝士熱熔拉絲，香氣撲鼻！", "cost": 3, "boost": 22, "mood": "+22 開心度"}, {"id": "gelato", "name": "意式三色雪糕", "country": "🇮🇹 意大利", "countryId": "italy", "icon": "🍦", "img": "images/ui/foods/gelato.webp", "ingredients": ["鮮奶", "士多啤梨", "朱古力", "開心果", "脆筒"], "features": "三球粉彩雪糕疊喺香脆威化筒上，綿密冰涼。", "howMade": "用新鮮牛奶同天然水果慢速攪拌冷凍成低脂綿密雪糕。", "taste": "口感順滑香濃、入口即溶，夏日必備！", "cost": 2, "boost": 20, "mood": "+20 開心度"}, {"id": "croissant", "name": "法式香脆牛角包", "country": "🇫🇷 法國", "countryId": "france", "icon": "🥐", "img": "images/ui/foods/croissant.webp", "ingredients": ["高筋麵粉", "牛油", "鮮奶", "酵母", "砂糖"], "features": "彎月牛角形狀；金黃油亮多層外皮；散發濃郁牛油香氣。", "howMade": "將麵糰同香濃牛油反覆摺疊成好多層薄片，捲成彎月形焗到金黃脹卜卜。", "taste": "外皮酥脆鬆化，咬落去有濃濃牛油奶香，入面一層層鬆軟好味！", "cost": 2, "boost": 18, "mood": "+18 開心度"}, {"id": "macaron", "name": "法式彩色馬卡龍", "country": "🇫🇷 法國", "countryId": "france", "icon": "🧁", "img": "images/ui/foods/macaron.webp", "ingredients": ["杏仁粉", "蛋白", "糖霜", "忌廉夾心"], "features": "粉紅、薄荷綠、鵝黃色圓圓小巧，邊緣有精緻蕾絲裙邊。", "howMade": "用杏仁粉同蛋白霜烘烤出光滑圓殼，中間夾入香甜忌廉醬。", "taste": "外殼輕脆、內裡軟糯香甜，精緻如珠寶！", "cost": 2, "boost": 20, "mood": "+20 開心度"}, {"id": "fish_chips", "name": "英式炸魚薯條", "country": "🇬🇧 英國", "countryId": "uk", "icon": "🍟", "img": "images/ui/foods/fish_chips.webp", "ingredients": ["白魚柳", "脆漿", "厚切薯條", "檸檬", "青豆"], "features": "金黃長條炸魚柳配厚切薯條，擠上檸檬清香不膩。", "howMade": "將新鮮白魚柳沾脆漿炸到金黃香脆，配搭厚切炸薯條。", "taste": "外層金黃香脆，入面魚肉嫩滑鮮甜，薯條外脆內軟！", "cost": 3, "boost": 20, "mood": "+20 開心度"}, {"id": "scone", "name": "英式士多啤梨鬆餅", "country": "🇬🇧 英國", "countryId": "uk", "icon": "🥯", "img": "images/ui/foods/scone.webp", "ingredients": ["麵粉", "牛油", "士多啤梨果醬", "忌廉"], "features": "外層金黃鬆軟，中間夾住滿滿忌廉同士多啤梨果醬。", "howMade": "將牛油搓入麵粉焗至微裂金黃，切開塗上濃厚忌廉同果醬。", "taste": "奶香鬆軟，配酸甜果醬係經典英式下午茶！", "cost": 2, "boost": 18, "mood": "+18 開心度"}, {"id": "taco", "name": "墨西哥玉米夾餅", "country": "🇲🇽 墨西哥", "countryId": "mexico", "icon": "🌮", "img": "images/ui/foods/taco.webp", "ingredients": ["粟米餅皮", "香烤肉碎", "生菜", "番茄", "青檸"], "features": "U 形香脆餅皮塞滿七彩蔬果肉餡，好有視覺衝擊。", "howMade": "用粟米粉烤成餅皮，夾入香烤肉碎、番茄粒、爽脆生菜同牛油果醬。", "taste": "餅皮帶粟米香，餡料豐富多汁、酸香清爽！", "cost": 3, "boost": 22, "mood": "+22 開心度"}, {"id": "churros", "name": "墨西哥朱古力油條", "country": "🇲🇽 墨西哥", "countryId": "mexico", "icon": "🥨", "img": "images/ui/foods/churros.webp", "ingredients": ["麵糊", "肉桂糖", "香濃朱古力醬"], "features": "星形長條金黃酥脆，沾住熱溶朱古力醬食最過癮。", "howMade": "將麵糊擠成星形長條炸至金黃，撒上肉桂糖配朱古力醬。", "taste": "外脆內軟、香甜溫暖，充滿肉桂同朱古力香！", "cost": 2, "boost": 20, "mood": "+20 開心度"}, {"id": "pavlova", "name": "澳洲水果蛋白脆餅", "country": "🇦🇺 澳洲", "countryId": "australia", "icon": "🍰", "img": "images/ui/foods/pavlova.webp", "ingredients": ["蛋白", "砂糖", "忌廉", "士多啤梨", "奇異果"], "features": "潔白如雲朵嘅脆餅頂部鋪滿士多啤梨、奇異果同熱情果。", "howMade": "將蛋白同砂糖打發低溫慢焗，再擠上忌廉鋪滿新鮮生果。", "taste": "外殼輕盈香脆、入面如棉花糖般軟滑清新！", "cost": 3, "boost": 25, "mood": "+25 開心度"}, {"id": "lamington", "name": "澳洲椰絲朱古力蛋糕", "country": "🇦🇺 澳洲", "countryId": "australia", "icon": "🍫", "img": "images/ui/foods/lamington.webp", "ingredients": ["海綿蛋糕", "朱古力醬", "白椰絲"], "features": "方方正正似小禮盒，外層沾滿朱古力同雪白椰絲。", "howMade": "將鬆軟海綿蛋糕切方塊，沾上朱古力醬再滾滿雪白椰絲。", "taste": "蛋糕鬆軟香甜，夾雜濃郁朱古力同淡淡椰絲香！", "cost": 2, "boost": 22, "mood": "+22 開心度"}];
 
-    const PET_HATS = [
-      { id: 'none', name: '原裝造型', icon: '✨', slot: 'hat', starter: true },
-      { id: 'crown', name: '黃金小皇冠', icon: '👑', slot: 'hat' },
-      { id: 'wizard', name: '尋寶魔法帽', icon: '🎩', slot: 'hat' },
-      { id: 'bow', name: '粉紅蝴蝶結', icon: '🎀', slot: 'hat' },
-      { id: 'glasses', name: '酷炫太陽眼鏡', icon: '🕶️', slot: 'hat' },
-      { id: 'grad', name: '小小博士帽', icon: '🎓', slot: 'hat' }
-    ];
+    const PET_HATS = [{"id": "none", "name": "原裝造型", "icon": "✨", "img": "", "slot": "hat", "starter": true}, {"id": "captain_hat", "name": "尋寶船長帽", "icon": "⚓", "img": "images/ui/clothes/captain_hat.webp", "slot": "hat", "starter": true}, {"id": "detective_hat", "name": "神探格紋帽", "icon": "🕵️", "img": "images/ui/clothes/detective_hat.webp", "slot": "hat", "starter": true}, {"id": "rainbow_headphones", "name": "彩虹音樂耳機", "icon": "🎧", "img": "images/ui/clothes/rainbow_headphones.webp", "slot": "hat", "starter": true}, {"id": "turtle_headband", "name": "小海龜頭箍", "icon": "🐢", "img": "images/ui/clothes/turtle_headband.webp", "slot": "hat"}, {"id": "flower_crown", "name": "雛菊小花環", "icon": "🌼", "img": "images/ui/clothes/flower_crown.webp", "slot": "hat"}, {"id": "straw_hat", "name": "藍絲帶草帽", "icon": "👒", "img": "images/ui/clothes/straw_hat.webp", "slot": "hat"}, {"id": "chef_hat", "name": "小小廚師帽", "icon": "👨‍🍳", "img": "images/ui/clothes/chef_hat.webp", "slot": "hat"}, {"id": "star_clips", "name": "閃亮星星髮夾", "icon": "⭐", "img": "images/ui/clothes/star_clips.webp", "slot": "hat"}, {"id": "beret_hat", "name": "燈塔貝雷帽", "icon": "🎨", "img": "images/ui/clothes/beret_hat.webp", "slot": "hat"}];
 
-    const PET_CLOTHES = [
-      { id: 'default', name: '原裝斗篷', icon: '🧥', slot: 'clothes', starter: true },
-      { id: 'scarf', name: '暖笠笠紅頸巾', icon: '🧣', slot: 'clothes' },
-      { id: 'vest', name: '尋寶探險背心', icon: '🦺', slot: 'clothes' },
-      { id: 'kimono', name: '節日小禮服', icon: '👘', slot: 'clothes' },
-      { id: 'hero', name: '尋寶超人披風', icon: '🦸', slot: 'clothes' },
-      { id: 'shirt', name: '海島夏威夷恤', icon: '👕', slot: 'clothes' }
-    ];
+    const PET_FACES = [{"id": "none", "name": "無臉飾", "icon": "✨", "img": "", "slot": "face", "starter": true}, {"id": "round_glasses", "name": "小博士圓框眼鏡", "icon": "👓", "img": "images/ui/clothes/round_glasses.webp", "slot": "face", "starter": true}];
+
+    const PET_CLOTHES = [{"id": "default", "name": "原裝造型", "icon": "✨", "img": "", "slot": "clothes", "starter": true}, {"id": "sailor", "name": "海島水手服", "icon": "⚓", "img": "images/ui/clothes/sailor.webp", "slot": "clothes", "starter": true}, {"id": "trench", "name": "神探格紋風衣", "icon": "🧥", "img": "images/ui/clothes/trench.webp", "slot": "clothes", "starter": true}, {"id": "frog_raincoat", "name": "青蛙黃色雨衣", "icon": "🐸", "img": "images/ui/clothes/frog_raincoat.webp", "slot": "clothes", "starter": true}, {"id": "argyle_sweater", "name": "暖笠笠菱格毛衣", "icon": "🧶", "img": "images/ui/clothes/argyle_sweater.webp", "slot": "clothes"}, {"id": "astronaut", "name": "太空探險衣", "icon": "🚀", "img": "images/ui/clothes/astronaut.webp", "slot": "clothes"}, {"id": "chef_coat", "name": "小廚師白袍", "icon": "👨‍🍳", "img": "images/ui/clothes/chef_coat.webp", "slot": "clothes"}, {"id": "tang_suit", "name": "喜慶中式唐裝", "icon": "🏮", "img": "images/ui/clothes/tang_suit.webp", "slot": "clothes"}, {"id": "school_uniform", "name": "醒目校服恤衫", "icon": "👔", "img": "images/ui/clothes/school_uniform.webp", "slot": "clothes"}, {"id": "wetsuit", "name": "海洋潛水衣", "icon": "🤿", "img": "images/ui/clothes/wetsuit.webp", "slot": "clothes"}, {"id": "denim_vest", "name": "音樂牛仔背心", "icon": "🎸", "img": "images/ui/clothes/denim_vest.webp", "slot": "clothes"}];
+
+    const PET_PROPS = [{"id": "none", "name": "無配件", "icon": "✨", "img": "", "slot": "prop", "starter": true}, {"id": "island_flag", "name": "尋寶島小紅旗", "icon": "🚩", "img": "images/ui/clothes/island_flag.webp", "slot": "prop", "starter": true}, {"id": "magnifier", "name": "探險放大鏡", "icon": "🔍", "img": "images/ui/clothes/magnifier.webp", "slot": "prop", "starter": true}, {"id": "lantern", "name": "喜慶紅燈籠", "icon": "🏮", "img": "images/ui/clothes/lantern.webp", "slot": "prop"}, {"id": "pinwheel", "name": "七彩小風車", "icon": "🎡", "img": "images/ui/clothes/pinwheel.webp", "slot": "prop"}, {"id": "magic_book", "name": "星星魔法書", "icon": "📖", "img": "images/ui/clothes/magic_book.webp", "slot": "prop"}];
 
     const ENCYCLOPEDIA_TOPICS = [
       {
@@ -1101,7 +1005,16 @@
       fluencyMood: '',
       // World Map selected country & World Food encyclopedia selected food
       selectedCountryId: 'japan',
-      selectedFoodId: 'sushi'
+      selectedFoodId: 'sushi',
+      // Pet Room & Dress-up state
+      petTab: 'interact',
+      petWardrobeFilter: 'all',
+      petSpeech: '呢個新造型好好睇！',
+      petSkyFx: null,
+      petSkyFxTimer: null,
+      kitchenPot: [],
+      kitchenPotFoodId: 'sushi',
+      petEditingName: false
     };
 
     let state = loadState();
@@ -1500,19 +1413,63 @@
       if (rt.fluencyOn) stopFluency();
     }
 
-    function unlockTreasureGift(stu) {
+    function ensurePetWardrobe(stu) {
+      if (!stu) return stu;
       if (!stu.foodBag) stu.foodBag = {};
+      if (!stu.cookedFoods) stu.cookedFoods = {};
+      if (typeof stu.petFullness !== 'number') stu.petFullness = 88;
+      if (typeof stu.petHappiness !== 'number') stu.petHappiness = 92;
       if (!stu.unlockedHats) stu.unlockedHats = ['none'];
+      if (!stu.unlockedFaces) stu.unlockedFaces = ['none'];
       if (!stu.unlockedClothes) stu.unlockedClothes = ['default'];
+      if (!stu.unlockedProps) stu.unlockedProps = ['none'];
+
+      // Ensure all starter items are unlocked so every student can try dressing up right away
+      PET_HATS.filter(x => x.starter).forEach(x => { if (!stu.unlockedHats.includes(x.id)) stu.unlockedHats.push(x.id); });
+      PET_FACES.filter(x => x.starter).forEach(x => { if (!stu.unlockedFaces.includes(x.id)) stu.unlockedFaces.push(x.id); });
+      PET_CLOTHES.filter(x => x.starter).forEach(x => { if (!stu.unlockedClothes.includes(x.id)) stu.unlockedClothes.push(x.id); });
+      PET_PROPS.filter(x => x.starter).forEach(x => { if (!stu.unlockedProps.includes(x.id)) stu.unlockedProps.push(x.id); });
+
+      // In Trial Mode, unlock extra items so Ms. Chung can preview more outfits immediately
+      if (state && state.isTrialMode) {
+        ['turtle_headband', 'flower_crown', 'chef_hat'].forEach(id => { if (!stu.unlockedHats.includes(id)) stu.unlockedHats.push(id); });
+        ['argyle_sweater', 'chef_coat', 'tang_suit'].forEach(id => { if (!stu.unlockedClothes.includes(id)) stu.unlockedClothes.push(id); });
+        ['pinwheel', 'magic_book'].forEach(id => { if (!stu.unlockedProps.includes(id)) stu.unlockedProps.push(id); });
+      }
+
+      // Normalize legacy or missing equipped IDs
+      if (!PET_SPECIES.some(p => p.id === stu.petSpecies)) stu.petSpecies = 'cat';
+      if (!PET_HATS.some(h => h.id === stu.petHat)) stu.petHat = 'captain_hat';
+      if (!PET_FACES.some(f => f.id === stu.petFace)) stu.petFace = 'none';
+      if (!PET_CLOTHES.some(c => c.id === stu.petClothes)) stu.petClothes = 'sailor';
+      if (!PET_PROPS.some(p => p.id === stu.petProp)) stu.petProp = 'none';
+      return stu;
+    }
+
+    function getAllCollectibleWearables() {
+      return [
+        ...PET_HATS.filter(x => x.id !== 'none').map(x => ({ ...x, slotLabel: '帽飾' })),
+        ...PET_FACES.filter(x => x.id !== 'none').map(x => ({ ...x, slotLabel: '臉飾' })),
+        ...PET_CLOTHES.filter(x => x.id !== 'default').map(x => ({ ...x, slotLabel: '服飾' })),
+        ...PET_PROPS.filter(x => x.id !== 'none').map(x => ({ ...x, slotLabel: '配件' }))
+      ];
+    }
+
+    function isWearableUnlocked(stu, item) {
+      ensurePetWardrobe(stu);
+      if (item.slot === 'hat') return stu.unlockedHats.includes(item.id);
+      if (item.slot === 'face') return stu.unlockedFaces.includes(item.id);
+      if (item.slot === 'clothes') return stu.unlockedClothes.includes(item.id);
+      if (item.slot === 'prop') return stu.unlockedProps.includes(item.id);
+      return false;
+    }
+
+    function unlockTreasureGift(stu) {
+      ensurePetWardrobe(stu);
       if (typeof stu.giftTurn !== 'number') stu.giftTurn = 0;
       if (typeof stu.giftsTotal !== 'number') stu.giftsTotal = 0;
 
-      const lockedClothes = PET_CLOTHES.filter(c => !stu.unlockedClothes.includes(c.id));
-      const lockedHats = PET_HATS.filter(h => !stu.unlockedHats.includes(h.id));
-      const lockedWearables = [
-        ...lockedClothes.map(c => ({ ...c, kind: 'clothes' })),
-        ...lockedHats.map(h => ({ ...h, kind: 'hat' }))
-      ];
+      const lockedWearables = getAllCollectibleWearables().filter(item => !isWearableUnlocked(stu, item));
 
       // Alternate between unlocking a World Food item (even turns) and a wearable (odd turns)
       const giveWearable = (stu.giftTurn % 2 === 1) && lockedWearables.length > 0;
@@ -1522,27 +1479,27 @@
 
       if (giveWearable) {
         const pick = lockedWearables[0];
-        if (pick.kind === 'clothes') {
-          stu.unlockedClothes.push(pick.id);
-          return {
-            kind: 'clothes',
-            icon: pick.icon,
-            name: pick.name,
-            badge: '👕 新衣服解鎖！',
-            badgeCls: 'bg-[#ECEEFF] text-[#3B4685] border border-[#AEB7E6]',
-            desc: `你為動物夥伴解鎖咗一件新衫「${pick.name}」！快啲去動物衣櫃幫佢換上身啦～`
-          };
-        } else {
-          stu.unlockedHats.push(pick.id);
-          return {
-            kind: 'hat',
-            icon: pick.icon,
-            name: pick.name,
-            badge: '🎩 新帽飾解鎖！',
-            badgeCls: 'bg-[#FFF0D1] text-[#7A4B08] border border-[#E3B862]',
-            desc: `你解鎖咗全新可愛頭飾「${pick.name}」！去動物房間即刻幫佢戴上試下啦～`
-          };
-        }
+        if (pick.slot === 'clothes') stu.unlockedClothes.push(pick.id);
+        else if (pick.slot === 'hat') stu.unlockedHats.push(pick.id);
+        else if (pick.slot === 'face') stu.unlockedFaces.push(pick.id);
+        else if (pick.slot === 'prop') stu.unlockedProps.push(pick.id);
+
+        const badgeMap = {
+          clothes: { text: '👕 新衣服解鎖！', cls: 'bg-[#ECEEFF] text-[#3B4685] border border-[#AEB7E6]' },
+          hat: { text: '🎩 新帽飾解鎖！', cls: 'bg-[#FFF0D1] text-[#7A4B08] border border-[#E3B862]' },
+          face: { text: '👓 新臉飾解鎖！', cls: 'bg-[#EAF6FF] text-[#1D5482] border border-[#9CC7E8]' },
+          prop: { text: '🎒 新配件解鎖！', cls: 'bg-[#F3EAFF] text-[#5B2E8A] border border-[#C6A7EA]' }
+        };
+        const bm = badgeMap[pick.slot] || badgeMap.hat;
+        return {
+          kind: pick.slot,
+          icon: pick.icon,
+          img: pick.img,
+          name: pick.name,
+          badge: bm.text,
+          badgeCls: bm.cls,
+          desc: `你為動物夥伴解鎖咗全新${pick.slotLabel}「${pick.name}」！快啲去動物衣櫃即刻幫佢戴上試下啦～`
+        };
       } else {
         const food = WORLD_FOODS[foodIdx];
         stu.foodBag[food.id] = (stu.foodBag[food.id] || 0) + 1;
@@ -1550,11 +1507,12 @@
         return {
           kind: 'food',
           icon: food.icon,
+          img: food.img,
           name: `${food.country} ${food.name}`,
           foodObj: food,
           badge: `🌍 世界美食解鎖！+1 份`,
           badgeCls: 'bg-[#E2F6EB] text-[#1D5E3B] border border-[#7CC49E]',
-          desc: `你獲得一份免費世界美食「${food.name}」（已放入世界美食袋），可以免費餵俾動物增加開心度！`
+          desc: `你獲得一份免費世界美食「${food.name}」（已放入美食廚房），可以免費炮製餵俾動物增加飽足度同開心度！`
         };
       }
     }
@@ -1562,9 +1520,14 @@
     function openGiftModal(gift, modName, stars) {
       const modal = document.getElementById('giftModal');
       if (!modal) return;
-      document.getElementById('giftModalIcon').textContent = gift.icon;
+      const iconBox = document.getElementById('giftModalIcon');
+      if (gift.img) {
+        iconBox.innerHTML = `<img src="${gift.img}" alt="${escapeHtml(gift.name)}" class="w-20 h-20 object-contain drop-shadow-sm" />`;
+      } else {
+        iconBox.textContent = gift.icon;
+      }
       const badge = document.getElementById('giftModalBadge');
-      badge.textContent = `${gift.badge} · 同時獲 +${stars}⭐`;
+      badge.textContent = stars > 0 ? `${gift.badge} · 同時獲 +${stars}⭐` : gift.badge;
       badge.className = `px-3 py-1 rounded-full text-xs font-extrabold ${gift.badgeCls}`;
       document.getElementById('giftModalTitle').textContent = `解鎖小禮物：${gift.name}`;
       document.getElementById('giftModalDesc').textContent = `完成「${modName}」獎勵！${gift.desc}`;
@@ -1654,28 +1617,29 @@
       }
     }
 
-    function petAvatarHtml(stu, sizeClass = 'w-24 h-24') {
+    function petAvatarHtml(stu, sizeClass = 'w-24 h-24', opts = {}) {
+      ensurePetWardrobe(stu);
       const sp = PET_SPECIES.find(p => p.id === stu.petSpecies) || PET_SPECIES[0];
+      const fit = sp.fit || { hatTop: -8, hatW: 52, eyeTop: 26, eyeW: 42, bodyTop: 55, bodyW: 52 };
       const hatObj = PET_HATS.find(h => h.id === stu.petHat);
+      const faceObj = PET_FACES.find(f => f.id === stu.petFace);
       const clothesObj = PET_CLOTHES.find(c => c.id === stu.petClothes);
-      const hatBadge = (hatObj && hatObj.id !== 'none')
-        ? `<span class="absolute -top-2 right-1 text-2xl drop-shadow" title="${hatObj.name}" aria-hidden="true">${hatObj.icon}</span>` : '';
-      const clothesBadge = (clothesObj && clothesObj.id !== 'default')
-        ? `<span class="absolute -bottom-1.5 -right-1.5 w-8 h-8 rounded-full bg-[#FFF7DF] border-2 border-[#E0B54B] shadow flex items-center justify-center text-lg" title="穿著：${clothesObj.name}" aria-hidden="true">${clothesObj.icon}</span>` : '';
-      if (sp.hasArt) {
-        return `
-          <div class="relative ${sizeClass} rounded-2xl bg-white p-1.5 shadow-sm border border-[#EDE3CE] flex items-center justify-center shrink-0">
-            <img src="${IMG_HK_PANDA}" alt="${sp.name}" class="w-full h-full object-contain rounded-xl" />
-            ${hatBadge}
-            ${clothesBadge}
-          </div>
-        `;
+      const propObj = PET_PROPS.find(p => p.id === stu.petProp);
+
+      const layers = `
+        <img src="${sp.img}" alt="${escapeHtml(sp.name)}" class="w-full h-full object-contain select-none pointer-events-none relative z-[1] drop-shadow-[0_6px_10px_rgba(65,50,30,0.16)]" />
+        ${clothesObj && clothesObj.img ? `<img src="${clothesObj.img}" alt="${escapeHtml(clothesObj.name)}" title="穿著：${escapeHtml(clothesObj.name)}" class="absolute left-1/2 -translate-x-1/2 object-contain select-none pointer-events-none z-[2] drop-shadow-[0_3px_5px_rgba(40,30,15,0.18)]" style="top:${fit.bodyTop}%;width:${fit.bodyW}%;" />` : ''}
+        ${faceObj && faceObj.img ? `<img src="${faceObj.img}" alt="${escapeHtml(faceObj.name)}" title="臉飾：${escapeHtml(faceObj.name)}" class="absolute left-1/2 -translate-x-1/2 object-contain select-none pointer-events-none z-[3] drop-shadow-[0_2px_4px_rgba(40,30,15,0.2)]" style="top:${fit.eyeTop}%;width:${fit.eyeW}%;" />` : ''}
+        ${hatObj && hatObj.img ? `<img src="${hatObj.img}" alt="${escapeHtml(hatObj.name)}" title="帽飾：${escapeHtml(hatObj.name)}" class="absolute left-1/2 -translate-x-1/2 object-contain select-none pointer-events-none z-[4] drop-shadow-[0_3px_6px_rgba(40,30,15,0.2)]" style="top:${fit.hatTop}%;width:${fit.hatW}%;" />` : ''}
+        ${propObj && propObj.img ? `<img src="${propObj.img}" alt="${escapeHtml(propObj.name)}" title="配件：${escapeHtml(propObj.name)}" class="absolute object-contain select-none pointer-events-none z-[5] drop-shadow-[0_3px_6px_rgba(40,30,15,0.22)]" style="right:-4%;bottom:4%;width:34%;" />` : ''}
+      `;
+
+      if (opts.frameless) {
+        return `<div class="relative ${sizeClass} flex items-center justify-center shrink-0">${layers}</div>`;
       }
       return `
-        <div class="relative ${sizeClass} rounded-2xl bg-white p-1.5 shadow-sm border border-[#EDE3CE] flex items-center justify-center shrink-0 text-5xl">
-          <span>${sp.emoji}</span>
-          ${hatBadge}
-          ${clothesBadge}
+        <div class="relative ${sizeClass} rounded-2xl bg-white p-2 shadow-sm border border-[#EDE3CE] flex items-center justify-center shrink-0">
+          <div class="relative w-full h-full flex items-center justify-center">${layers}</div>
         </div>
       `;
     }
@@ -1700,9 +1664,16 @@
       if (headerEl) headerEl.classList.toggle('hidden', isLoginGate);
 
       const stu = curStu();
-      document.getElementById('headerTherapistImg').src = IMG_MS_CHUNG;
+      ensurePetWardrobe(stu);
+      const brandImg = document.getElementById('headerTherapistImg');
+      if (brandImg) brandImg.src = 'images/ui/logo.webp';
       const sp = PET_SPECIES.find(p => p.id === stu.petSpecies) || PET_SPECIES[0];
-      document.getElementById('headerPetIcon').textContent = state.isTrialMode && !isAdminView ? '🧪' : sp.emoji;
+      const petIconEl = document.getElementById('headerPetIcon');
+      if (petIconEl) {
+        petIconEl.innerHTML = (state.isTrialMode && !isAdminView)
+          ? '🧪'
+          : `<img src="${sp.img}" alt="${escapeHtml(sp.name)}" class="w-full h-full object-contain" />`;
+      }
 
       const stuLabel = document.getElementById('headerStudentLabel');
       const logoutBtn = document.getElementById('logoutBtn');
@@ -1721,7 +1692,7 @@
 
       document.getElementById('headerStars').textContent = stu.stars;
       const foodCount = Object.values(stu.foodBag || {}).reduce((a, b) => a + b, 0);
-      const wearCount = Math.max(0, (stu.unlockedHats?.length || 1) - 1) + Math.max(0, (stu.unlockedClothes?.length || 1) - 1);
+      const wearCount = getAllCollectibleWearables().filter(item => isWearableUnlocked(stu, item)).length;
       const giftEl = document.getElementById('headerGifts');
       if (giftEl) giftEl.textContent = foodCount + wearCount;
       document.getElementById('headerWeekCount').textContent = stu.weeklySessions;
@@ -1822,7 +1793,7 @@
                     <img src="${IMG_MS_CHUNG}" alt="鍾姑娘" class="w-full h-full object-cover rounded-xl" />
                   </div>
                   <div class="w-20 h-20 rounded-2xl bg-white p-1.5 shadow-md border-2 border-[#E8D5AE] flex items-center justify-center">
-                    <img src="${IMG_HK_PANDA}" alt="動物夥伴" class="w-full h-full object-contain rounded-xl" />
+                    <img src="images/ui/logo.webp" alt="言語尋寶島" class="w-full h-full object-contain rounded-xl" />
                   </div>
                 </div>
                 <div class="space-y-1">
@@ -2252,7 +2223,9 @@
                 <button type="button" data-open-task="${m.id}" class="magic-card ${m.cardClass} p-5 flex flex-col justify-between gap-4 cursor-pointer">
                   <div class="space-y-3">
                     <div class="flex items-start justify-between gap-2">
-                      <span class="w-12 h-12 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center text-2xl">${m.icon}</span>
+                      <span class="w-16 h-16 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center p-1 overflow-hidden shrink-0">
+                        ${m.img ? `<img src="${m.img}" alt="${escapeHtml(m.name)}" class="w-full h-full object-contain" />` : `<span class="text-2xl">${m.icon}</span>`}
+                      </span>
                       <span class="px-3 py-1 rounded-full bg-white/75 text-xs font-bold text-[#5A4837]">${m.badge}</span>
                     </div>
                     <div>
@@ -2274,7 +2247,9 @@
               <button type="button" data-go-view="map" class="magic-card card-teal p-5 flex flex-col justify-between gap-4 cursor-pointer">
                 <div class="space-y-3">
                   <div class="flex items-start justify-between gap-2">
-                    <span class="w-12 h-12 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center text-2xl">🌍</span>
+                    <span class="w-16 h-16 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center p-1 overflow-hidden shrink-0">
+                      <img src="images/ui/tasks/world.webp" alt="環遊世界地圖" class="w-full h-full object-contain" />
+                    </span>
                     <span class="px-3 py-1 rounded-full bg-white/75 text-xs font-bold text-[#2F646B]">已解鎖 ${unlockedCount}/${WORLD_COUNTRIES.length} 國</span>
                   </div>
                   <div>
@@ -2289,24 +2264,26 @@
               <button type="button" data-go-view="pet" class="magic-card card-pet p-5 flex flex-col justify-between gap-4 cursor-pointer">
                 <div class="space-y-3">
                   <div class="flex items-start justify-between gap-2">
-                    <div class="w-12 h-12 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center overflow-hidden p-0.5">
-                      ${sp.hasArt ? `<img src="${IMG_HK_PANDA}" alt="${sp.name}" class="w-full h-full object-contain" />` : `<span class="text-2xl">${sp.emoji}</span>`}
+                    <div class="w-16 h-16 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center overflow-hidden p-1 shrink-0">
+                      <img src="images/ui/tasks/buddy.webp" alt="我的動物夥伴" class="w-full h-full object-contain" />
                     </div>
-                    <span class="px-3 py-1 rounded-full bg-white/80 text-xs font-bold text-[#6E531A]">🍽️ 世界美食 & 動物頭像</span>
+                    <span class="px-3 py-1 rounded-full bg-white/80 text-xs font-bold text-[#6E531A]">🍽️ 換裝 & 美食廚房</span>
                   </div>
                   <div>
                     <h3 class="text-base sm:text-lg font-extrabold text-[#3F2E0E]">我的動物夥伴與世界美食</h3>
-                    <p class="text-xs sm:text-sm text-[#5C4924] mt-1 leading-relaxed">目前學生動物頭像：${sp.emoji} ${sp.name}。用各國美食餵動物（睇埋代表國家、製法同味道），仲可以換新衫！</p>
+                    <p class="text-xs sm:text-sm text-[#5C4924] mt-1 leading-relaxed">目前學生動物夥伴：${sp.emoji} ${sp.name}。幫佢戴帽戴眼鏡換新衫，仲可以喺美食廚房親手炮製各國美食！</p>
                   </div>
                 </div>
-                <div class="text-xs sm:text-sm font-extrabold text-[#3F2E0E] pt-1">打開世界美食袋與動物櫃 →</div>
+                <div class="text-xs sm:text-sm font-extrabold text-[#3F2E0E] pt-1">進入動物換裝與美食廚房 →</div>
               </button>
 
               <!-- 言語治療小百科 -->
               <button type="button" data-go-view="encyclopedia" class="magic-card card-periwinkle p-5 flex flex-col justify-between gap-4 cursor-pointer">
                 <div class="space-y-3">
                   <div class="flex items-start justify-between gap-2">
-                    <span class="w-12 h-12 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center text-2xl">📚</span>
+                    <span class="w-16 h-16 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center p-1 overflow-hidden shrink-0">
+                      <img src="images/ui/tasks/guides.webp" alt="言語治療小百科" class="w-full h-full object-contain" />
+                    </span>
                     <span class="px-3 py-1 rounded-full bg-white/75 text-xs font-bold text-[#3C4B80]">Tier 1 家長資訊</span>
                   </div>
                   <div>
@@ -2321,7 +2298,9 @@
               <button type="button" data-go-view="contact" class="magic-card card-rose p-5 flex flex-col justify-between gap-4 cursor-pointer">
                 <div class="space-y-3">
                   <div class="flex items-start justify-between gap-2">
-                    <span class="w-12 h-12 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center text-2xl">💬</span>
+                    <span class="w-16 h-16 rounded-2xl bg-white/95 shadow-sm border border-black/5 flex items-center justify-center p-1 overflow-hidden shrink-0">
+                      <img src="images/ui/tasks/messages.webp" alt="私密聯絡鍾姑娘" class="w-full h-full object-contain" />
+                    </span>
                     <span class="px-3 py-1 rounded-full bg-white/80 text-xs font-bold text-[#8A3B58]">一對一私密對話</span>
                   </div>
                   <div>
@@ -6965,278 +6944,786 @@
     }
 
     // =========================================================================
-    // VIEW 4: 我的動物頭像 & 世界美食圖鑑 (ANIMAL ICON + WORLD FOOD BAG + WARDROBE)
+    // VIEW 4: 我的魔法動物夥伴 (4-TAB STORYBOOK PET ROOM + TRUE WEARABLE DRESS-UP + KITCHEN)
     // =========================================================================
+    function petScenicBackdropSvg() {
+      return `
+        <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none select-none" aria-hidden="true">
+          <defs>
+            <linearGradient id="petSkyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#BCE3FA" />
+              <stop offset="55%" stop-color="#E6F5FD" />
+              <stop offset="100%" stop-color="#FFF7E2" />
+            </linearGradient>
+            <linearGradient id="petSeaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8BD0EA" />
+              <stop offset="100%" stop-color="#5EB3D4" />
+            </linearGradient>
+            <linearGradient id="petHillL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#B9DE99" />
+              <stop offset="100%" stop-color="#87BC72" />
+            </linearGradient>
+            <linearGradient id="petHillR" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#CDE4A8" />
+              <stop offset="100%" stop-color="#9AC67B" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="420" fill="url(#petSkyGrad)" />
+          <!-- Warm sun -->
+          <circle cx="495" cy="72" r="36" fill="#FFE694" opacity="0.88" />
+          <circle cx="495" cy="72" r="50" fill="#FFF3C4" opacity="0.35" />
+          <!-- Fluffy clouds -->
+          <g fill="#FFFFFF" opacity="0.88">
+            <ellipse cx="115" cy="72" rx="46" ry="20" />
+            <ellipse cx="145" cy="66" rx="34" ry="18" />
+            <ellipse cx="90" cy="76" rx="28" ry="14" />
+            <ellipse cx="345" cy="56" rx="40" ry="16" />
+            <ellipse cx="372" cy="52" rx="28" ry="14" />
+          </g>
+          <!-- Distant island hills -->
+          <path d="M0 248 Q125 178 260 232 T600 220 L600 310 L0 310 Z" fill="#A6CFA2" opacity="0.65" />
+          <!-- Ocean bay -->
+          <rect x="0" y="255" width="600" height="165" fill="url(#petSeaGrad)" />
+          <g stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.45">
+            <line x1="70" y1="286" x2="128" y2="286" />
+            <line x1="420" y1="296" x2="490" y2="296" />
+            <line x1="470" y1="322" x2="535" y2="322" />
+          </g>
+          <!-- Foreground lush island meadow -->
+          <path d="M0 302 Q165 268 320 318 T600 308 L600 420 L0 420 Z" fill="url(#petHillL)" />
+          <path d="M0 345 Q280 316 600 356 L600 420 L0 420 Z" fill="url(#petHillR)" />
+          <!-- Little flowers & sparkle -->
+          <g opacity="0.9">
+            <circle cx="72" cy="368" r="5" fill="#FFF2A6" />
+            <circle cx="96" cy="382" r="4" fill="#FFD1DC" />
+            <circle cx="510" cy="374" r="5" fill="#FFF2A6" />
+            <circle cx="534" cy="388" r="4.5" fill="#FFD1DC" />
+            <circle cx="485" cy="390" r="3.5" fill="#FFFFFF" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderPetSkyFxOverlay() {
+      if (rt.petSkyFx === 'stars') {
+        const items = [
+          { l: 8, d: 0, s: 24, ch: '⭐' }, { l: 20, d: 0.3, s: 20, ch: '✨' },
+          { l: 34, d: 0.15, s: 26, ch: '🌟' }, { l: 48, d: 0.45, s: 22, ch: '⭐' },
+          { l: 62, d: 0.1, s: 26, ch: '✨' }, { l: 76, d: 0.35, s: 24, ch: '🌟' },
+          { l: 88, d: 0.2, s: 20, ch: '⭐' }, { l: 27, d: 0.6, s: 18, ch: '🌈' },
+          { l: 70, d: 0.55, s: 22, ch: '💫' }
+        ];
+        return `<div class="absolute inset-0 pointer-events-none overflow-hidden z-[20]">${items.map(it =>
+          `<span class="sky-star" style="left:${it.l}%;animation-delay:${it.d}s;font-size:${it.s}px;">${it.ch}</span>`
+        ).join('')}</div>`;
+      }
+      if (rt.petSkyFx === 'bubbles') {
+        const items = [
+          { l: 12, d: 0, w: 28 }, { l: 26, d: 0.35, w: 20 }, { l: 40, d: 0.15, w: 34 },
+          { l: 56, d: 0.5, w: 24 }, { l: 70, d: 0.2, w: 30 }, { l: 84, d: 0.4, w: 22 },
+          { l: 18, d: 0.7, w: 18 }, { l: 64, d: 0.65, w: 26 }
+        ];
+        return `<div class="absolute inset-0 pointer-events-none overflow-hidden z-[20]">${items.map(it =>
+          `<span class="sky-bubble" style="left:${it.l}%;width:${it.w}px;height:${it.w}px;animation-delay:${it.d}s;"></span>`
+        ).join('')}</div>`;
+      }
+      return '';
+    }
+
     function renderPetView() {
       const stu = curStu();
+      ensurePetWardrobe(stu);
       const sp = PET_SPECIES.find(p => p.id === stu.petSpecies) || PET_SPECIES[0];
       const foodBag = stu.foodBag || {};
-      const unlockedClothes = stu.unlockedClothes || ['default'];
-      const unlockedHats = stu.unlockedHats || ['none'];
-      const totalFoodQty = Object.values(foodBag).reduce((a, b) => a + b, 0);
-      const curClothesObj = PET_CLOTHES.find(c => c.id === stu.petClothes) || PET_CLOTHES[0];
-      const curHatObj = PET_HATS.find(h => h.id === stu.petHat) || PET_HATS[0];
+      const cookedFoods = stu.cookedFoods || {};
+      const allWearables = getAllCollectibleWearables();
+      const unlockedWearables = allWearables.filter(it => isWearableUnlocked(stu, it));
+      const unlockedCount = unlockedWearables.length;
+      const totalWearables = allWearables.length;
+      const collectPct = Math.round((unlockedCount / Math.max(1, totalWearables)) * 100);
+
+      const cookedDistinct = Object.keys(cookedFoods).filter(k => cookedFoods[k] > 0).length;
+      const fullness = Math.min(100, Math.max(0, stu.petFullness ?? 88));
+      const happiness = Math.min(100, Math.max(0, stu.petHappiness ?? 92));
+      const petLevel = Math.max(1, Math.floor((stu.totalSessions || 0) / 2) + 1);
+      const nextLvlNeed = 2 - ((stu.totalSessions || 0) % 2);
+      const lvlProgressPct = ((stu.totalSessions || 0) % 2) === 1 ? 55 : 20;
+
+      const curCountry = WORLD_COUNTRIES.find(c => c.id === rt.selectedCountryId) || WORLD_COUNTRIES[0];
       const selFood = WORLD_FOODS.find(f => f.id === rt.selectedFoodId) || WORLD_FOODS[0];
+      if (rt.kitchenPotFoodId !== selFood.id) {
+        rt.kitchenPotFoodId = selFood.id;
+        rt.kitchenPot = [];
+      }
       const selFoodQty = foodBag[selFood.id] || 0;
 
+      // Interactive prop counts derived from student logs + generous starter count
+      const logs = stu.logs || [];
+      const candyCount = 2 + logs.filter(l => (l.mod || '').includes('發音')).length;
+      const bookCount = 3 + logs.filter(l => (l.mod || '').includes('故事')).length;
+      const blockCount = 2 + logs.filter(l => (l.mod || '').includes('句')).length;
+      const totalPropsCount = candyCount + bookCount + blockCount;
+
+      const activeTab = rt.petTab || 'interact';
+      const wFilter = rt.petWardrobeFilter || 'all';
+      const filteredUnlocked = wFilter === 'all'
+        ? unlockedWearables
+        : unlockedWearables.filter(it => it.slot === wFilter);
+
+      const isEquipped = (item) => {
+        if (item.slot === 'hat') return stu.petHat === item.id;
+        if (item.slot === 'face') return stu.petFace === item.id;
+        if (item.slot === 'clothes') return stu.petClothes === item.id;
+        if (item.slot === 'prop') return stu.petProp === item.id;
+        return false;
+      };
+
+      const canOpenChest = stu.weeklySessions >= 3 || !!state.isTrialMode;
+
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 animate-in">
-          <!-- Animal Student Icon & Pet Showcase -->
-          <div class="sb-panel rounded-[28px] p-6 flex flex-col items-center text-center gap-4 h-fit">
-            <span class="px-3 py-1 rounded-full bg-[#FDE7A6] text-xs font-extrabold text-[#5C3D06]">🐾 學生動物頭像 · ${sp.emoji} ${sp.name}</span>
-            ${petAvatarHtml(stu, 'w-44 h-44')}
-            <div class="space-y-1">
-              <h2 class="text-xl font-extrabold">${sp.emoji} ${escapeHtml(stu.displayName)}</h2>
-              <p class="text-xs text-[#7D6C5A]">
-                穿著：<strong>${curClothesObj.icon} ${curClothesObj.name}</strong> · 頭飾：<strong>${curHatObj.icon} ${curHatObj.name}</strong>
-              </p>
-              <p class="text-xs text-[#7D6C5A]">語言能量星：⭐ <strong>${stu.stars}</strong> · 世界美食袋：🍽️ <strong>${totalFoodQty} 份</strong></p>
-            </div>
-            <div class="w-full space-y-1.5">
-              <div class="flex justify-between text-xs font-bold text-[#6E5D4C]">
-                <span>💖 動物開心度</span>
-                <span>${stu.petHappiness}%</span>
+        <div class="space-y-5 animate-in">
+          <!-- MAIN STORYBOOK PET ROOM CARD -->
+          <section class="sb-panel rounded-[28px] p-4 sm:p-6 space-y-5 border-2 border-[#DCE8F2] bg-gradient-to-b from-[#FBFDFF] to-[#FFFDF8]">
+            <!-- Top Header Row -->
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#38291A] flex items-center gap-2">
+                  <span>🐾</span>
+                  <span>我的魔法動物夥伴：${escapeHtml(sp.name)}</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-[#6E5D4C] font-bold">
+                  你目前擁有 <span class="text-[#C7850C] font-extrabold">⭐ ${stu.stars}</span> 顆語言能量星，完成練習收集道具與專屬服飾配件，陪伴「${escapeHtml(sp.name)}」一起成長！
+                </p>
               </div>
-              <div class="w-full h-3.5 rounded-full bg-[#F2E9D8] overflow-hidden border border-[#E2D4BA]">
-                <div class="h-full rounded-full bg-gradient-to-r from-[#F9B949] to-[#F07E56]" style="width:${stu.petHappiness}%"></div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="petGoTasks" class="pill-cream rounded-full px-4 py-2 text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5">
+                  <span>🎯</span> <span>前往任務地圖</span>
+                </button>
+                <button type="button" id="petBackHome" class="pill-cream rounded-full px-3.5 py-2 text-xs sm:text-sm font-bold cursor-pointer">
+                  ← 首頁
+                </button>
               </div>
             </div>
-            <div class="w-full flex flex-col gap-2">
-              <button type="button" id="petGoTasks" class="pill-gold w-full py-2.5 rounded-full text-xs font-extrabold cursor-pointer">🎯 完成任務解鎖各國美食與新衫</button>
-              <button type="button" id="petGoMap" class="pill-cream w-full py-2 rounded-full text-xs font-bold cursor-pointer">🌍 查看環遊世界地圖</button>
-              <button type="button" id="petBackHome" class="pill-cream w-full py-2 rounded-full text-xs font-bold cursor-pointer">← 返回首頁</button>
-            </div>
-          </div>
 
-          <!-- World Food Bag & Encyclopedia + Clothes & Hats + Animal Icon Picker -->
-          <div class="lg:col-span-2 space-y-5">
-            <!-- World Food Bag & Encyclopedia -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-base font-extrabold">🍽️ 我的世界美食袋 & 各國美食圖鑑</h3>
-                  <p class="text-xs text-[#7A6957]">點擊任何一款各國美食即可閱讀佢嘅「代表國家、點製造、味道」，仲可以免費餵俾動物！</p>
+            <!-- 2-Column Main Stage + 4-Tab Panel -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+              <!-- LEFT COLUMN: Speech Bubble + Big Wearable Stage + Stats + Weekly Chest -->
+              <div class="lg:col-span-5 space-y-3">
+                <!-- Speech Bubble -->
+                <div class="rounded-2xl bg-white border-2 border-[#DCE8F2] px-4 py-2.5 shadow-xs flex items-center justify-between gap-3">
+                  <p class="text-sm font-extrabold text-[#3A2B1D] leading-snug">${escapeHtml(rt.petSpeech || '呢個新造型好好睇！')}</p>
+                  <button type="button" id="speakPetSpeechBtn" class="w-9 h-9 rounded-full bg-[#EDF6FF] border border-[#BBD8F4] text-[#286BA8] flex items-center justify-center text-base shrink-0 cursor-pointer hover:bg-[#DCEEFF] transition" title="聽聽動物夥伴講嘢">
+                    🔊
+                  </button>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-[#E2F6EB] text-[#1D5E3B] text-xs font-extrabold">剩餘免費美食：${totalFoodQty} 份</span>
-              </div>
 
-              <!-- 8 World Foods Grid -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                ${WORLD_FOODS.map(f => {
-                  const qty = foodBag[f.id] || 0;
-                  const isSel = f.id === selFood.id;
-                  return `
-                    <button type="button" data-select-food="${f.id}" class="rounded-2xl p-3 flex flex-col items-center gap-1.5 cursor-pointer border-2 transition text-center ${isSel
-                      ? 'bg-[#FFF5D6] border-[#D99B20] shadow-md scale-[1.02]'
-                      : qty > 0
-                        ? 'bg-[#EEFAF3] border-[#7BC49B] shadow-xs hover:-translate-y-0.5'
-                        : 'bg-[#FFFDF8] border-[#E8DEC8] opacity-90 hover:border-[#DFB247]'}">
-                      <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white/90 border border-[#E6DAC4] text-[#5C4936]">${f.country}</span>
-                      <span class="text-3xl">${f.icon}</span>
-                      <span class="text-xs font-extrabold text-[#3A2B1D] leading-tight">${f.name}</span>
-                      ${qty > 0
-                        ? `<span class="px-2 py-0.5 rounded-full bg-[#2F9E64] text-white text-[11px] font-extrabold">🎁 有 ×${qty} 份</span>`
-                        : `<span class="text-[11px] text-[#8C7558] font-bold">做任務送 / ⭐${f.cost}</span>`}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
+                <!-- Big Scenic Storybook Stage with True Wearable Layers -->
+                <div class="relative rounded-[24px] overflow-hidden border-2 border-[#CFE1EE] shadow-md aspect-[4/3] flex items-end justify-center buddy-stage-bg">
+                  ${petScenicBackdropSvg()}
+                  ${renderPetSkyFxOverlay()}
+                  <div class="relative z-[10] mb-2 sm:mb-3 transition-transform duration-300 hover:scale-[1.03]">
+                    ${petAvatarHtml(stu, 'w-48 h-48 sm:w-56 sm:h-56', { frameless: true })}
+                  </div>
+                </div>
 
-              <!-- Selected World Food Full Description Card (食物名、代表國家、點製造、味道) -->
-              <div class="rounded-2xl bg-gradient-to-r from-[#FFFDF2] to-[#F3FAF7] border-2 border-[#E6CFA0] p-4 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#EFE2C2]">
-                  <div class="flex items-center gap-2.5">
-                    <span class="w-12 h-12 rounded-2xl bg-white border border-[#E5D4B0] flex items-center justify-center text-3xl shadow-xs">${selFood.icon}</span>
-                    <div>
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <h4 class="text-base font-extrabold text-[#3A2B1D]">${escapeHtml(selFood.name)}</h4>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFF2C6] border border-[#E3B248] text-xs font-extrabold text-[#6E4706]">代表國家：${selFood.country}</span>
-                      </div>
-                      <div class="text-xs text-[#7A6957]">餵動物開心度：${selFood.mood}</div>
+                <!-- Level & Accessories Progress -->
+                <div class="rounded-2xl bg-[#FFFDF8] border border-[#E8DEC8] p-3.5 space-y-2 shadow-xs">
+                  <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+                    <span class="text-[#7A4B08]">🐾 等級 Lv.${petLevel} · 還差 ${nextLvlNeed} 個任務升級</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#FFF3D4] text-[#8A5409] border border-[#E7C675]">👕 配件收集 ${unlockedCount}/${totalWearables}</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-[#EFE7D6] overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-[#F6B44B] via-[#EE7C87] to-[#74B6E8]" style="width:${Math.max(15, lvlProgressPct)}%"></div>
+                  </div>
+                </div>
+
+                <!-- Location / Cooked / Fullness Status Pills -->
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
+                  <button type="button" id="petGoMap" class="px-2.5 py-1 rounded-full bg-[#F2F7FC] border border-[#CFE1F0] text-[#355A7A] cursor-pointer hover:bg-[#E4F0FA]">
+                    📍 位置：${curCountry.flag} ${curCountry.name}站
+                  </button>
+                  <span class="px-2.5 py-1 rounded-full bg-[#FFF5DC] border border-[#E8CE8E] text-[#7A4F0A]">
+                    🍲 已炮製 ${cookedDistinct}/${WORLD_FOODS.length} 款美食
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-[#E6F7EE] border border-[#A6DCBD] text-[#1D6B44] ml-auto">
+                    ${fullness >= 90 ? '飽足滿分！' : '仲可以食美食～'}
+                  </span>
+                </div>
+
+                <!-- 飽足度 & 開心心情 -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="rounded-2xl bg-white border border-[#EAE0CC] p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-extrabold text-[#4A3B2C]">
+                      <span>🥐 飽足度</span>
+                      <span class="tabular-nums">${fullness}%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#F2E9D8] overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-[#F5A623] to-[#4CAF50]" style="width:${fullness}%"></div>
                     </div>
                   </div>
-                  <button type="button" id="speakFoodDescBtn" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔊 朗讀美食介紹</button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  <div class="rounded-xl bg-white/90 border border-[#EAE0CC] p-3 space-y-1">
-                    <div class="font-extrabold text-[#8B5A12]">👩‍🍳 點製造（製作方法）</div>
-                    <p class="text-[#4A3B2C] leading-relaxed">${escapeHtml(selFood.howMade)}</p>
-                  </div>
-                  <div class="rounded-xl bg-white/90 border border-[#EAE0CC] p-3 space-y-1">
-                    <div class="font-extrabold text-[#1E6B47]">😋 味道（口感特色）</div>
-                    <p class="text-[#4A3B2C] leading-relaxed">${escapeHtml(selFood.taste)}</p>
+                  <div class="rounded-2xl bg-white border border-[#EAE0CC] p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-extrabold text-[#4A3B2C]">
+                      <span>💖 開心心情</span>
+                      <span class="tabular-nums">${happiness}%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#F2E9D8] overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-[#5EC8A8] to-[#3DA88A]" style="width:${happiness}%"></div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-                  <button type="button" id="feedSelectedFoodBtn" data-feed-food="${selFood.id}" class="pill-gold rounded-full px-5 py-2 text-xs sm:text-sm font-extrabold cursor-pointer">
-                    ${selFoodQty > 0
-                      ? `🍽️ 免費餵「${selFood.name}」俾${sp.name}（剩餘 ×${selFoodQty}）`
-                      : `⭐ 用 ${selFood.cost} 粒星兌換「${selFood.name}」餵${sp.name}`}
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Unlockable New Clothes -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h3 class="text-base font-extrabold">👕 動物新衣服衣櫃</h3>
-                  <p class="text-xs text-[#7A6957]">每完成任務開世界寶箱，就有機會解鎖一件全新衣服俾動物換上身！</p>
-                </div>
-                <span class="px-3 py-1 rounded-full bg-[#ECEEFF] text-[#3B4685] text-xs font-extrabold">已解鎖 ${unlockedClothes.length}/${PET_CLOTHES.length}</span>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                ${PET_CLOTHES.map(c => {
-                  const isUnlocked = unlockedClothes.includes(c.id);
-                  const isWearing = stu.petClothes === c.id;
-                  return `
-                    <button type="button" data-clothes="${c.id}" class="rounded-2xl p-3 text-left border-2 transition flex items-center gap-2.5 ${isWearing ? 'bg-[#FFF4CF] border-[#D79C2B] shadow-sm cursor-pointer' : isUnlocked ? 'bg-[#FFFDF8] border-[#E4D8C1] hover:border-[#D79C2B] cursor-pointer' : 'bg-[#F6F2EA] border-[#E5DDD0] opacity-70 cursor-not-allowed'}">
-                      <span class="text-2xl shrink-0">${isUnlocked ? c.icon : '🔒'}</span>
-                      <div class="min-w-0">
-                        <div class="text-xs font-extrabold text-[#3A2B1D] truncate">${c.name}</div>
-                        <div class="text-xs font-bold ${isWearing ? 'text-[#B57810]' : isUnlocked ? 'text-[#2F7D56]' : 'text-[#8C7D6C]'}">
-                          ${isWearing ? '已著上 ✓' : isUnlocked ? '點選換上' : '完成任務解鎖'}
-                        </div>
+                <!-- 每週魔法寶箱 -->
+                <div class="rounded-2xl bg-gradient-to-r from-[#FFF9E6] to-[#FFF0C4] border-2 border-[#E5C572] p-3.5 space-y-2 shadow-xs">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-10 h-10 rounded-xl bg-white/90 border border-[#E8CE8E] flex items-center justify-center text-2xl shrink-0 shadow-xs">🧰</span>
+                      <div class="text-xs sm:text-sm font-extrabold text-[#5E3C06] truncate">
+                        每週魔法寶箱 (${stu.weeklySessions}/3)
                       </div>
+                    </div>
+                    <button type="button" id="openWeeklyChestBtn" class="pill-gold rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer shrink-0 shadow-xs">
+                      🎁 開啟魔法寶箱
                     </button>
-                  `;
-                }).join('')}
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-white/80 overflow-hidden border border-[#E8CE8E]">
+                    <div class="h-full rounded-full bg-gradient-to-r from-[#F6B44B] to-[#3B9BD9]" style="width:${Math.min(100, Math.round((stu.weeklySessions / 3) * 100))}%"></div>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <!-- Unlockable Hats & Accessories -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-base font-extrabold">🎩 可愛帽飾與配件櫃</h3>
-                <span class="px-3 py-1 rounded-full bg-[#FFF2D6] text-[#7A4B08] text-xs font-extrabold">已解鎖 ${unlockedHats.length}/${PET_HATS.length}</span>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                ${PET_HATS.map(h => {
-                  const isUnlocked = unlockedHats.includes(h.id);
-                  const isWearing = stu.petHat === h.id;
-                  return `
-                    <button type="button" data-hat="${h.id}" class="rounded-full px-4 py-2 text-xs font-bold border-2 transition ${isWearing ? 'bg-[#FDE59B] border-[#C98E1D] text-[#4C3105] cursor-pointer' : isUnlocked ? 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#C98E1D] cursor-pointer' : 'bg-[#F5F1E9] border-[#E2DACB] text-[#8E7F6F] opacity-75 cursor-not-allowed'}">
-                      ${isUnlocked ? `${h.icon} ${h.name}${isWearing ? ' ✓' : ''}` : `🔒 ${h.name}`}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- Pick 12 Student Animal Icons + 20 Adjectives -->
-            <div class="sb-panel rounded-[26px] p-5 space-y-4">
-              <div>
-                <h3 class="text-base font-extrabold">🐾 挑選 12 款學生動物頭像 & 20 款正能量形容詞（匿名代號）</h3>
-                <p class="text-xs text-[#7A6957]">揀選小朋友最鍾意嘅動物做學生頭像 Icon，會即時同步到頂部選單、首頁同努力榜！</p>
-              </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
-                ${PET_SPECIES.map(p => `
-                  <button type="button" data-sp="${p.id}" class="rounded-xl p-2.5 text-xs font-bold border-2 cursor-pointer flex flex-col items-center justify-center gap-1 transition ${stu.petSpecies === p.id ? 'bg-[#E5F6F1] border-[#5EB5A3] text-[#1D5C4E] shadow-xs scale-[1.02]' : 'bg-[#FFFDF8] border-[#EAE0CC] hover:border-[#5EB5A3]'}">
-                    <span class="text-2xl">${p.emoji}</span><span>${p.name}</span>
+              <!-- RIGHT COLUMN: 4 TABS + ACTIVE PANEL -->
+              <div class="lg:col-span-7 space-y-3.5">
+                <!-- 4 Pill Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" data-pet-tab="interact" class="rounded-2xl px-3 py-2.5 text-center border-2 transition cursor-pointer flex flex-col items-center justify-center gap-1 ${activeTab === 'interact' ? 'bg-[#3588CC] border-[#256CA6] text-white shadow-sm' : 'bg-white border-[#E5DCCB] text-[#4A3B2C] hover:border-[#7BB6E6]'}">
+                    <span class="text-xs sm:text-sm font-extrabold">🎒 道具互動</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${activeTab === 'interact' ? 'bg-white/25 text-white' : 'bg-[#EEF5FC] text-[#2D6CA2]'}">${totalPropsCount}</span>
                   </button>
-                `).join('')}
-              </div>
-              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-[#ECE2CE]">
-                ${PET_ADJECTIVES.map(adj => `
-                  <button type="button" data-adj="${adj}" class="rounded-full px-3 py-1 text-xs font-bold border cursor-pointer ${stu.petAdj === adj ? 'bg-[#FDE294] border-[#C98E1D] text-[#4E3104]' : 'bg-[#FFFBF2] border-[#E6DAC4] text-[#6B5A49]'}">${adj}</button>
-                `).join('')}
+                  <button type="button" data-pet-tab="wardrobe" class="rounded-2xl px-3 py-2.5 text-center border-2 transition cursor-pointer flex flex-col items-center justify-center gap-1 ${activeTab === 'wardrobe' ? 'bg-[#3588CC] border-[#256CA6] text-white shadow-sm' : 'bg-white border-[#E5DCCB] text-[#4A3B2C] hover:border-[#7BB6E6]'}">
+                    <span class="text-xs sm:text-sm font-extrabold">👕 衣櫃換裝</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${activeTab === 'wardrobe' ? 'bg-white/25 text-white' : 'bg-[#FFF3D4] text-[#8A5409]'}">${unlockedCount}/${totalWearables}</span>
+                  </button>
+                  <button type="button" data-pet-tab="gallery" class="rounded-2xl px-3 py-2.5 text-center border-2 transition cursor-pointer flex flex-col items-center justify-center gap-1 ${activeTab === 'gallery' ? 'bg-[#3588CC] border-[#256CA6] text-white shadow-sm' : 'bg-white border-[#E5DCCB] text-[#4A3B2C] hover:border-[#7BB6E6]'}">
+                    <span class="text-xs sm:text-sm font-extrabold">✨ 配件圖鑑</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${activeTab === 'gallery' ? 'bg-white/25 text-white' : 'bg-[#F3EAFF] text-[#613494]'}">${collectPct}%</span>
+                  </button>
+                  <button type="button" data-pet-tab="kitchen" class="rounded-2xl px-3 py-2.5 text-center border-2 transition cursor-pointer flex flex-col items-center justify-center gap-1 ${activeTab === 'kitchen' ? 'bg-[#3588CC] border-[#256CA6] text-white shadow-sm' : 'bg-white border-[#E5DCCB] text-[#4A3B2C] hover:border-[#7BB6E6]'}">
+                    <span class="text-xs sm:text-sm font-extrabold">🍲 美食廚房</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${activeTab === 'kitchen' ? 'bg-white/25 text-white' : 'bg-[#E6F7EE] text-[#1D6B44]'}">${cookedDistinct}/${WORLD_FOODS.length}</span>
+                  </button>
+                </div>
+
+                <!-- TAB 1: 道具互動 -->
+                ${activeTab === 'interact' ? `
+                  <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DCCB] p-4 sm:p-5 space-y-4 shadow-xs">
+                    <div>
+                      <h3 class="text-base font-extrabold text-[#38291A]">🎒 魔法背包與道具互動</h3>
+                      <p class="text-xs text-[#7A6957] mt-0.5">每次完成發音、故事或複句任務都會自動掉落專屬道具！點擊道具即可互動並聽聽寵物對白。</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div class="rounded-2xl bg-white border border-[#EAE0CC] p-3.5 flex flex-col items-center text-center gap-2">
+                        <div class="w-16 h-16 rounded-2xl bg-[#FFF6EC] border border-[#F3DFC8] p-1.5 flex items-center justify-center">
+                          <img src="images/ui/tasks/articulation.webp" alt="發音糖果" class="w-full h-full object-contain" />
+                        </div>
+                        <div class="text-sm font-extrabold text-[#3A2B1D]">發音糖果</div>
+                        <div class="text-[11px] text-[#8A7967]">發音任務掉落</div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#EEF5FC] text-[#2B6496] text-[11px] font-extrabold">擁有 ×${candyCount}</span>
+                        <button type="button" data-pet-interact="candy" class="w-full rounded-full py-1.5 text-xs font-extrabold bg-[#3B8CC9] hover:bg-[#2F78B0] text-white shadow-xs cursor-pointer transition">一起品嚐</button>
+                      </div>
+                      <div class="rounded-2xl bg-white border border-[#EAE0CC] p-3.5 flex flex-col items-center text-center gap-2">
+                        <div class="w-16 h-16 rounded-2xl bg-[#FFF9E8] border border-[#EFE0B4] p-1.5 flex items-center justify-center">
+                          <img src="images/ui/tasks/narrative.webp" alt="故事繪本" class="w-full h-full object-contain" />
+                        </div>
+                        <div class="text-sm font-extrabold text-[#3A2B1D]">故事繪本</div>
+                        <div class="text-[11px] text-[#8A7967]">故事任務掉落</div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFF3D4] text-[#8A5409] text-[11px] font-extrabold">擁有 ×${bookCount}</span>
+                        <button type="button" data-pet-interact="book" class="w-full rounded-full py-1.5 text-xs font-extrabold bg-[#3B8CC9] hover:bg-[#2F78B0] text-white shadow-xs cursor-pointer transition">一起共讀</button>
+                      </div>
+                      <div class="rounded-2xl bg-white border border-[#EAE0CC] p-3.5 flex flex-col items-center text-center gap-2">
+                        <div class="w-16 h-16 rounded-2xl bg-[#EFF9F2] border border-[#CBE8D3] p-1.5 flex items-center justify-center">
+                          <img src="images/ui/tasks/sentences.webp" alt="複句積木" class="w-full h-full object-contain" />
+                        </div>
+                        <div class="text-sm font-extrabold text-[#3A2B1D]">複句積木</div>
+                        <div class="text-[11px] text-[#8A7967]">複句任務掉落</div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#E6F7EE] text-[#1D6B44] text-[11px] font-extrabold">擁有 ×${blockCount}</span>
+                        <button type="button" data-pet-interact="block" class="w-full rounded-full py-1.5 text-xs font-extrabold bg-[#3B8CC9] hover:bg-[#2F78B0] text-white shadow-xs cursor-pointer transition">玩耍積木</button>
+                      </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-[#EFE5D1] space-y-2.5">
+                      <div class="text-xs font-extrabold text-[#6E5D4C]">✨ 施展天空魔法</div>
+                      <div class="flex flex-wrap gap-2">
+                        <button type="button" data-sky-fx="stars" class="pill-cream rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer hover:border-[#D69B25]">
+                          ✨ 彩虹星星雨 (-1⭐)
+                        </button>
+                        <button type="button" data-sky-fx="bubbles" class="pill-cream rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer hover:border-[#5CA4DA]">
+                          🫧 魔法泡泡 (-1⭐)
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- TAB 2: 衣櫃換裝 -->
+                ${activeTab === 'wardrobe' ? `
+                  <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DCCB] p-4 sm:p-5 space-y-4 shadow-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h3 class="text-base font-extrabold text-[#38291A]">👕 寵物魔法衣櫃與換裝</h3>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#FFF3D4] text-[#8A5409] text-xs font-extrabold">已收集 ${unlockedCount}/${totalWearables}</span>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${[
+                        { id: 'all', label: '全部' },
+                        { id: 'hat', label: '帽飾' },
+                        { id: 'face', label: '臉飾' },
+                        { id: 'clothes', label: '服飾' },
+                        { id: 'prop', label: '配件' }
+                      ].map(f => `
+                        <button type="button" data-wardrobe-filter="${f.id}" class="rounded-full px-3.5 py-1.5 text-xs font-extrabold border transition cursor-pointer ${wFilter === f.id ? 'bg-[#3588CC] border-[#256CA6] text-white shadow-xs' : 'bg-white border-[#E5DCCB] text-[#5C4B3B] hover:border-[#7BB6E6]'}">
+                          ${f.label}
+                        </button>
+                      `).join('')}
+                      <button type="button" id="unequipCurrentBtn" class="ml-auto pill-cream rounded-full px-3 py-1.5 text-xs font-bold cursor-pointer">
+                        卸下${wFilter === 'all' ? '全部造型' : wFilter === 'hat' ? '帽飾' : wFilter === 'face' ? '臉飾' : wFilter === 'clothes' ? '服飾' : '配件'}
+                      </button>
+                    </div>
+
+                    <!-- 3-Column Unlocked Wearables Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[360px] overflow-y-auto pr-1">
+                      ${filteredUnlocked.map(item => {
+                        const wearing = isEquipped(item);
+                        return `
+                          <div class="rounded-2xl p-3 flex flex-col items-center text-center gap-2 border-2 transition ${wearing ? 'bg-[#FFF9E6] border-[#DFAD38] shadow-sm' : 'bg-white border-[#EAE0CC] hover:border-[#C5D8EA]'}">
+                            <div class="w-16 h-16 rounded-2xl bg-[#F5F9FC] border border-[#E2ECF4] p-1.5 flex items-center justify-center">
+                              <img src="${item.img}" alt="${escapeHtml(item.name)}" class="w-full h-full object-contain" />
+                            </div>
+                            <div class="text-xs font-extrabold text-[#38291A] leading-tight">${escapeHtml(item.name)}</div>
+                            <span class="px-2 py-0.5 rounded-full bg-[#EDF5FC] text-[#3B6D9A] text-[10px] font-extrabold">${item.slotLabel}</span>
+                            <button type="button" data-equip-slot="${item.slot}" data-equip-id="${item.id}" class="w-full rounded-full py-1.5 text-xs font-extrabold cursor-pointer transition ${wearing ? 'bg-[#F5CE6B] border border-[#D49D22] text-[#4E3104]' : 'pill-cream hover:border-[#D69B25]'}">
+                              ${wearing ? '✓ 配戴中' : '為寵物戴上'}
+                            </button>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    <div class="pt-1">
+                      <button type="button" id="wardrobeGoTasksBtn" class="pill-cream rounded-full px-4 py-1.5 text-xs font-extrabold cursor-pointer">
+                        🗺️ 前往任務地圖解鎖更多
+                      </button>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- TAB 3: 配件圖鑑 -->
+                ${activeTab === 'gallery' ? `
+                  <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DCCB] p-4 sm:p-5 space-y-4 shadow-xs">
+                    <div class="space-y-2">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-extrabold text-[#38291A]">✨ 寵物配件圖鑑</h3>
+                        <span class="text-xs font-extrabold text-[#3578B5]">已收集 ${unlockedCount}/${totalWearables} (${collectPct}%)</span>
+                      </div>
+                      <div class="w-full h-2.5 rounded-full bg-[#EFE7D6] overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-[#F6B44B] via-[#59B5A0] to-[#3B8CC9]" style="width:${collectPct}%"></div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-[420px] overflow-y-auto pr-1">
+                      ${allWearables.map(item => {
+                        const unlocked = isWearableUnlocked(stu, item);
+                        const wearing = unlocked && isEquipped(item);
+                        return `
+                          <div class="rounded-2xl p-3 flex flex-col items-center text-center gap-2 border-2 transition ${wearing ? 'bg-[#FFF9E6] border-[#DFAD38] shadow-sm' : unlocked ? 'bg-white border-[#E4DAC7]' : 'bg-[#F7F6F3] border-[#E7E3DC]'}">
+                            <div class="w-16 h-16 rounded-2xl ${unlocked ? 'bg-[#F3F8FC] border-[#DFECF6]' : 'bg-[#ECEAE5] border-[#E0DDD6]'} border p-1.5 flex items-center justify-center">
+                              <img src="${item.img}" alt="${escapeHtml(item.name)}" class="w-full h-full object-contain ${unlocked ? '' : 'locked-silhouette'}" />
+                            </div>
+                            <div class="text-xs font-extrabold ${unlocked ? 'text-[#38291A]' : 'text-[#7C756C]'} leading-tight">${escapeHtml(item.name)}</div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${unlocked ? 'bg-[#EBF4FC] text-[#356996]' : 'bg-[#E9E6E0] text-[#7D756A]'}">
+                              尋寶限定 · ${item.slotLabel}
+                            </span>
+                            ${unlocked ? `
+                              <button type="button" data-equip-slot="${item.slot}" data-equip-id="${item.id}" class="w-full rounded-full py-1.5 text-xs font-extrabold cursor-pointer transition ${wearing ? 'bg-[#F5CE6B] border border-[#D49D22] text-[#4E3104]' : 'pill-cream hover:border-[#D69B25]'}">
+                                ${wearing ? '✓ 配戴中' : '立即試戴'}
+                              </button>
+                            ` : `
+                              <div class="text-[11px] font-bold text-[#9C7840] leading-snug pt-0.5">🔒 完成任務或開啟每週寶箱解鎖</div>
+                            `}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- TAB 4: 美食廚房 (Selection List) -->
+                ${activeTab === 'kitchen' ? `
+                  <div class="rounded-[22px] bg-[#FFFDF8] border border-[#E5DCCB] p-4 sm:p-5 space-y-3.5 shadow-xs">
+                    <div>
+                      <h3 class="text-base font-extrabold text-[#38291A]">🍲 寵物魔法美食廚房（選擇美食）</h3>
+                      <p class="text-xs text-[#7A6957] mt-0.5">挑選一道各國美食，認識它的名稱、國家、材料、特色與特徵，再親手製作給「${escapeHtml(sp.name)}」享用！</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[340px] overflow-y-auto pr-1">
+                      ${WORLD_FOODS.map(f => {
+                        const qty = foodBag[f.id] || 0;
+                        const cookedN = cookedFoods[f.id] || 0;
+                        const isSel = f.id === selFood.id;
+                        return `
+                          <button type="button" data-select-food="${f.id}" class="rounded-2xl p-2.5 flex items-center gap-3 text-left border-2 transition cursor-pointer ${isSel ? 'bg-[#FFF9E6] border-[#DFAD38] shadow-sm' : 'bg-white border-[#EAE0CC] hover:border-[#C5D8EA]'}">
+                            <div class="w-14 h-14 rounded-xl bg-[#FBF7EE] border border-[#EDE2CC] p-1 flex items-center justify-center shrink-0">
+                              <img src="${f.img}" alt="${escapeHtml(f.name)}" class="w-full h-full object-contain" />
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-1">
+                              <div class="text-xs sm:text-sm font-extrabold text-[#38291A] truncate">${escapeHtml(f.name)}</div>
+                              <div class="text-[11px] font-bold text-[#6E5D4C] flex items-center gap-1.5">
+                                <span>${f.country}</span>
+                                <span class="text-[#C7850C] font-extrabold">${qty > 0 ? `🎁 免費 ×${qty}` : `-${f.cost}⭐`}</span>
+                              </div>
+                              ${cookedN > 0 ? `<span class="inline-block px-2 py-0.5 rounded-full bg-[#E6F7EE] text-[#1D6B44] text-[10px] font-extrabold">已炮製 ×${cookedN}</span>` : ''}
+                            </div>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                ` : ''}
               </div>
             </div>
-          </div>
+
+            <!-- FULL-WIDTH SEMANTIC FEATURES CARD & MAGIC POT (When Kitchen Tab Active, Matching Screenshot 4) -->
+            ${activeTab === 'kitchen' ? `
+              <div class="rounded-[24px] bg-white border-2 border-[#EED9A5] p-4 sm:p-5 space-y-4 shadow-sm animate-in">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F2E6C8]">
+                  <div class="flex items-center gap-3">
+                    <div class="w-16 h-16 rounded-2xl bg-[#FFFBF0] border border-[#EBD6A0] p-1.5 flex items-center justify-center shrink-0">
+                      <img src="${selFood.img}" alt="${escapeHtml(selFood.name)}" class="w-full h-full object-contain" />
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h4 class="text-base sm:text-lg font-extrabold text-[#38291A]">${escapeHtml(selFood.name)}</h4>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#F3F8FC] border border-[#CFE0EF] text-xs font-extrabold text-[#355E82]">${selFood.country}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFF3D4] border border-[#E7C675] text-xs font-extrabold text-[#8A5409]">${selFoodQty > 0 ? `🎁 免費禮物 ×${selFoodQty}` : `⭐ -${selFood.cost}`}</span>
+                      </div>
+                      <p class="text-xs text-[#7D6C5A] font-bold mt-0.5">食物語意特徵卡 (Semantic Features) — 名稱、國家、材料、特色、特徵</p>
+                    </div>
+                  </div>
+                  <button type="button" id="speakFoodDescBtn" class="pill-cream rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer flex items-center gap-1.5">
+                    <span>🔊</span> <span>朗讀食物介紹</span>
+                  </button>
+                </div>
+
+                <!-- Semantic Features Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+                  <div class="rounded-2xl bg-[#FBFDFF] border border-[#E5EDF5] p-3 space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-[#E8F3FC] text-[#286BA8] text-[11px] font-extrabold">名稱</span>
+                    <div class="font-extrabold text-[#38291A]">${escapeHtml(selFood.name)}</div>
+                  </div>
+                  <div class="rounded-2xl bg-[#FFFDF8] border border-[#EFE4CE] p-3 space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-[#FFF2D4] text-[#8A5409] text-[11px] font-extrabold">國家</span>
+                    <div class="font-extrabold text-[#38291A]">${selFood.country}</div>
+                  </div>
+                  <div class="rounded-2xl bg-[#F8FDF9] border border-[#D8EEDF] p-3 space-y-1">
+                    <span class="inline-block px-2 py-0.5 rounded-full bg-[#E4F7EB] text-[#1D6B44] text-[11px] font-extrabold">材料</span>
+                    <div class="font-bold text-[#38291A]">${escapeHtml((selFood.ingredients || []).join('、'))}</div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl bg-[#FCF9FF] border border-[#E6DCF2] p-3.5 space-y-1 text-xs sm:text-sm">
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-[#EFE5FA] text-[#5F378F] text-[11px] font-extrabold">特色（製作方法）</span>
+                  <p class="text-[#4A3B2C] font-bold leading-relaxed">${escapeHtml(selFood.howMade)}</p>
+                </div>
+
+                <div class="rounded-2xl bg-[#FFF9FA] border border-[#F2DCE1] p-3.5 space-y-1 text-xs sm:text-sm">
+                  <span class="inline-block px-2 py-0.5 rounded-full bg-[#FDE7EC] text-[#9A334E] text-[11px] font-extrabold">特徵（外觀與味道）</span>
+                  <p class="text-[#4A3B2C] font-bold leading-relaxed">${escapeHtml(selFood.features || '')} ${escapeHtml(selFood.taste || '')}</p>
+                </div>
+
+                <!-- Step 1: Magic Pot Interactive Ingredient Selector -->
+                <div class="rounded-2xl bg-[#F4FAFF] border-2 border-dashed border-[#A6CEEC] p-4 space-y-3">
+                  <div class="text-xs sm:text-sm font-extrabold text-[#265D8D]">
+                    步驟 ①：點選材料放入魔法鍋中（已放入 ${rt.kitchenPot.length} / ${(selFood.ingredients || []).length} 種）
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${(selFood.ingredients || []).map(ing => {
+                      const added = rt.kitchenPot.includes(ing);
+                      return `
+                        <button type="button" data-pot-ing="${escapeHtml(ing)}" class="rounded-full px-3.5 py-1.5 text-xs font-extrabold border-2 transition cursor-pointer ${added ? 'bg-[#2E9E62] border-[#1F7C4A] text-white shadow-xs' : 'bg-white border-[#C5DDF0] text-[#285B86] hover:border-[#3588CC]'}">
+                          ${added ? `✓ ${escapeHtml(ing)}` : `+ ${escapeHtml(ing)}`}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button type="button" id="kitchenAddAllBtn" class="pill-cream rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer">
+                      ✨ 一鍵放齊全部材料
+                    </button>
+                    <button type="button" id="feedSelectedFoodBtn" data-feed-food="${selFood.id}" class="pill-gold rounded-full px-5 py-2 text-xs sm:text-sm font-extrabold cursor-pointer shadow-xs">
+                      ❤️ 炮製「${escapeHtml(selFood.name)}」並餵給${escapeHtml(sp.name)}享用（${selFoodQty > 0 ? '免費禮物' : `-${selFood.cost}⭐`}）
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- BOTTOM SECTION 1: 選擇我的動物夥伴（共 12 隻可隨時切換） -->
+          <section class="sb-panel rounded-[26px] p-4 sm:p-6 space-y-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#38291A]">✨ 選擇我的動物夥伴（共 ${PET_SPECIES.length} 隻可隨時切換）</h3>
+              <p class="text-xs sm:text-sm text-[#7A6957] mt-0.5">選擇一隻最喜愛的小動物，陪伴你一起練習發音及講故事，並同步更新到頂部選單與努力榜！</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-3">
+              ${PET_SPECIES.map(p => {
+                const isCur = stu.petSpecies === p.id;
+                return `
+                  <button type="button" data-sp="${p.id}" class="rounded-2xl p-3 text-center border-2 transition cursor-pointer flex flex-col items-center gap-1.5 ${isCur ? 'bg-[#FFF9E6] border-[#DFAD38] shadow-md scale-[1.02]' : 'bg-white border-[#EAE0CC] hover:border-[#C5D8EA]'}">
+                    <div class="w-16 h-16 rounded-2xl bg-[#F8FAFC] border border-[#EDF2F7] p-1 flex items-center justify-center">
+                      <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain" />
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold text-[#38291A]">${escapeHtml(p.name)}</div>
+                    <div class="text-[11px] text-[#7D6C5A] leading-tight line-clamp-2">${escapeHtml(p.desc || '')}</div>
+                    ${isCur ? `<span class="mt-0.5 px-2.5 py-0.5 rounded-full bg-[#F5CE6B] text-[#4E3104] text-[10px] font-extrabold">目前夥伴</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- BOTTOM SECTION 2: 修改我的專屬名稱 -->
+          <section class="sb-panel rounded-[26px] p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#38291A]">✏️ 修改我的專屬名稱</h3>
+                <p class="text-xs text-[#7A6957] mt-0.5">目前稱號：<strong>${escapeHtml(stu.displayName)}</strong>。如需更換正能量形容詞，請點按右側按鈕。</p>
+              </div>
+              <button type="button" id="toggleEditNameBtn" class="pill-cream rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer">
+                ✏️ ${rt.petEditingName ? '收起形容詞' : '更改名稱'}
+              </button>
+            </div>
+            ${rt.petEditingName ? `
+              <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#ECE2CE] animate-in">
+                ${PET_ADJECTIVES.map(adj => `
+                  <button type="button" data-adj="${adj}" class="rounded-full px-3 py-1 text-xs font-bold border cursor-pointer transition ${stu.petAdj === adj ? 'bg-[#FDE294] border-[#C98E1D] text-[#4E3104]' : 'bg-[#FFFBF2] border-[#E6DAC4] text-[#6B5A49] hover:border-[#C98E1D]'}">${adj}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </section>
         </div>
       `;
     }
 
     function bindPet() {
       const stu = curStu();
-      if (!stu.foodBag) stu.foodBag = {};
-      if (!stu.unlockedClothes) stu.unlockedClothes = ['default'];
-      if (!stu.unlockedHats) stu.unlockedHats = ['none'];
+      ensurePetWardrobe(stu);
+      const sp = PET_SPECIES.find(p => p.id === stu.petSpecies) || PET_SPECIES[0];
 
       document.getElementById('petBackHome')?.addEventListener('click', () => { state.activeView = 'home'; saveState(); renderAll(); });
       document.getElementById('petGoTasks')?.addEventListener('click', () => { state.activeView = 'tasks'; saveState(); renderAll(); });
+      document.getElementById('wardrobeGoTasksBtn')?.addEventListener('click', () => { state.activeView = 'tasks'; saveState(); renderAll(); });
       document.getElementById('petGoMap')?.addEventListener('click', () => { state.activeView = 'map'; saveState(); renderAll(); });
 
-      // Select a World Food to read its full description
-      document.querySelectorAll('[data-select-food]').forEach(b => b.addEventListener('click', () => {
-        rt.selectedFoodId = b.dataset.selectFood;
+      // Speak buddy speech bubble
+      document.getElementById('speakPetSpeechBtn')?.addEventListener('click', () => {
+        speakHK(rt.petSpeech || '呢個新造型好好睇！', 0.9);
+      });
+
+      // Switch 4 tabs
+      document.querySelectorAll('[data-pet-tab]').forEach(b => b.addEventListener('click', () => {
+        rt.petTab = b.dataset.petTab;
         renderAll();
       }));
 
-      // Speak World Food description in HK Cantonese
+      // Weekly Magic Chest
+      document.getElementById('openWeeklyChestBtn')?.addEventListener('click', () => {
+        if (stu.weeklySessions < 3 && !state.isTrialMode) {
+          showToast(`本週已完成 ${stu.weeklySessions}/3 次練習，完成滿 3 次就可以開啟每週魔法寶箱！`);
+          return;
+        }
+        const gift = unlockTreasureGift(stu);
+        rt.petSpeech = `哇！魔法寶箱開到「${gift.name}」，好開心呀！`;
+        saveState();
+        updateHeader();
+        openGiftModal(gift, '每週魔法寶箱', 0);
+        renderAll();
+      });
+
+      // Tab 1: Interactive props
+      document.querySelectorAll('[data-pet-interact]').forEach(b => b.addEventListener('click', () => {
+        const kind = b.dataset.petInteract;
+        const lines = {
+          candy: '好甜嘅發音糖果呀！我哋一齊講到字字清晰啦～',
+          book: '呢本故事繪本好精彩！不如你講個故事畀我聽？',
+          block: '因為我哋一齊砌複句積木，所以我覺得好開心呀！'
+        };
+        rt.petSpeech = lines[kind] || '同你玩好開心呀！';
+        stu.petHappiness = Math.min(100, (stu.petHappiness || 90) + 5);
+        saveState();
+        speakHK(rt.petSpeech, 0.9);
+        showToast(`💖 ${sp.name}好鍾意同你互動，開心心情提升！`);
+        renderAll();
+      }));
+
+      // Tab 1: Sky Magic FX
+      document.querySelectorAll('[data-sky-fx]').forEach(b => b.addEventListener('click', () => {
+        const fx = b.dataset.skyFx;
+        if (stu.stars < 1 && !state.isTrialMode) {
+          showToast('需要 1 顆語言能量星先可以施展天空魔法，快啲去做任務賺星星啦！');
+          return;
+        }
+        if (stu.stars >= 1) stu.stars -= 1;
+        stu.petHappiness = Math.min(100, (stu.petHappiness || 90) + 6);
+        rt.petSkyFx = fx;
+        rt.petSpeech = fx === 'stars' ? '哇！天上落緊彩虹星星雨，好靚呀！' : '嘩！好多七彩魔法泡泡飄上天呀！';
+        if (rt.petSkyFxTimer) clearTimeout(rt.petSkyFxTimer);
+        rt.petSkyFxTimer = setTimeout(() => {
+          rt.petSkyFx = null;
+          if (state.activeView === 'pet') renderAll();
+        }, 3800);
+        saveState();
+        updateHeader();
+        speakHK(rt.petSpeech, 0.92);
+        renderAll();
+      }));
+
+      // Tab 2: Wardrobe filters
+      document.querySelectorAll('[data-wardrobe-filter]').forEach(b => b.addEventListener('click', () => {
+        rt.petWardrobeFilter = b.dataset.wardrobeFilter;
+        renderAll();
+      }));
+
+      // Tab 2: Unequip current filter slot
+      document.getElementById('unequipCurrentBtn')?.addEventListener('click', () => {
+        const f = rt.petWardrobeFilter || 'all';
+        if (f === 'all' || f === 'hat') stu.petHat = 'none';
+        if (f === 'all' || f === 'face') stu.petFace = 'none';
+        if (f === 'all' || f === 'clothes') stu.petClothes = 'default';
+        if (f === 'all' || f === 'prop') stu.petProp = 'none';
+        rt.petSpeech = '換返輕鬆原裝造型都好舒服呀！';
+        saveState();
+        renderAll();
+      });
+
+      // Tab 2 & 3: Equip wearable item directly onto buddy
+      document.querySelectorAll('[data-equip-slot]').forEach(b => b.addEventListener('click', () => {
+        const slot = b.dataset.equipSlot;
+        const id = b.dataset.equipId;
+        let item = null;
+        if (slot === 'hat') {
+          item = PET_HATS.find(x => x.id === id);
+          if (!item || !stu.unlockedHats.includes(id)) return;
+          stu.petHat = stu.petHat === id ? 'none' : id;
+        } else if (slot === 'face') {
+          item = PET_FACES.find(x => x.id === id);
+          if (!item || !stu.unlockedFaces.includes(id)) return;
+          stu.petFace = stu.petFace === id ? 'none' : id;
+        } else if (slot === 'clothes') {
+          item = PET_CLOTHES.find(x => x.id === id);
+          if (!item || !stu.unlockedClothes.includes(id)) return;
+          stu.petClothes = stu.petClothes === id ? 'default' : id;
+        } else if (slot === 'prop') {
+          item = PET_PROPS.find(x => x.id === id);
+          if (!item || !stu.unlockedProps.includes(id)) return;
+          stu.petProp = stu.petProp === id ? 'none' : id;
+        }
+        rt.petSpeech = item ? `戴上「${item.name}」呢個新造型好好睇！` : '呢個新造型好好睇！';
+        saveState();
+        showToast(`✨ ${sp.name}已換上新造型！`);
+        renderAll();
+      }));
+
+      // Tab 4: Select a World Food
+      document.querySelectorAll('[data-select-food]').forEach(b => b.addEventListener('click', () => {
+        rt.selectedFoodId = b.dataset.selectFood;
+        rt.kitchenPotFoodId = rt.selectedFoodId;
+        rt.kitchenPot = [];
+        renderAll();
+      }));
+
+      // Tab 4: Toggle ingredient in magic pot
+      document.querySelectorAll('[data-pot-ing]').forEach(b => b.addEventListener('click', () => {
+        const ing = b.dataset.potIng;
+        if (rt.kitchenPot.includes(ing)) {
+          rt.kitchenPot = rt.kitchenPot.filter(x => x !== ing);
+        } else {
+          rt.kitchenPot.push(ing);
+        }
+        renderAll();
+      }));
+
+      // Tab 4: Add all ingredients
+      document.getElementById('kitchenAddAllBtn')?.addEventListener('click', () => {
+        const f = WORLD_FOODS.find(x => x.id === rt.selectedFoodId) || WORLD_FOODS[0];
+        rt.kitchenPot = [...(f.ingredients || [])];
+        showToast(`🍲 全部材料已經放入魔法鍋！可以撳「炮製並餵給${sp.name}」啦～`);
+        renderAll();
+      });
+
+      // Tab 4: Speak Semantic Features in HK Cantonese
       document.getElementById('speakFoodDescBtn')?.addEventListener('click', () => {
         const f = WORLD_FOODS.find(x => x.id === rt.selectedFoodId) || WORLD_FOODS[0];
         const countryPlain = f.country.replace(/^[^\u4e00-\u9fff]+/, '');
-        speakHK(`${f.name}，代表國家係${countryPlain}。製作方法：${f.howMade}味道：${f.taste}`, 0.86);
+        const ingText = (f.ingredients || []).join('、');
+        speakHK(`${f.name}，嚟自${countryPlain}。材料包括${ingText}。特色：${f.howMade}特徵：${f.features || ''}${f.taste || ''}`, 0.86);
       });
 
-      // Feed selected World Food to animal
+      // Tab 4: Cook & Feed selected World Food
       document.getElementById('feedSelectedFoodBtn')?.addEventListener('click', e => {
         const fid = e.currentTarget.dataset.feedFood;
         const food = WORLD_FOODS.find(x => x.id === fid);
         if (!food) return;
+        const reqIngs = food.ingredients || [];
+        if (rt.kitchenPot.length < reqIngs.length) {
+          rt.kitchenPot = [...reqIngs];
+        }
         const qty = stu.foodBag[food.id] || 0;
         if (qty > 0) {
           stu.foodBag[food.id] = qty - 1;
-          stu.petHappiness = Math.min(100, stu.petHappiness + (food.boost || 18));
-          saveState();
-          showToast(`好香呀！用世界禮物免費餵咗「${food.country} ${food.name}」，動物好開心 💖`);
-          renderAll();
-          return;
+        } else {
+          if (stu.stars < food.cost) {
+            showToast(`需要 ⭐${food.cost} 先可以炮製「${food.name}」，去完成尋寶任務賺星星或拎免費美食禮物啦！`);
+            return;
+          }
+          stu.stars -= food.cost;
         }
-        if (stu.stars < food.cost) {
-          showToast(`世界美食袋未有「${food.name}」！完成一個尋寶任務就可以免費開寶箱解鎖，或儲夠 ⭐${food.cost} 兌換！`);
-          return;
-        }
-        stu.stars -= food.cost;
-        stu.petHappiness = Math.min(100, stu.petHappiness + (food.boost || 18));
+        stu.cookedFoods[food.id] = (stu.cookedFoods[food.id] || 0) + 1;
+        stu.petFullness = Math.min(100, (stu.petFullness || 80) + 15);
+        stu.petHappiness = Math.min(100, (stu.petHappiness || 85) + (food.boost || 18));
+        rt.petSpeech = `好香呀！多謝你親手炮製「${food.name}」，好好味呀！`;
+        rt.kitchenPot = [];
         saveState();
-        showToast(`用 ⭐${food.cost} 兌換咗「${food.country} ${food.name}」餵動物，開心度大增 💖`);
+        updateHeader();
+        speakHK(rt.petSpeech, 0.9);
+        showToast(`🍲 成功炮製「${food.name}」並餵給${sp.name}享用！飽足度同開心心情大增 💖`);
         renderAll();
       });
 
-      document.querySelectorAll('[data-clothes]').forEach(b => b.addEventListener('click', () => {
-        const cid = b.dataset.clothes;
-        const item = PET_CLOTHES.find(c => c.id === cid);
-        if (!stu.unlockedClothes.includes(cid)) {
-          showToast(`🔒 「${item.name}」未解鎖！去完成一個尋寶任務打開寶箱就有機會解鎖新衫啦！`);
-          return;
-        }
-        stu.petClothes = cid;
-        saveState();
-        showToast(`✨ 幫動物換上咗「${item.name}」，好精神呀！`);
-        renderAll();
-      }));
-
-      document.querySelectorAll('[data-hat]').forEach(b => b.addEventListener('click', () => {
-        const hid = b.dataset.hat;
-        const item = PET_HATS.find(h => h.id === hid);
-        if (!stu.unlockedHats.includes(hid)) {
-          showToast(`🔒 「${item.name}」未解鎖！去完成一個尋寶任務開寶箱解鎖啦！`);
-          return;
-        }
-        stu.petHat = hid;
-        saveState();
-        showToast(`🎩 幫動物戴上咗「${item.name}」！`);
-        renderAll();
-      }));
-
+      // Switch among 12 watercolor animal buddies
       document.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => {
         stu.petSpecies = b.dataset.sp;
-        const sp = PET_SPECIES.find(p => p.id === stu.petSpecies);
-        stu.displayName = `${stu.grade} - ${stu.petAdj}${sp.name}`;
+        const nextSp = PET_SPECIES.find(p => p.id === stu.petSpecies) || PET_SPECIES[0];
+        stu.displayName = `${stu.grade} - ${stu.petAdj}${nextSp.name}`;
+        rt.petSpeech = `哈囉！我係${nextSp.name}，好開心陪你一齊去言語尋寶島！`;
         saveState();
-        showToast(`🐾 學生動物頭像已更換為「${sp.emoji} ${sp.name}」！`);
+        updateHeader();
+        showToast(`🐾 動物夥伴已切換為「${nextSp.emoji} ${nextSp.name}」！`);
         renderAll();
       }));
+
+      // Toggle adjective editor
+      document.getElementById('toggleEditNameBtn')?.addEventListener('click', () => {
+        rt.petEditingName = !rt.petEditingName;
+        renderAll();
+      });
+
       document.querySelectorAll('[data-adj]').forEach(b => b.addEventListener('click', () => {
         stu.petAdj = b.dataset.adj;
-        const sp = PET_SPECIES.find(p => p.id === stu.petSpecies);
-        stu.displayName = `${stu.grade} - ${stu.petAdj}${sp.name}`;
-        saveState(); renderAll();
+        const curSp = PET_SPECIES.find(p => p.id === stu.petSpecies) || PET_SPECIES[0];
+        stu.displayName = `${stu.grade} - ${stu.petAdj}${curSp.name}`;
+        saveState();
+        updateHeader();
+        showToast(`✏️ 專屬稱號已更新為「${stu.displayName}」！`);
+        renderAll();
       }));
     }
 
