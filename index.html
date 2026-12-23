@@ -481,14 +481,14 @@
       {
         id: 'voice',
         img: 'images/ui/tasks/voice.webp',
-        name: '聲線小精靈',
+        name: '魔法聲盒',
         shortName: '聲線訓練',
         icon: '🎙️',
-        badge: '即時音量計 · 護聲',
+        badge: '哼聲 · 呵欠嘆氣 · MPT · 護聲',
         cardClass: 'card-mint',
-        cta: '保護聲線 (+3⭐) →',
+        cta: '進入魔法聲盒 (+3⭐) →',
         stars: 3,
-        desc: '即時護聲分貝音量計、腹式放鬆呼吸引導動畫，配每日 6 杯水及護聲習慣打卡。'
+        desc: '哼聲共鳴（/m-/ 至句子）、打呵欠式嘆氣（/h-/ 至句子）、MPT 最長發聲時間測試，配每日 6 杯水打卡同護聲音量計。'
       },
       {
         id: 'fluency',
@@ -573,6 +573,95 @@
       '唔該借借，我想行過去飲啖暖水。',
       '喺課室入面，我會用舒服嘅室內聲量同同學傾計。'
     ];
+
+    const VOICE_TASKS_META = [
+      { id: 'humming', label: '哼聲練習', icon: '🐝', desc: '/m-/ 滑音、單音詞、雙音詞、多音詞、句子' },
+      { id: 'yawnsigh', label: '打呵欠式嘆氣', icon: '🌬️', desc: '/h-/ 呵欠嘆氣、單音詞、雙音詞、多音詞、句子' },
+      { id: 'mpt', label: 'MPT 最長發聲', icon: '⏱️', desc: '每次練習後測試最長舒服發聲時間' },
+      { id: 'water', label: '6 杯水與護聲打卡', icon: '💧', desc: '每日飲足 6 杯暖水同護聲好習慣' },
+      { id: 'meter', label: '護聲音量計', icon: '🎙️', desc: '保持綠色柔和護聲區同放鬆呼吸引導' }
+    ];
+
+    const VOICE_HUMMING_DATA = {
+      title: '哼聲共鳴練習（Humming）',
+      cue: '輕輕合埋雙唇發「唔——（mmm）」聲，感受嘴唇同鼻樑周圍有輕微震動，喉嚨保持完全放鬆，然後順勢滑入後面嘅字音，唔好用喉嚨「谷」聲。',
+      levels: [
+        { lv: 1, label: 'L1｜/m-/ 哼聲滑音', short: 'L1 /m-/', items: [
+          { text: '唔——媽', emoji: '👩' }, { text: '唔——咩', emoji: '🐑' }, { text: '唔——咪', emoji: '🎤' },
+          { text: '唔——毛', emoji: '🪶' }, { text: '唔——門', emoji: '🚪' }, { text: '唔——明', emoji: '☀️' }
+        ]},
+        { lv: 2, label: 'L2｜單音詞', short: 'L2 單音詞', items: [
+          { text: '貓', emoji: '🐱' }, { text: '馬', emoji: '🐴' }, { text: '門', emoji: '🚪' }, { text: '麵', emoji: '🍜' }, { text: '米', emoji: '🍚' },
+          { text: '梅', emoji: '🌸' }, { text: '毛', emoji: '🪶' }, { text: '舞', emoji: '💃' }, { text: '霧', emoji: '🌫️' }, { text: '網', emoji: '🕸️' }
+        ]},
+        { lv: 3, label: 'L3｜雙音詞', short: 'L3 雙音詞', items: [
+          { text: '媽媽', emoji: '👩' }, { text: '貓咪', emoji: '🐱' }, { text: '眉毛', emoji: '👀' }, { text: '美味', emoji: '😋' }, { text: '慢慢', emoji: '🐢' },
+          { text: '螞蟻', emoji: '🐜' }, { text: '綿羊', emoji: '🐑' }, { text: '門鈴', emoji: '🔔' }, { text: '芒果', emoji: '🥭' }, { text: '玫瑰', emoji: '🌹' }
+        ]},
+        { lv: 4, label: 'L4｜多音詞', short: 'L4 多音詞', items: [
+          { text: '毛毛蟲', emoji: '🐛' }, { text: '棉花糖', emoji: '☁️' }, { text: '芒果雪糕', emoji: '🍨' }, { text: '美味麵包', emoji: '🥖' },
+          { text: '迷你木馬', emoji: '🎠' }, { text: '美麗玫瑰', emoji: '🌹' }, { text: '滿天星星', emoji: '✨' }, { text: '漫步海邊', emoji: '🏖️' }
+        ]},
+        { lv: 5, label: 'L5｜句子', short: 'L5 句子', isSentence: true, items: [
+          { text: '媽媽買咗美味嘅芒果同麵包。', emoji: '🥭' },
+          { text: '毛毛蟲慢慢爬上美麗嘅玫瑰花。', emoji: '🐛' },
+          { text: '妹妹同貓咪喺門口等媽媽返嚟。', emoji: '🐱' },
+          { text: '綿羊喺草地慢慢行，望住滿天星星。', emoji: '🐑' },
+          { text: '我哋一齊食棉花糖，睇迷霧慢慢散開。', emoji: '☁️' }
+        ]}
+      ]
+    };
+
+    const VOICE_YAWNSIGH_DATA = {
+      title: '打呵欠式嘆氣練習（Yawn-Sigh）',
+      cue: '像啱啱瞓醒咁輕輕「打一個大呵欠」（感覺喉嚨打開、下巴放鬆），然後順住呼氣輕柔咁「嘆一口氣」，用最舒服、唔擠壓喉嚨嘅方式帶出 /h-/ 音。',
+      levels: [
+        { lv: 1, label: 'L1｜/h-/ 呵欠嘆氣', short: 'L1 /h-/', items: [
+          { text: '哈', emoji: '😌' }, { text: '呵', emoji: '😮‍💨' }, { text: '希', emoji: '🌟' },
+          { text: '海', emoji: '🌊' }, { text: '好', emoji: '👍' }, { text: '輕', emoji: '🪶' }
+        ]},
+        { lv: 2, label: 'L2｜單音詞', short: 'L2 單音詞', items: [
+          { text: '海', emoji: '🌊' }, { text: '河', emoji: '🏞️' }, { text: '蝦', emoji: '🦐' }, { text: '蟹', emoji: '🦀' },
+          { text: '熊', emoji: '🐻' }, { text: '猴', emoji: '🐒' }, { text: '鞋', emoji: '👟' }, { text: '好', emoji: '👍' },
+          { text: '紅', emoji: '❤️' }, { text: '香', emoji: '🌸' }, { text: '開', emoji: '🚪' }, { text: '氣', emoji: '💨' }
+        ]},
+        { lv: 3, label: 'L3｜雙音詞', short: 'L3 雙音詞', items: [
+          { text: '開心', emoji: '😊' }, { text: '海邊', emoji: '🏖️' }, { text: '海豚', emoji: '🐬' }, { text: '河馬', emoji: '🦛' }, { text: '熊貓', emoji: '🐼' },
+          { text: '香蕉', emoji: '🍌' }, { text: '紅豆', emoji: '🫘' }, { text: '氣球', emoji: '🎈' }, { text: '校巴', emoji: '🚌' }, { text: '輕輕', emoji: '🪶' }
+        ]},
+        { lv: 4, label: 'L4｜多音詞', short: 'L4 多音詞', items: [
+          { text: '漢堡包', emoji: '🍔' }, { text: '向日葵', emoji: '🌻' }, { text: '海洋公園', emoji: '🎡' }, { text: '海底世界', emoji: '🐠' },
+          { text: '好朋友', emoji: '🤝' }, { text: '開開心心', emoji: '🎉' }, { text: '香噴噴', emoji: '😋' }, { text: '紅蘋果', emoji: '🍎' }
+        ]},
+        { lv: 5, label: 'L5｜句子', short: 'L5 句子', isSentence: true, items: [
+          { text: '海邊嘅空氣好清新，海豚開開心心跳起嚟。', emoji: '🐬' },
+          { text: '熊貓同河馬喺河邊飲水，好舒服呀。', emoji: '🐼' },
+          { text: '好朋友一齊搭校巴去海洋公園睇海獅。', emoji: '🚌' },
+          { text: '香噴噴嘅漢堡包同紅豆沙真係好好味。', emoji: '🍔' },
+          { text: '輕輕吸一口氣，向住向日葵微笑。', emoji: '🌻' }
+        ]}
+      ]
+    };
+
+    function ensureVoicePlan(stu) {
+      if (!stu) return { humming: true, yawnsigh: true, mpt: true, water: true, meter: true, hummingLevels: [1, 2, 3, 4, 5], yawnsighLevels: [1, 2, 3, 4, 5] };
+      if (!stu.voicePlan || typeof stu.voicePlan !== 'object') {
+        stu.voicePlan = {
+          humming: true,
+          yawnsigh: true,
+          mpt: true,
+          water: true,
+          meter: true,
+          hummingLevels: [1, 2, 3, 4, 5],
+          yawnsighLevels: [1, 2, 3, 4, 5]
+        };
+      }
+      if (!Array.isArray(stu.voicePlan.hummingLevels) || stu.voicePlan.hummingLevels.length === 0) stu.voicePlan.hummingLevels = [1, 2, 3, 4, 5];
+      if (!Array.isArray(stu.voicePlan.yawnsighLevels) || stu.voicePlan.yawnsighLevels.length === 0) stu.voicePlan.yawnsighLevels = [1, 2, 3, 4, 5];
+      if (!Array.isArray(stu.mptRecords)) stu.mptRecords = [];
+      if (typeof stu.mptBest !== 'number') stu.mptBest = 0;
+      return stu.voicePlan;
+    }
 
     const FLUENCY_LINES = [
       { chunks: ['今', '日', '放', '學，', '我', '想', '搭', '叮', '叮', '返', '屋', '企。'], tip: '開頭「今」字輕輕吸氣，放鬆嘴唇柔柔起音（輕鬆起音）。' },
@@ -1045,6 +1134,16 @@
       demoVol: 48,
       curVol: 48,
       voiceLineIdx: 0,
+      voiceTab: 'humming',
+      voiceHumLv: 1,
+      voiceHumDone: {},
+      voiceYawnLv: 1,
+      voiceYawnDone: {},
+      mptRunning: false,
+      mptStartMs: 0,
+      mptElapsed: 0,
+      mptTimer: null,
+      mptSessionTrials: [],
       // Breathing
       breathOn: false,
       breathTimer: null,
@@ -6333,88 +6432,346 @@
       document.getElementById('sentGoMenuBtn')?.addEventListener('click', () => { s.screen = 'menu'; renderAll(); });
     }
 
-    // --- 2D. 聲線小精靈（聲線訓練）---
+    // --- 2D. 魔法聲盒（聲線訓練：哼聲 / 打呵欠式嘆氣 / MPT / 6杯水打卡 / 護聲音量計）---
+    function renderVoiceDrillPanel(kind, data, allowedLevels, curLv, doneMap) {
+      const levels = data.levels.filter(l => allowedLevels.includes(l.lv));
+      const activeLvObj = levels.find(l => l.lv === curLv) || levels[0] || data.levels[0];
+      const doneCount = activeLvObj.items.filter((_, idx) => doneMap[`${kind}_${activeLvObj.lv}_${idx}`]).length;
+      const totalCount = activeLvObj.items.length;
+      const recKey = `voice_${kind}_lv${activeLvObj.lv}`;
+      const isRec = rt.recKey === recKey;
+      const clip = rt.clips[recKey];
+      const isHum = kind === 'humming';
+      const accentBg = isHum ? 'from-[#FFF9E6] to-[#FFFDF8] border-[#E8CE86]' : 'from-[#EEF8FF] to-[#FBFDFF] border-[#B4D8F2]';
+      const cueBadgeCls = isHum ? 'bg-[#FFF0C2] text-[#7A4B08]' : 'bg-[#DFF0FC] text-[#1A588A]';
+
+      return `
+        <div class="sb-panel rounded-[26px] p-5 sm:p-6 space-y-5">
+          <!-- Verbal Cue Card -->
+          <div class="rounded-2xl bg-gradient-to-r ${accentBg} border-2 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-white border border-black/5 shadow-xs flex items-center justify-center text-4xl shrink-0">
+              ${isHum ? '🐝' : '🌬️'}
+            </div>
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${cueBadgeCls}">💡 鍾姑娘發聲口訣（Verbal Cue）</span>
+                <button type="button" data-voice-speak-cue="${kind}" class="pill-cream rounded-full px-3 py-1 text-xs font-extrabold cursor-pointer">🔊 朗讀口訣</button>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-[#3F3124] leading-relaxed">${escapeHtml(data.cue)}</p>
+            </div>
+          </div>
+
+          <!-- Level Selector Pills -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#6E5D4C]">📶 練習層次（鍾姑娘已開放 ${levels.length}/5 級）：</span>
+              <span class="px-3 py-0.5 rounded-full bg-[#E6F7EE] text-[#1D6B44] text-xs font-extrabold">本級進度：${doneCount} / ${totalCount}</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${levels.map(l => `
+                <button type="button" data-voice-lv="${kind}|${l.lv}" class="rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer ${l.lv === activeLvObj.lv ? 'bg-[#3588CC] border-[#256CA6] text-white shadow-xs' : 'bg-white border-[#E4D8C1] text-[#5A4837] hover:border-[#7BB6E6]'}">
+                  ${escapeHtml(l.label)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Interactive Practice Cards Grid -->
+          <div class="grid ${activeLvObj.isSentence ? 'grid-cols-1 gap-3' : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3'}">
+            ${activeLvObj.items.map((it, idx) => {
+              const key = `${kind}_${activeLvObj.lv}_${idx}`;
+              const isDone = !!doneMap[key];
+              if (activeLvObj.isSentence) {
+                return `
+                  <button type="button" data-voice-item="${key}" data-voice-text="${escapeHtml(it.text)}" class="rounded-2xl p-4 border-2 text-left transition cursor-pointer flex items-center justify-between gap-3 ${isDone ? 'bg-[#E8F8EF] border-[#44A870] shadow-xs' : 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#5CA4DA]'}">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-11 h-11 rounded-2xl bg-white border border-black/5 flex items-center justify-center text-2xl shrink-0">${it.emoji}</span>
+                      <div class="space-y-0.5 min-w-0">
+                        <div class="text-xs font-extrabold text-[#7A6957]">句子 ${idx + 1}</div>
+                        <div class="text-sm sm:text-base font-extrabold text-[#38291A] leading-snug">${escapeHtml(it.text)}</div>
+                      </div>
+                    </div>
+                    <span class="shrink-0 px-3 py-1 rounded-full text-xs font-extrabold ${isDone ? 'bg-[#2E9E62] text-white' : 'bg-[#EDF5FC] text-[#286BA8]'}">
+                      ${isDone ? '✓ 已練習' : '🔊 跟讀'}
+                    </span>
+                  </button>
+                `;
+              }
+              return `
+                <button type="button" data-voice-item="${key}" data-voice-text="${escapeHtml(it.text)}" class="rounded-2xl p-3.5 border-2 text-center transition cursor-pointer flex flex-col items-center justify-center gap-1.5 ${isDone ? 'bg-[#E8F8EF] border-[#44A870] shadow-xs scale-[1.01]' : 'bg-[#FFFDF8] border-[#E6DAC4] hover:border-[#5CA4DA]'}">
+                  <span class="text-3xl">${it.emoji}</span>
+                  <span class="text-base sm:text-lg font-extrabold text-[#38291A]">${escapeHtml(it.text)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isDone ? 'bg-[#2E9E62] text-white' : 'bg-[#F2F6FA] text-[#456D91]'}">
+                    ${isDone ? '✓ 已讀' : '🔊 讀一次'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Recording + Complete Level + Jump to MPT -->
+          <div class="pt-3 border-t border-[#ECE2CE] flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-voice-rec="${recKey}" data-voice-reclabel="${escapeHtml(data.title + ' ' + activeLvObj.short)}" class="rounded-full px-4 py-2 text-xs font-extrabold border-2 cursor-pointer transition ${isRec ? 'bg-[#E04F5F] border-[#B42F3E] text-white animate-pulse' : 'pill-cream'}">
+                ${isRec ? '⏹️ 停止錄音' : '🎙️ 錄音聽返自己把聲'}
+              </button>
+              ${clip && !clip.sim && clip.url ? `<audio controls src="${clip.url}" class="h-8 max-w-[200px]"></audio>` : clip ? `<span class="text-xs font-bold text-[#2A7B6D]">✓ 已錄音（${clip.time}）</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-voice-complete="${kind}|${activeLvObj.lv}" class="pill-gold rounded-full px-5 py-2 text-xs sm:text-sm font-extrabold cursor-pointer shadow-xs">
+                ⭐ 完成「${escapeHtml(activeLvObj.short)}」練習 (+3⭐)
+              </button>
+              <button type="button" data-voice-jump-mpt="1" class="pill-mint rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer">
+                ⏱️ 練完去測 MPT →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderVoiceModule() {
       const stu = curStu();
+      const vp = ensureVoicePlan(stu);
+      const isTrial = !!state.isTrialMode;
+      const enabledTabs = VOICE_TASKS_META.filter(t => isTrial || vp[t.id]);
+      if (enabledTabs.length === 0) {
+        return `
+          <div class="sb-panel rounded-[26px] p-8 text-center space-y-2">
+            <div class="text-4xl">🎙️</div>
+            <h2 class="text-lg font-extrabold text-[#38291A]">鍾姑娘暫時未開啟聲線子任務</h2>
+            <p class="text-xs sm:text-sm text-[#7A6957]">請聯絡鍾姑娘喺後台勾選需要練習嘅魔法聲盒項目！</p>
+          </div>
+        `;
+      }
+      if (!enabledTabs.some(t => t.id === rt.voiceTab)) {
+        rt.voiceTab = enabledTabs[0].id;
+      }
+      const activeTab = rt.voiceTab;
+      const humAllowed = isTrial ? [1, 2, 3, 4, 5] : (vp.hummingLevels || [1, 2, 3, 4, 5]);
+      const yawnAllowed = isTrial ? [1, 2, 3, 4, 5] : (vp.yawnsighLevels || [1, 2, 3, 4, 5]);
+
       const habits = [
         '今日喺課室同操場冇大嗌大叫',
         '喉嚨唔舒服時飲暖水，冇大力清喉嚨',
         '講嘢保持柔和「室內聲量」',
         '放學後有俾聲帶靜靜休息 15 分鐘'
       ];
+
+      const trials = rt.mptSessionTrials || [];
+      const sessionBest = trials.length ? Math.max(...trials) : 0;
+
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="sb-panel rounded-[26px] p-5 space-y-4">
+        <div class="space-y-5">
+          <!-- Header & Assigned Voice Task Tabs -->
+          <div class="sb-panel rounded-[26px] p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg font-extrabold">🎙️ 聲線小精靈：護聲音量計</h2>
-                <p class="text-xs text-[#7A6957]">讀出下面句子，將指針保持喺「綠色柔和區」保護聲帶！</p>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#38291A] flex items-center gap-2">
+                  <span>🎙️</span>
+                  <span>魔法聲盒 · 專業聲線訓練與護聲</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-[#7A6957]">跟住鍾姑娘指派嘅練習放鬆喉嚨、建立柔和共鳴聲線，每次練習完都可以測下 MPT 最長發聲時間！</p>
               </div>
-              <button type="button" id="micToggle" class="rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer border-2 ${rt.micOn ? 'bg-[#E04F5F] border-[#B42F3E] text-white' : 'pill-mint'}">
-                ${rt.micOn ? '⏹️ 關閉收音' : '🎤 開啟即時音量計'}
-              </button>
+              <span class="px-3 py-1 rounded-full bg-[#E3F6F1] border border-[#8BC9BC] text-xs font-extrabold text-[#1D5C4E]">
+                鍾姑娘指派：${enabledTabs.length} 項任務
+              </span>
             </div>
 
-            <div class="rounded-2xl bg-[#F2FAF8] border border-[#BFE3DC] p-3 flex flex-col items-center gap-2">
-              <canvas id="voiceGauge" class="w-full max-w-[350px] h-[160px]"></canvas>
-              <div id="voiceZonePill" class="rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold"></div>
-            </div>
-
-            <div class="sb-subpanel rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center gap-2 text-xs">
-              <span class="font-bold text-[#6E5D4C]">模擬音量測試（免麥克風試玩）</span>
-              <input id="volSlider" type="range" min="5" max="100" value="${rt.demoVol}" class="flex-1 min-w-[140px] accent-[#4A9E8E]" ${rt.micOn ? 'disabled' : ''} />
-              <span id="volNum" class="font-mono font-extrabold text-[#3B2E22] tabular-nums">${rt.demoVol} dB</span>
-            </div>
-
-            <div class="rounded-2xl bg-[#FFF9E8] border border-[#ECD6A2] p-4 space-y-2.5">
-              <div class="flex items-center justify-between text-xs font-extrabold text-[#7D5A18]">
-                <span>柔和朗讀句子（${rt.voiceLineIdx + 1}/${VOICE_PRACTICE_LINES.length}）</span>
-                <button type="button" id="nextVoiceLine" class="cursor-pointer underline">換一句 ↻</button>
-              </div>
-              <p class="text-sm sm:text-base font-extrabold text-[#3E2C12]">「${VOICE_PRACTICE_LINES[rt.voiceLineIdx]}」</p>
-              <button type="button" id="voiceRewardBtn" class="pill-gold rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer">⭐ 成功保持綠區朗讀 (+3⭐)</button>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h3 class="text-sm sm:text-base font-extrabold">🌬️ 放鬆聲帶呼吸引導</h3>
-                  <p class="text-xs text-[#7A6957]">吸氣 4 秒 → 輕停 2 秒 → 溫柔呼氣發「嗯—」4 秒</p>
-                </div>
-                <button type="button" id="breathBtn" class="${rt.breathOn ? 'bg-[#E04F5F] text-white border-2 border-[#B42F3E]' : 'pill-mint'} rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">
-                  ${rt.breathOn ? '暫停' : '開始呼吸'}
+            <div class="flex flex-wrap gap-2">
+              ${enabledTabs.map(t => `
+                <button type="button" data-voice-tab="${t.id}" class="rounded-2xl px-4 py-2 text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer flex items-center gap-1.5 ${activeTab === t.id ? 'bg-[#2E8B78] border-[#1F6A5A] text-white shadow-sm' : 'bg-[#FFFDF8] border-[#E4D8C1] text-[#4A3B2C] hover:border-[#6BB8A6]'}">
+                  <span>${t.icon}</span>
+                  <span>${t.label}</span>
                 </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- TAB 1: 哼聲練習 (Humming) -->
+          ${activeTab === 'humming' ? renderVoiceDrillPanel('humming', VOICE_HUMMING_DATA, humAllowed, rt.voiceHumLv, rt.voiceHumDone) : ''}
+
+          <!-- TAB 2: 打呵欠式嘆氣 (Yawn-Sigh) -->
+          ${activeTab === 'yawnsigh' ? renderVoiceDrillPanel('yawnsigh', VOICE_YAWNSIGH_DATA, yawnAllowed, rt.voiceYawnLv, rt.voiceYawnDone) : ''}
+
+          <!-- TAB 3: MPT 最長發聲時間測試 -->
+          ${activeTab === 'mpt' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 sb-panel rounded-[26px] p-5 sm:p-6 space-y-5 text-center">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-left">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-[#38291A]">⏱️ MPT 最長發聲時間測試</h3>
+                    <p class="text-xs text-[#7A6957]">Maximum Phonation Time · 每次聲線練習後量度舒服穩定嘅拉長發聲時間</p>
+                  </div>
+                  <button type="button" id="mptSpeakCueBtn" class="pill-cream rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">🔊 朗讀指示</button>
+                </div>
+
+                <div class="rounded-2xl bg-[#F2FAF8] border-2 border-[#BFE3DC] p-4 text-xs sm:text-sm font-bold text-[#1E5C4E] text-left leading-relaxed">
+                  💡 <strong>做法：</strong>先坐直放鬆膊頭，用肚仔深吸一口氣，然後撳「開始計時」同時用最舒服、柔和嘅聲線拉長發<strong>「啊——（/a:/）」</strong>聲，直到氣用完就即刻撳「停！」。記住唔好用喉嚨「谷」聲或者大嗌呀！
+                </div>
+
+                <!-- Stopwatch Display -->
+                <div class="py-4 flex flex-col items-center justify-center gap-3">
+                  <div class="w-44 h-44 rounded-full border-8 ${rt.mptRunning ? 'border-[#3DA88A] bg-[#E8FAF3] shadow-lg' : 'border-[#DCE8F2] bg-[#FBFDFF] shadow-inner'} flex flex-col items-center justify-center transition">
+                    <span class="text-xs font-extrabold text-[#6E5D4C]">${rt.mptRunning ? '🗣️ 持續發「啊——」' : '準備測試'}</span>
+                    <span id="mptClock" class="text-4xl font-mono font-extrabold text-[#1E5C4E] tabular-nums mt-1">${(rt.mptElapsed || 0).toFixed(1)}s</span>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button type="button" id="mptToggleBtn" class="rounded-full px-7 py-3 text-sm sm:text-base font-extrabold cursor-pointer border-2 shadow-md transition ${rt.mptRunning ? 'bg-[#E04F5F] border-[#B42F3E] text-white' : 'bg-gradient-to-b from-[#45B594] to-[#268B70] border-[#1D6E58] text-white hover:brightness-105'}">
+                      ${rt.mptRunning ? '⏹️ 停！紀錄今次秒數' : '▶️ 開始計時（發「啊——」）'}
+                    </button>
+                    <button type="button" id="mptResetBtn" class="pill-cream rounded-full px-4 py-3 text-xs sm:text-sm font-bold cursor-pointer">
+                      ↺ 重設
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="py-4 flex justify-center">
-                <div id="breathOrb" class="breath-orb w-28 h-28 rounded-full bg-[#E3F6F1] border-4 border-[#6FB8A8] flex flex-col items-center justify-center shadow-inner">
-                  <span id="breathTxt" class="text-xs font-extrabold text-[#1E5C4E]">準備開始</span>
-                  <span id="breathCnt" class="text-xl font-mono font-extrabold text-[#1E5C4E]">4s</span>
+
+              <!-- MPT Session Trials & History -->
+              <div class="lg:col-span-5 sb-panel rounded-[26px] p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-base font-extrabold text-[#38291A]">📊 今次測試紀錄（建議測 3 次）</h3>
+                  <span class="px-3 py-1 rounded-full bg-[#FFF3D4] border border-[#E7C675] text-xs font-extrabold text-[#8A5409]">
+                    🏆 歷史最佳：${stu.mptBest ? `${stu.mptBest.toFixed(1)} 秒` : '—'}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                  ${[0, 1, 2].map(i => `
+                    <div class="rounded-2xl p-3 text-center border-2 ${trials[i] !== undefined ? 'bg-[#E8F8EF] border-[#5BB885]' : 'bg-[#FFFDF8] border-dashed border-[#DFD3BD]'}">
+                      <div class="text-[11px] font-extrabold text-[#6E5D4C]">第 ${i + 1} 次</div>
+                      <div class="text-lg font-mono font-extrabold text-[#1D5E3B] mt-1">${trials[i] !== undefined ? `${trials[i].toFixed(1)}s` : '—'}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                ${trials.length > 0 ? `
+                  <div class="rounded-2xl bg-[#FFF9E6] border border-[#E8CE86] p-3.5 space-y-2 text-center">
+                    <div class="text-xs font-extrabold text-[#7A4B08]">今次最長發聲時間：<span class="text-base text-[#1D6B44]">${sessionBest.toFixed(1)} 秒</span></div>
+                    <button type="button" id="mptSaveBtn" class="pill-gold w-full rounded-full py-2 text-xs sm:text-sm font-extrabold cursor-pointer">
+                      ⭐ 儲存今次 MPT 成績到紀錄 (+2⭐)
+                    </button>
+                  </div>
+                ` : `
+                  <div class="rounded-2xl bg-[#FAF7F0] border border-[#EAE0CC] p-3.5 text-xs text-[#7A6957] text-center">
+                    撳左邊「開始計時」試下你可以舒服咁拉長發「啊——」幾多秒！
+                  </div>
+                `}
+
+                <div class="pt-2 border-t border-[#ECE2CE] space-y-2">
+                  <div class="text-xs font-extrabold text-[#5A4837]">📈 最近儲存紀錄（同步給鍾姑娘）</div>
+                  ${(stu.mptRecords && stu.mptRecords.length) ? `
+                    <div class="space-y-1.5 max-h-[160px] overflow-y-auto pr-1">
+                      ${stu.mptRecords.slice(0, 8).map(r => `
+                        <div class="rounded-xl bg-[#FFFDF8] border border-[#EAE0CC] px-3 py-1.5 flex items-center justify-between text-xs font-bold">
+                          <span class="text-[#7A6957]">${escapeHtml(r.date)}</span>
+                          <span class="font-mono font-extrabold text-[#1D6B44]">${Number(r.sec).toFixed(1)} 秒</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : `<p class="text-xs text-[#8A7967]">暫時未有已儲存嘅 MPT 紀錄。</p>`}
                 </div>
               </div>
             </div>
+          ` : ''}
 
-            <div class="sb-panel rounded-[26px] p-5 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm sm:text-base font-extrabold">💧 每日 6 杯水及護聲打卡</h3>
-                <span class="text-xs font-extrabold text-[#2A7B6D]">${stu.waterCups} / 6 杯水</span>
+          <!-- TAB 4: 每日 6 杯水同護聲打卡 -->
+          ${activeTab === 'water' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="sb-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-[#38291A]">💧 每日 6 杯暖水打卡</h3>
+                    <p class="text-xs text-[#7A6957]">每日飲足 6 杯暖水保持聲帶濕潤，點選水杯逐杯打卡！</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-[#DCF5F2] text-[#1D6B5E] text-xs font-extrabold">${stu.waterCups} / 6 杯水</span>
+                </div>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 pt-1">
+                  ${[1,2,3,4,5,6].map(n => `
+                    <button type="button" data-cup="${n}" class="rounded-2xl py-4 border-2 flex flex-col items-center justify-center gap-1 cursor-pointer transition ${n <= stu.waterCups ? 'bg-[#DCF5F2] border-[#4AA89B] shadow-sm scale-[1.03]' : 'bg-[#FFFDF8] border-[#E8DEC8] opacity-65 hover:opacity-100'}">
+                      <span class="text-2xl">💧</span>
+                      <span class="text-[11px] font-extrabold text-[#1D5C4E]">第 ${n} 杯</span>
+                    </button>
+                  `).join('')}
+                </div>
               </div>
-              <div class="flex flex-wrap gap-2">
-                ${[1,2,3,4,5,6].map(n => `
-                  <button type="button" data-cup="${n}" class="w-11 h-11 rounded-2xl border-2 text-xl flex items-center justify-center cursor-pointer transition ${n <= stu.waterCups ? 'bg-[#DCF5F2] border-[#5EB5A7] scale-105 shadow-sm' : 'bg-[#FFFDF8] border-[#E8DEC8] opacity-55'}">💧</button>
-                `).join('')}
-              </div>
-              <div class="space-y-2 pt-2 border-t border-[#ECE2CE]">
-                ${habits.map((h, i) => `
-                  <label class="flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer">
-                    <input type="checkbox" data-vh="${i}" ${stu.vocalChecks[i] ? 'checked' : ''} class="w-4 h-4 accent-[#4A9E8E]" />
-                    <span>${h}</span>
-                  </label>
-                `).join('')}
+
+              <div class="sb-panel rounded-[26px] p-5 sm:p-6 space-y-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-extrabold text-[#38291A]">🛡️ 每日護聲好習慣打卡</h3>
+                  <p class="text-xs text-[#7A6957]">做得到就點選整格變綠色打勾，一齊保護寶貴嘅聲帶！</p>
+                </div>
+                <div class="space-y-2.5">
+                  ${habits.map((h, i) => {
+                    const checked = !!(stu.vocalChecks && stu.vocalChecks[i]);
+                    return `
+                      <label class="rounded-2xl px-4 py-3 border-2 flex items-center gap-3 text-xs sm:text-sm font-extrabold cursor-pointer transition ${checked ? 'bg-[#E6F8EE] border-[#3FA66D] text-[#155734] shadow-2xs' : 'bg-[#FFFDF8] border-[#E6DAC4] text-[#4A3B2C] hover:border-[#6BB8A6]'}">
+                        <input type="checkbox" data-vh="${i}" ${checked ? 'checked' : ''} class="w-5 h-5 accent-[#2E9E62] cursor-pointer shrink-0" />
+                        <span>${h}</span>
+                        ${checked ? '<span class="ml-auto text-xs font-extrabold text-[#2E9E62]">✓ 做到！</span>' : ''}
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
               </div>
             </div>
-          </div>
+          ` : ''}
+
+          <!-- TAB 5: 護聲音量計 -->
+          ${activeTab === 'meter' ? `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="sb-panel rounded-[26px] p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold">🎙️ 護聲音量計</h3>
+                    <p class="text-xs text-[#7A6957]">讀出下面句子，將指針保持喺「綠色柔和區」保護聲帶！</p>
+                  </div>
+                  <button type="button" id="micToggle" class="rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer border-2 ${rt.micOn ? 'bg-[#E04F5F] border-[#B42F3E] text-white' : 'pill-mint'}">
+                    ${rt.micOn ? '⏹️ 關閉收音' : '🎤 開啟即時音量計'}
+                  </button>
+                </div>
+
+                <div class="rounded-2xl bg-[#F2FAF8] border border-[#BFE3DC] p-3 flex flex-col items-center gap-2">
+                  <canvas id="voiceGauge" class="w-full max-w-[350px] h-[160px]"></canvas>
+                  <div id="voiceZonePill" class="rounded-full px-3.5 py-1 text-xs sm:text-sm font-extrabold"></div>
+                </div>
+
+                <div class="sb-subpanel rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-bold text-[#6E5D4C]">模擬音量測試（免麥克風試玩）</span>
+                  <input id="volSlider" type="range" min="5" max="100" value="${rt.demoVol}" class="flex-1 min-w-[140px] accent-[#4A9E8E]" ${rt.micOn ? 'disabled' : ''} />
+                  <span id="volNum" class="font-mono font-extrabold text-[#3B2E22] tabular-nums">${rt.demoVol} dB</span>
+                </div>
+
+                <div class="rounded-2xl bg-[#FFF9E8] border border-[#ECD6A2] p-4 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs font-extrabold text-[#7D5A18]">
+                    <span>柔和朗讀句子（${rt.voiceLineIdx + 1}/${VOICE_PRACTICE_LINES.length}）</span>
+                    <button type="button" id="nextVoiceLine" class="cursor-pointer underline">換一句 ↻</button>
+                  </div>
+                  <p class="text-sm sm:text-base font-extrabold text-[#3E2C12]">「${VOICE_PRACTICE_LINES[rt.voiceLineIdx]}」</p>
+                  <button type="button" id="voiceRewardBtn" class="pill-gold rounded-full px-4 py-2 text-xs font-extrabold cursor-pointer">⭐ 成功保持綠區朗讀 (+3⭐)</button>
+                </div>
+              </div>
+
+              <div class="sb-panel rounded-[26px] p-5 space-y-3 h-fit">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-extrabold">🌬️ 放鬆聲帶呼吸引導</h3>
+                    <p class="text-xs text-[#7A6957]">吸氣 4 秒 → 輕停 2 秒 → 溫柔呼氣發「嗯—」4 秒</p>
+                  </div>
+                  <button type="button" id="breathBtn" class="${rt.breathOn ? 'bg-[#E04F5F] text-white border-2 border-[#B42F3E]' : 'pill-mint'} rounded-full px-3.5 py-1.5 text-xs font-extrabold cursor-pointer">
+                    ${rt.breathOn ? '暫停' : '開始呼吸'}
+                  </button>
+                </div>
+                <div class="py-6 flex justify-center">
+                  <div id="breathOrb" class="breath-orb w-32 h-32 rounded-full bg-[#E3F6F1] border-4 border-[#6FB8A8] flex flex-col items-center justify-center shadow-inner">
+                    <span id="breathTxt" class="text-xs font-extrabold text-[#1E5C4E]">準備開始</span>
+                    <span id="breathCnt" class="text-2xl font-mono font-extrabold text-[#1E5C4E]">4s</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       `;
     }
@@ -6524,10 +6881,123 @@
     function stopBreath() {
       rt.breathOn = false; clearInterval(rt.breathTimer); rt.breathTimer = null; rt.breathPhase = 0; rt.breathSec = 4;
     }
+    function stopMptTimer() {
+      rt.mptRunning = false;
+      if (rt.mptTimer) { clearInterval(rt.mptTimer); rt.mptTimer = null; }
+    }
 
     function bindVoice() {
       drawVoiceGauge();
       paintBreath();
+
+      // Switch 5 voice tabs
+      document.querySelectorAll('[data-voice-tab]').forEach(b => b.addEventListener('click', () => {
+        if (rt.mptRunning) stopMptTimer();
+        rt.voiceTab = b.dataset.voiceTab;
+        renderAll();
+      }));
+
+      // Speak Verbal Cue
+      document.querySelectorAll('[data-voice-speak-cue]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.voiceSpeakCue;
+        const cue = k === 'humming' ? VOICE_HUMMING_DATA.cue : VOICE_YAWNSIGH_DATA.cue;
+        speakHK(cue, 0.86);
+      }));
+
+      // Switch Humming / Yawn-Sigh Level
+      document.querySelectorAll('[data-voice-lv]').forEach(b => b.addEventListener('click', () => {
+        const [k, lvStr] = b.dataset.voiceLv.split('|');
+        const lv = Number(lvStr);
+        if (k === 'humming') rt.voiceHumLv = lv;
+        else rt.voiceYawnLv = lv;
+        renderAll();
+      }));
+
+      // Click a drill item to hear Cantonese model & mark practiced
+      document.querySelectorAll('[data-voice-item]').forEach(b => b.addEventListener('click', () => {
+        const key = b.dataset.voiceItem;
+        const txt = b.dataset.voiceText || '';
+        if (key.startsWith('humming_')) rt.voiceHumDone[key] = true;
+        else rt.voiceYawnDone[key] = true;
+        speakHK(txt.replace(/——/g, '，'), 0.85);
+        renderAll();
+      }));
+
+      // Record own voice on Humming / Yawn-Sigh
+      document.querySelectorAll('[data-voice-rec]').forEach(b => b.addEventListener('click', () => {
+        toggleRec(b.dataset.voiceRec, b.dataset.voiceReclabel || '魔法聲盒練習', () => renderAll());
+      }));
+
+      // Complete level reward
+      document.querySelectorAll('[data-voice-complete]').forEach(b => b.addEventListener('click', () => {
+        const [k, lvStr] = b.dataset.voiceComplete.split('|');
+        const title = k === 'humming' ? `哼聲練習 L${lvStr}` : `打呵欠式嘆氣 L${lvStr}`;
+        awardMission('魔法聲盒', `完成${title}`, 3);
+        renderAll();
+      }));
+
+      // Quick jump to MPT after drill
+      document.querySelectorAll('[data-voice-jump-mpt]').forEach(b => b.addEventListener('click', () => {
+        const stu = curStu();
+        const vp = ensureVoicePlan(stu);
+        if (!state.isTrialMode && !vp.mpt) {
+          showToast('鍾姑娘暫時未指派 MPT 測試任務！');
+          return;
+        }
+        rt.voiceTab = 'mpt';
+        renderAll();
+      }));
+
+      // MPT Stopwatch controls (updates #mptClock directly via DOM — zero jumping!)
+      document.getElementById('mptSpeakCueBtn')?.addEventListener('click', () => {
+        speakHK('先坐直放鬆膊頭，用肚仔深吸一口氣，然後撳開始計時，用柔和舒服嘅聲線拉長發啊聲，記住唔好用喉嚨谷聲。', 0.86);
+      });
+      document.getElementById('mptToggleBtn')?.addEventListener('click', () => {
+        if (rt.mptRunning) {
+          const sec = Math.max(0.1, Number(((Date.now() - rt.mptStartMs) / 1000).toFixed(1)));
+          stopMptTimer();
+          rt.mptElapsed = sec;
+          if (!Array.isArray(rt.mptSessionTrials)) rt.mptSessionTrials = [];
+          if (rt.mptSessionTrials.length >= 3) rt.mptSessionTrials.shift();
+          rt.mptSessionTrials.push(sec);
+          showToast(`⏱️ 紀錄咗今次發聲時間：${sec.toFixed(1)} 秒！好叻呀！`);
+          renderAll();
+        } else {
+          rt.mptRunning = true;
+          rt.mptStartMs = Date.now();
+          rt.mptElapsed = 0;
+          renderAll();
+          rt.mptTimer = setInterval(() => {
+            if (!rt.mptRunning) return;
+            rt.mptElapsed = (Date.now() - rt.mptStartMs) / 1000;
+            const clk = document.getElementById('mptClock');
+            if (clk) clk.textContent = `${rt.mptElapsed.toFixed(1)}s`;
+          }, 100);
+        }
+      });
+      document.getElementById('mptResetBtn')?.addEventListener('click', () => {
+        stopMptTimer();
+        rt.mptElapsed = 0;
+        rt.mptSessionTrials = [];
+        renderAll();
+      });
+      document.getElementById('mptSaveBtn')?.addEventListener('click', () => {
+        const stu = curStu();
+        ensureVoicePlan(stu);
+        const best = (rt.mptSessionTrials && rt.mptSessionTrials.length) ? Math.max(...rt.mptSessionTrials) : rt.mptElapsed;
+        if (!best || best <= 0) return;
+        const now = new Date();
+        const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        stu.mptRecords.unshift({ date: dateStr, sec: Number(best.toFixed(1)) });
+        if (stu.mptRecords.length > 20) stu.mptRecords.pop();
+        if (best > (stu.mptBest || 0)) stu.mptBest = Number(best.toFixed(1));
+        rt.mptSessionTrials = [];
+        rt.mptElapsed = 0;
+        awardMission('魔法聲盒', `完成 MPT 最長發聲測試（最長 ${best.toFixed(1)} 秒）`, 2);
+        renderAll();
+      });
+
+      // Volume Meter & Breath Orb
       document.getElementById('micToggle')?.addEventListener('click', () => {
         if (rt.micOn) { stopMic(); renderAll(); } else startMic();
       });
@@ -6540,7 +7010,7 @@
         rt.voiceLineIdx = (rt.voiceLineIdx + 1) % VOICE_PRACTICE_LINES.length; renderAll();
       });
       document.getElementById('voiceRewardBtn')?.addEventListener('click', () => {
-        awardMission('聲線小精靈', '完成綠色護聲區柔和句子朗讀', 3); renderAll();
+        awardMission('魔法聲盒', '完成綠色護聲區柔和句子朗讀', 3); renderAll();
       });
       document.getElementById('breathBtn')?.addEventListener('click', () => {
         if (rt.breathOn) { stopBreath(); renderAll(); }
@@ -6557,15 +7027,19 @@
           }, 1000);
         }
       });
+
+      // Daily 6 cups water & Vocal Hygiene
       document.querySelectorAll('[data-cup]').forEach(b => b.addEventListener('click', () => {
         const n = Number(b.dataset.cup);
         curStu().waterCups = (curStu().waterCups === n) ? n - 1 : n;
         saveState();
-        if (curStu().waterCups === 6) awardMission('聲線小精靈', '達成今日飲足 6 杯暖水護聲目標！', 3);
+        if (curStu().waterCups === 6) awardMission('魔法聲盒', '達成今日飲足 6 杯暖水護聲目標！', 3);
         renderAll();
       }));
       document.querySelectorAll('[data-vh]').forEach(cb => cb.addEventListener('change', () => {
-        curStu().vocalChecks[Number(cb.dataset.vh)] = cb.checked; saveState();
+        curStu().vocalChecks[Number(cb.dataset.vh)] = cb.checked;
+        saveState();
+        renderAll();
       }));
     }
 
@@ -8360,6 +8834,75 @@
             </div>
           </div>
 
+          <!-- Voice Treatment Assignment Panel (魔法聲盒任務指派) -->
+          ${(() => {
+            const vp = ensureVoicePlan(stu);
+            const activeVoiceCount = VOICE_TASKS_META.filter(t => vp[t.id]).length;
+            const latestMpt = (stu.mptRecords && stu.mptRecords[0]) ? `${stu.mptRecords[0].sec.toFixed(1)} 秒（${stu.mptRecords[0].date}）` : '暫未有測試紀錄';
+            return `
+              <div class="sb-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#ECE2CE]">
+                  <div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-[#3A2B1D] flex items-center gap-2">
+                      <span>🎙️</span>
+                      <span>指派「魔法聲盒」聲線訓練任務（ID ${escapeHtml(stu.studentId || stu.id)} · ${escapeHtml(stu.displayName)}）</span>
+                    </h3>
+                    <p class="text-xs text-[#7A6957] mt-0.5">鍾姑娘可以決定呢位學生要練邊啲特定聲線任務（哼聲、打呵欠式嘆氣、MPT、6 杯水打卡、音量計）同練習層次！</p>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-[#E3F6F1] border border-[#8BC9BC] text-xs font-extrabold text-[#1D5C4E]">
+                      已指派 ${activeVoiceCount}/5 項
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-[#FFF2C6] border border-[#E3B248] text-xs font-extrabold text-[#6E4706]">
+                      🏆 最佳 MPT：${stu.mptBest ? `${stu.mptBest.toFixed(1)} 秒` : '—'}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  ${VOICE_TASKS_META.map(t => {
+                    const isOn = !!vp[t.id];
+                    const hasLevels = t.id === 'humming' || t.id === 'yawnsigh';
+                    const lvArr = t.id === 'humming' ? vp.hummingLevels : vp.yawnsighLevels;
+                    const lvMeta = t.id === 'humming' ? VOICE_HUMMING_DATA.levels : VOICE_YAWNSIGH_DATA.levels;
+                    return `
+                      <div class="rounded-2xl p-3.5 border-2 transition space-y-2.5 ${isOn ? 'bg-[#F4FBF8] border-[#6BB8A6]' : 'bg-[#FAF8F4] border-[#E6DFD3] opacity-75'}">
+                        <label class="flex items-start justify-between gap-2.5 cursor-pointer">
+                          <div class="flex items-start gap-2 min-w-0">
+                            <span class="text-xl shrink-0">${t.icon}</span>
+                            <div class="min-w-0">
+                              <div class="text-sm font-extrabold text-[#38291A]">${t.label}</div>
+                              <div class="text-[11px] text-[#6E5D4C] leading-snug">${t.desc}</div>
+                            </div>
+                          </div>
+                          <input type="checkbox" data-adm-vtask="${t.id}" ${isOn ? 'checked' : ''} class="w-5 h-5 accent-[#2E9E62] cursor-pointer shrink-0 mt-0.5" />
+                        </label>
+                        ${hasLevels && isOn ? `
+                          <div class="pt-2 border-t border-[#D8ECE6] flex flex-wrap gap-1.5">
+                            ${lvMeta.map(l => {
+                              const lvOn = lvArr.includes(l.lv);
+                              return `
+                                <label class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[11px] font-extrabold border cursor-pointer transition ${lvOn ? 'bg-[#2E9E62] border-[#1F7C4A] text-white' : 'bg-white border-[#D6CEBE] text-[#6B5A49]'}">
+                                  <input type="checkbox" data-adm-vlv="${t.id}|${l.lv}" ${lvOn ? 'checked' : ''} class="sr-only" />
+                                  <span>${lvOn ? '✓ ' : ''}${l.short}</span>
+                                </label>
+                              `;
+                            }).join('')}
+                          </div>
+                        ` : ''}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="text-xs font-bold text-[#6E5D4C] bg-[#FFFDF8] border border-[#EAE0CC] rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                  <span>⏱️ 最新 MPT 測試：<strong>${escapeHtml(latestMpt)}</strong></span>
+                  <span>💧 今日飲水：<strong>${stu.waterCups || 0} / 6 杯</strong></span>
+                </div>
+              </div>
+            `;
+          })()}
+
           <!-- Phoneme & Level Assignment Panel -->
           <div class="sb-panel rounded-[26px] p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#ECE2CE]">
@@ -8789,6 +9332,41 @@
         delete stu.articAssigned[pid];
         saveState();
         showToast(`已移除 /${p.symbol}/ ${p.nickname} 指派`);
+        renderAll();
+      }));
+
+      // Voice Treatment Assignment Controls (魔法聲盒任務指派)
+      ensureVoicePlan(stu);
+      document.querySelectorAll('[data-adm-vtask]').forEach(cb => cb.addEventListener('change', () => {
+        const tid = cb.dataset.admVtask;
+        stu.voicePlan[tid] = cb.checked;
+        saveState();
+        const meta = VOICE_TASKS_META.find(t => t.id === tid);
+        showToast(cb.checked
+          ? `✅ 已指派「${meta ? meta.label : tid}」畀學生練習！`
+          : `已關閉「${meta ? meta.label : tid}」（學生端將隱藏此任務）`);
+        renderAll();
+      }));
+
+      document.querySelectorAll('[data-adm-vlv]').forEach(cb => cb.addEventListener('change', () => {
+        const [tid, lvStr] = cb.dataset.admVlv.split('|');
+        const lv = Number(lvStr);
+        const key = tid === 'humming' ? 'hummingLevels' : 'yawnsighLevels';
+        const cur = Array.isArray(stu.voicePlan[key]) ? [...stu.voicePlan[key]] : [1, 2, 3, 4, 5];
+        if (cb.checked) {
+          if (!cur.includes(lv)) cur.push(lv);
+          cur.sort((a, b) => a - b);
+          stu.voicePlan[key] = cur;
+        } else {
+          if (cur.length <= 1) {
+            showToast('最少要保留 1 個練習層次（如唔需要此練習可直接取消剔選上方主項目）！');
+            renderAll();
+            return;
+          }
+          stu.voicePlan[key] = cur.filter(n => n !== lv);
+        }
+        saveState();
+        showToast('已更新聲線練習層次指派！');
         renderAll();
       }));
 
